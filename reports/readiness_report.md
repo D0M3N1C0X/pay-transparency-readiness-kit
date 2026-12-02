@@ -23,9 +23,9 @@
 | IT · Milan | 1,053 | Every year | 7 Jun 2027 | 7 Dec 2027 | Transposed |
 | PL · Kraków | 1,156 | Every year | 7 Jun 2027 | 7 Dec 2027 | Partly transposed |
 | DE · Munich | 741 | Every year | 7 Jun 2027 | 7 Dec 2027 | Not transposed |
-| ES · Barcelona | 493 | Every year | 7 Jun 2027 | 7 Dec 2027 | Draft |
+| ES · Barcelona | 493 | Every year | 7 Jun 2027 | 7 Dec 2027 | Transposed |
 
-*Remedy by: six months after the first report, the latest date to justify or close a category gap before a joint pay assessment is due. National status as checked on 24 October 2026; sources in [docs/verification.md](../docs/verification.md).*
+*Remedy by: six months after the first report, the latest date to justify or close a category gap before a joint pay assessment is due. National status as checked on 2 December 2026; sources in [docs/verification.md](../docs/verification.md).*
 
 For Italy, applying a national collective agreement signed by the unions comparatively most representative at national level is presumed to comply, classification included, unless individual discriminatory pay treatment is shown (D.lgs. 96/2026, art. 4(1)); the agreement's levels are the reference for comparing work of equal value; an employer's own job evaluation may complement them if its criteria are objective and gender-neutral (art. 4(4)). So the categories of workers should start from the agreement's levels and use job evaluation to refine them, not replace them. The categories in this dry run come from job evaluation alone, because the synthetic organisation has no collective agreement.
 

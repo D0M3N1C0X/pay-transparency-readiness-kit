@@ -29,15 +29,15 @@ gaps and why, and what would closing them cost.
 
 > **Synthetic data, not legal advice.** The organisation is the one analysed in
 > [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics); pay components and one discriminatory
-> mechanism were added here and are [declared openly](data/README.md#what-is-planted-stated-openly). Legal status as
-> of 16 September 2026, transposition rechecked on 23 October 2026, the Italian decree read in the Gazzetta
-> Ufficiale on 24 October 2026; every source in the [verification register](docs/verification.md).
+> mechanism were added here and are [declared openly](data/README.md#what-is-planted-stated-openly). Transposition
+> rechecked on 2 December 2026: Italy and Spain have transposed, Poland in part, Germany not yet. The Italian decree was
+> read in the Gazzetta Ufficiale, the Spanish one in the BOE; every source in the [verification register](docs/verification.md).
 
 ## The answer, for the board
 
 | | |
 |---|---|
-| **All four employers report every year from 7 June 2027.** Italy has transposed the Directive (D.Lgs. 96/2026); Poland only in part; Germany and Spain not yet. | **The hourly gender pay gap is 17.6%** across the group, from 14.5% in Munich to 21.5% in Barcelona. |
+| **All four employers report every year from 7 June 2027.** Italy (D.Lgs. 96/2026) and Spain (RDL 39/2026) have transposed the Directive; Poland only in part; Germany not yet. | **The hourly gender pay gap is 17.6%** across the group, from 14.5% in Munich to 21.5% in Barcelona. |
 | **Base pay alone gives 15.4%** - the same figure hr-people-analytics found. Bonus, commission and allowances add 2.2 points. | **12 of 28 categories of workers** are at 5% or more: each needs a gender-neutral justification or a remedy by **7 December 2027**, or a joint pay assessment follows. |
 | In Sales, commission is **12.6% of base pay for women and 15.1% for men** under identical rules: territories are allocated unequally. | Closing every flagged gap outright would cost **at most €1.9 million a year**. Of 14 obligations, **1 is in place, 6 partly, 7 missing**. |
 | **Italy measures the gap on fixed pay only** (livello retributivo, D.lgs. 96/2026): Milan's gap is **18.0%** on that measure against 19.7% on total pay. The same categories are flagged; what each has to justify changes. | **The categories depend on the job evaluation weights.** With the EU guidelines' illustrative weights (EC and EIGE, March 2026), 4 of 36 roles change category and 11 categories are flagged instead of 12. |
