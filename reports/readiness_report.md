@@ -14,7 +14,7 @@
 - **Closing those gaps outright would cost at most €1.9 million a year**, before any part of them is justified.
 - **The organisation is not ready yet:** of 14 obligations, 1 is in place, 6 are partly in place and 7 are missing - pay ranges in vacancies, published progression criteria and a route for workers' information requests among them.
 - **Italy measures the gap on fixed pay, and the Milan figures change.** The decree counts only fixed and continuing pay (livello retributivo): the Milan gap is 18.0% on that measure against 19.7% on total pay. The same categories are flagged; what each one has to justify is not the same (section 5).
-- **The law is settled in one country of four.** Legislative Decree No. 96 of 7 May 2026 transposes the Directive in Italy; Poland has transposed the recruitment rules only, and Germany and Spain have not finished.
+- **The law is settled in two countries of four.** Legislative Decree No. 96 of 7 May 2026 in Italy and Real Decreto-ley 39/2026 of 17 November 2026 in Spain transpose the Directive; Poland has transposed the recruitment rules only; Germany has not finished.
 
 ## 1. What each employer owes, and when
 

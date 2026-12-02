@@ -29,6 +29,8 @@ from config import (
 )
 from workers import load_job_evaluation, load_workers
 
+COUNTRY = {"IT": "Italy", "PL": "Poland", "DE": "Germany", "ES": "Spain"}
+
 FIG = REPORTS / "figures"
 
 
@@ -478,9 +480,17 @@ def write(w: pd.DataFrame) -> dict:
             f"fixed and continuing pay (livello retributivo): the Milan gap is {pct(nat.loc['a_mean_gap_hourly', 'IT'])} "
             f"on that measure against {pct(ind.loc['a_mean_gap_hourly', 'IT'])} on total pay. The same categories "
             f"are flagged; what each one has to justify is not the same (section 5).")
-    add(f"- **The law is settled in one country of four.** {status.loc['IT', 'instrument'].split(' (')[0]} "
-        f"transposes the Directive in Italy; Poland has transposed the recruitment rules only, and Germany and "
-        f"Spain have not finished.")
+    done = [c for c in status.index if status.loc[c, "status"] == "Transposed"]
+    words = {1: "one", 2: "two", 3: "three", 4: "four"}
+    acts = " and ".join(f"{status.loc[c, 'instrument'].split(' (')[0]} in {COUNTRY[c]}" for c in done)
+    rest = {c: status.loc[c, "status"] for c in status.index if c not in done}
+    partly = [COUNTRY[c] for c, v in rest.items() if v == "Partly transposed"]
+    pending = [COUNTRY[c] for c, v in rest.items() if v != "Partly transposed"]
+    tail = "; ".join(x for x in (f"{' and '.join(partly)} has transposed the recruitment rules only" if partly else "",
+                                 f"{' and '.join(pending)} {'has' if len(pending) == 1 else 'have'} not finished"
+                                 if pending else "") if x)
+    add(f"- **The law is settled in {words.get(len(done), len(done))} {'country' if len(done) == 1 else 'countries'} "
+        f"of four.** {acts} transpose{'s' if len(done) == 1 else ''} the Directive{'; ' + tail if tail else ''}.")
     add("")
 
     add("## 1. What each employer owes, and when")
