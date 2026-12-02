@@ -1,0 +1,35 @@
+item,code,label,value,unit,measure,basis
+context,workers,Workers at the snapshot,1053,workers,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+context,women,Women,523,workers,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+context,men,Men,530,workers,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+a,a_mean_gap_hourly,"(a) Gender pay gap, mean hourly pay",0.1798,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+a,a_mean_gap_annual,"(a) Gender pay gap, mean annual pay",0.1866,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+b,b_mean_gap_components,"(b) Gap in complementary or variable components, mean",0.3551,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+c,c_median_gap_hourly,"(c) Median gender pay gap, hourly pay",0.1438,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+c,c_median_gap_annual,"(c) Median gender pay gap, annual pay",0.1657,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+d,d_median_gap_components,(d) Median gap in complementary or variable components,0.2598,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+e,e_share_women_receiving,(e) Women receiving complementary or variable components,0.5602,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+e,e_share_men_receiving,(e) Men receiving complementary or variable components,0.6208,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q1_share_women,(f) Women in quartile pay band 1 (lowest),0.6212,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q2_share_women,(f) Women in quartile pay band 2,0.5323,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q3_share_women,(f) Women in quartile pay band 3,0.5057,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q4_share_women,(f) Women in quartile pay band 4 (highest),0.3270,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q1_share_men,(f) Men in quartile pay band 1 (lowest),0.3788,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q2_share_men,(f) Men in quartile pay band 2,0.4677,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q3_share_men,(f) Men in quartile pay band 3,0.4943,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+f,f_q4_share_men,(f) Men in quartile pay band 4 (highest),0.6730,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+context,base_mean_gap_hourly,"Context: gap on base pay alone, mean hourly",0.1747,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_A_gap_hourly,"(g) Cat A: gender pay gap, hourly (72 women, 55 men)",0.0610,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_A_gap_annual,"(g) Cat A: gender pay gap, annual (72 women, 55 men)",0.0741,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_B_gap_hourly,"(g) Cat B: gender pay gap, hourly (147 women, 106 men)",0.0743,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_B_gap_annual,"(g) Cat B: gender pay gap, annual (147 women, 106 men)",0.0840,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_C_gap_hourly,"(g) Cat C: gender pay gap, hourly (108 women, 93 men)",0.0216,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_C_gap_annual,"(g) Cat C: gender pay gap, annual (108 women, 93 men)",0.0255,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_D_gap_hourly,"(g) Cat D: gender pay gap, hourly (115 women, 118 men)",0.0337,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_D_gap_annual,"(g) Cat D: gender pay gap, annual (115 women, 118 men)",0.0461,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_E_gap_hourly,"(g) Cat E: gender pay gap, hourly (48 women, 82 men)",0.0303,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_E_gap_annual,"(g) Cat E: gender pay gap, annual (48 women, 82 men)",0.0214,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_F_gap_hourly,"(g) Cat F: gender pay gap, hourly (26 women, 56 men)",0.0227,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_F_gap_annual,"(g) Cat F: gender pay gap, annual (26 women, 56 men)",0.0396,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_G_gap_hourly,"(g) Cat G: gender pay gap, hourly (7 women, 20 men)",0.0606,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9
+g,g_Cat_G_gap_annual,"(g) Cat G: gender pay gap, annual (7 women, 20 men)",0.0606,share,national,D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9

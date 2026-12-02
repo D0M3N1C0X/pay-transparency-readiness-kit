@@ -1,0 +1,35 @@
+item,code,label,value,unit,measure,basis
+context,workers,Workers at the snapshot,493,workers,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+context,women,Women,253,workers,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+context,men,Men,240,workers,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+a,a_mean_gap_hourly,"(a) Gender pay gap, mean hourly pay",0.2152,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+a,a_mean_gap_annual,"(a) Gender pay gap, mean annual pay",0.2165,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+b,b_mean_gap_components,"(b) Gap in complementary or variable components, mean",0.4625,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+c,c_median_gap_hourly,"(c) Median gender pay gap, hourly pay",0.1890,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+c,c_median_gap_annual,"(c) Median gender pay gap, annual pay",0.1938,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+d,d_median_gap_components,(d) Median gap in complementary or variable components,0.4273,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+e,e_share_women_receiving,(e) Women receiving complementary or variable components,0.5494,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+e,e_share_men_receiving,(e) Men receiving complementary or variable components,0.6583,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q1_share_women,(f) Women in quartile pay band 1 (lowest),0.6613,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q2_share_women,(f) Women in quartile pay band 2,0.5447,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q3_share_women,(f) Women in quartile pay band 3,0.5447,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q4_share_women,(f) Women in quartile pay band 4 (highest),0.3008,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q1_share_men,(f) Men in quartile pay band 1 (lowest),0.3387,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q2_share_men,(f) Men in quartile pay band 2,0.4553,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q3_share_men,(f) Men in quartile pay band 3,0.4553,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+f,f_q4_share_men,(f) Men in quartile pay band 4 (highest),0.6992,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+context,base_mean_gap_hourly,"Context: gap on base pay alone, mean hourly",0.1775,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_A_gap_hourly,"(g) Cat A: gender pay gap, hourly (37 women, 28 men)",0.0268,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_A_gap_annual,"(g) Cat A: gender pay gap, annual (37 women, 28 men)",0.0186,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_B_gap_hourly,"(g) Cat B: gender pay gap, hourly (64 women, 48 men)",0.0530,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_B_gap_annual,"(g) Cat B: gender pay gap, annual (64 women, 48 men)",0.0549,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_C_gap_hourly,"(g) Cat C: gender pay gap, hourly (59 women, 38 men)",0.0370,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_C_gap_annual,"(g) Cat C: gender pay gap, annual (59 women, 38 men)",0.0461,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_D_gap_hourly,"(g) Cat D: gender pay gap, hourly (56 women, 52 men)",0.0693,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_D_gap_annual,"(g) Cat D: gender pay gap, annual (56 women, 52 men)",0.0708,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_E_gap_hourly,"(g) Cat E: gender pay gap, hourly (28 women, 41 men)",0.0505,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_E_gap_annual,"(g) Cat E: gender pay gap, annual (28 women, 41 men)",0.0439,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_F_gap_hourly,"(g) Cat F: gender pay gap, hourly (5 women, 24 men)",-0.0518,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_F_gap_annual,"(g) Cat F: gender pay gap, annual (5 women, 24 men)",-0.0706,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_G_gap_hourly,"(g) Cat G: gender pay gap, hourly (4 women, 9 men)",0.0237,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
+g,g_Cat_G_gap_annual,"(g) Cat G: gender pay gap, annual (4 women, 9 men)",0.0714,share,directive,Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report
