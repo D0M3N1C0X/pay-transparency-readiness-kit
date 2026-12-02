@@ -10,6 +10,8 @@
   <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/raw/main/deliverables/pay_transparency_model.xlsx">Excel model</a>
 </p>
 
+<p align="center"><sub>One of five projects on the same synthetic organisation, 4,000 people in four countries: <a href="https://d0m3n1c0x.github.io/cases/one-organisation.html">read them as one story</a>.</sub></p>
+
 <p align="center">
   <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-0071e3">
