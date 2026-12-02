@@ -5,6 +5,14 @@ in [docs/roadmap.md](docs/roadmap.md).
 
 ## [Unreleased]
 
+### Changed
+
+- **Spain has transposed the Directive**: Real Decreto-ley 39/2026 of 17 November 2026 (BOE No. 287, in force 19 November),
+  read in the BOE on 2 December 2026. `data/transposition.csv` moves Spain from Draft to Transposed, with its own threshold
+  (50 workers, not 100), its first deadlines (8 June 2027 for 150 or more, 8 June 2031 for 50-149) and the pay-register
+  rules (25% from 50 workers, 5% from 100). Barcelona's reporting dates do not change. Verification register: N09
+  rewritten, N15 added; Poland, Germany and Italy rechecked the same day, no adoption found.
+
 ### Added
 
 - **The workbook gets two sheets**: Register (the justification register, its gaps and costs linked to Categories,
