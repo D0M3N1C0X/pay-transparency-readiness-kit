@@ -15,6 +15,15 @@ in [docs/roadmap.md](docs/roadmap.md).
 
 ### Added
 
+- **The Article 9 filing pack** (`deliverables/filing/`, `src/filing_pack.py`): for each employer, items
+  (a)-(g) on the measure its law prescribes (Italy: livello retributivo; Spain: RD 902/2020 art. 11(1) as amended;
+  Poland and Germany: the Directive's, pending an act), in a CSV that maps onto whatever form the national body
+  publishes; a pre-filing checklist with computed data checks (population, even quartile bands, every flagged
+  category in the justification register, small categories marked) and the steps, each sourced; the notice that
+  gives workers the category gaps, in Italian for Milan and as an English template for Barcelona. Register row
+  N16 (Spain: consultation before filing; item (g) to all workers). No national filing format exists yet, so none
+  is imitated.
+
 - **The workbook gets two sheets**: Register (the justification register, its gaps and costs linked to Categories,
   its dates to Obligations, status, evidence and decision for the employer to fill in) and Benchmark (each
   employer's gap on regular pay, live from a new Payroll column, against Eurostat's figures). Reconciliation

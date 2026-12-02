@@ -17,6 +17,7 @@ import build_report
 import build_tableau
 import build_web
 import build_workbook
+import filing_pack
 import report_html
 from workers import load_workers
 
@@ -35,6 +36,8 @@ def main() -> None:
     print("deck -> deliverables/board_briefing.pptx")
     build_tableau.write(workers)
     print("tableau -> tableau/*.csv")
+    filing_pack.write(workers)
+    print("filing pack -> deliverables/filing/ (Article 9 files, checklist, notices)")
     article7.write_examples(workers)
     print("article 7 reply -> docs/article7-response.md; register -> reports/justification_register.csv")
     build_catalogue.write()
