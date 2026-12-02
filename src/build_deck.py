@@ -7,6 +7,7 @@ deck. Figures come from the same functions as the report and the workbook.
 from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -19,6 +20,7 @@ from pptx.util import Emu, Inches, Pt
 
 import article10
 import build_report
+import obligations
 from config import DELIVERABLES, ENTITIES, SNAPSHOT
 from deterministic import normalise
 from workers import load_workers
@@ -260,12 +262,14 @@ def build(w=None) -> Path:
         text(s, x, Inches(3.25), sw, Inches(0.4), what, size=15, bold=True)
         text(s, x, Inches(3.65), sw, Inches(0.8), detail, size=13, color=MUTED)
     y = Inches(4.75)
-    text(s, MARGIN, y, Inches(8), Inches(0.4), "Status of national law, 16 September 2026", size=14, bold=True)
+    checked = pd.to_datetime(obligations.transposition()["checked_on"]).max()
+    text(s, MARGIN, y, Inches(8), Inches(0.4), f"Status of national law, {checked.day} {checked:%B %Y}", size=14,
+         bold=True)
     notes = {
         "IT": "D.Lgs. 96/2026, in force 7 June 2026; collective agreements anchor the categories",
         "PL": "Recruitment rules in force; the reporting act is a draft",
         "DE": "No act yet; the 2017 pay transparency act still applies",
-        "ES": "Draft Royal Decree, consulted in August 2026",
+        "ES": "RDL 39/2026, in force 19 November 2026; reports from 50 workers",
     }
     for i, code in enumerate(codes):
         col, row = i % 2, i // 2
@@ -275,10 +279,11 @@ def build(w=None) -> Path:
         status_chip(s, x + Inches(1.65), yy, status[code], TRANSPOSITION_STATUS[status[code]])
         text(s, x + Inches(3.5), yy - Inches(0.02), Inches(2.6), Inches(0.7), notes[code], size=11, color=MUTED)
     footer(s, 3)
+    done = [build_report.COUNTRY[c] for c in codes if status[c] == "Transposed"]
     s.notes_slide.notes_text_frame.text = (
-        "Only Italy has transposed in full among our four countries. The Directive's dates still frame the "
-        "plan; national acts can add detail on method and filing, which is why the model keeps every choice "
-        "in a Settings sheet.")
+        f"{' and '.join(done) or 'No country'} {'has' if len(done) == 1 else 'have'} transposed in full among our "
+        "four countries. The Directive's dates still frame the plan; national acts can add detail on method and "
+        "filing, which is why the model keeps every choice in a Settings sheet.")
 
     # 4 - headline gaps --------------------------------------------------------------------
     s = new_slide()
