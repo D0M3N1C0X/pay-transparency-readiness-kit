@@ -44,6 +44,7 @@ jobs:
           cp reports/index.html site/index.html
           cp -r reports/figures site/figures
           cp deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx site/
+          cp deliverables/brief.pdf deliverables/brief.html site/
           # the browser tool, with the sample employer it offers to try; no visit counter on this page
           mkdir -p site/tool
           cp -R web/* site/tool/

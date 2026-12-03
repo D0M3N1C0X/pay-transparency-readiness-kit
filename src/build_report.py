@@ -14,6 +14,7 @@ import charts
 import obligations
 import reference_year
 import register
+import remedies
 from config import (
     BANDS,
     BONUS_PAYDAY,
@@ -414,6 +415,78 @@ def register_section(add, w) -> pd.DataFrame:
     return reg
 
 
+def remedies_section(add, w: pd.DataFrame, cats: pd.DataFrame) -> dict:
+    o = remedies.options(w, cats)
+    r = remedies.pay_ranges(w)
+    rs = remedies.range_summary(r)
+    cleared = int((o["still_flagged_after_same_role"] == 0).sum())
+    add("## 10. Remedies, priced three ways, and the pay ranges a job advert commits to")
+    add("")
+    add("Section 4 prices one remedy, closing each gap outright. A reward team weighs three, for every flagged "
+        f"category with at least {MIN_CELL} of each sex:")
+    add("")
+    add("- **Close the gap**: the lower-paid sex's average lifted to the other's.")
+    add(f"- **Under the line**: lifted only until the gap, hourly and annual, is {pct(remedies.TARGET_GAP, 0)}, a "
+        "margin below 5% because section 7 shows a category's gap moving with the year.")
+    add("- **Equal pay role by role**: each worker of the lower-paid sex lifted to the other sex's average in the "
+        "same role; then the category's gap is measured again.")
+    add("")
+    rows = [[ENTITIES[x.country], x.category, pct(x.gap_hourly), eur(x.cost_full), eur(x.cost_to_line),
+             eur(x.cost_same_role), f"{x.workers_lifted_same_role} of {x.workers_lifted_full}",
+             pct(x.gap_after_same_role), "flagged" if x.still_flagged_after_same_role else "clear"]
+            for x in o.sort_values("cost_full", ascending=False).itertuples()]
+    rows.append(["**Total**", "", "", f"**{eur(o['cost_full'].sum())}**", f"**{eur(o['cost_to_line'].sum())}**",
+                 f"**{eur(o['cost_same_role'].sum())}**", f"{o['workers_lifted_same_role'].sum()} of "
+                 f"{o['workers_lifted_full'].sum()}", "", f"{cleared} of {len(o)} clear"])
+    add(md_table(["Employer", "Category", "Hourly gap", "Close the gap", "Under the line", "Role by role",
+                  "Workers raised, role by role", "Gap after", ""], rows, "llrrrrrrl"))
+    add("")
+    still = o[o["still_flagged_after_same_role"] == 1]
+    add(f"- **Equal pay role by role clears {cleared} of the {len(o)} categories** for "
+        f"{eur_m(o['cost_same_role'].sum())} a year, raising {o['workers_lifted_same_role'].sum():,} people rather "
+        f"than all {o['workers_lifted_full'].sum():,} of the lower-paid sex. Where it clears a category, the gap sits "
+        "between people in the same role. Some of those differences may be justified (experience, performance, "
+        "documented and gender-neutral): the register decides which, and lifting everyone to the average pays for "
+        "the justified ones too, so this is an upper bound as well."
+        + (" Where it does not (" + ", ".join(f"{ENTITIES[x.country]} {x.category}" for x in still.itertuples())
+           + "), the gap is which roles each sex holds inside a category of equal value: the answer is the grading or "
+           "the pay structure, and individual raises will not reach it." if len(still) else ""))
+    add(f"- **Under the line costs {eur_m(o['cost_to_line'].sum())}**, the least, and is the weakest remedy: it avoids "
+        "the joint pay assessment and leaves same-role differences in place, which is what an equal-pay claim is "
+        "about. The 5% line triggers an assessment (Article 10(1)); it is not a safe harbour, and equal pay for work "
+        "of equal value (Article 4) applies below it. Where it is chosen, the register still needs a justification "
+        "for what remains.")
+    dearer = o[o["cost_same_role"] > o["cost_full"]]
+    if len(dearer):
+        add("- **Role by role can cost more than closing the gap** ("
+            + ", ".join(f"{ENTITIES[x.country]} {x.category}" for x in dearer.itertuples())
+            + "): it lifts everyone below the other sex's average for the role and lowers no one, so it pays for the "
+            "spread of pay inside each role, not only the difference between averages. That is the price of an "
+            "equal-pay review run person by person.")
+    add("")
+    add("**The pay range in a job advert.** Applicants must be told the initial pay or its range before the "
+        "interview (Article 5(1)); Spain now requires the starting pay in the offer itself. The range is read by the "
+        f"employer's own staff too. Drawn at {pct(remedies.RANGE_SPREAD, 0)} either side of each role's median base "
+        f"pay (illustrative: a client sets it from its pay structure and the market), across {rs['roles']} roles with "
+        f"at least {MIN_CELL} incumbents:")
+    add("")
+    by = r.groupby("country").agg(roles=("role", "size"), incumbents=("incumbents", "sum"),
+                                  below=("below_min", "sum"), women=("below_min_women", "sum"),
+                                  above=("above_max", "sum"), cost=("cost_to_min", "sum"))
+    add(md_table(["Employer", "Roles", "Incumbents", "Below the advertised minimum", "Of whom women",
+                  "Above the maximum", "Cost to lift to the minimum"],
+                 [[ENTITIES[c], int(b.roles), f"{int(b.incumbents):,}", int(b.below), int(b.women), int(b.above), eur(b.cost)]
+                  for c, b in by.iterrows()], "lrrrrrr"))
+    add("")
+    add(f"*{rs['below']} people ({pct(rs['below'] / rs['incumbents'])}) are paid below the minimum their own role "
+        f"would advertise, in {rs['roles_with_below']} of {rs['roles']} roles; {pct(rs['women_share_below'], 0)} of "
+        f"them are women, against {pct(rs['women_share_all'], 0)} of incumbents. Lifting them to the minimum costs "
+        f"{eur_m(rs['cost'])} a year. Publish ranges after this conversation, not before: the first applicant to "
+        "ask is often already on the payroll.*")
+    add("")
+    return {"options": o, "ranges": r, "summary": rs}
+
+
 def write(w: pd.DataFrame) -> dict:
     f = facts(w)
     codes, ind, cats, obl, ready, flagged = (f[k] for k in ("codes", "ind", "cats", "obl", "ready", "flagged"))
@@ -616,8 +689,9 @@ def write(w: pd.DataFrame) -> dict:
     f["reference"] = reference_section(add, w)
     f["benchmark"] = benchmark_section(add, w)
     f["register"] = register_section(add, w)
+    f["remedies"] = remedies_section(add, w, cats)
 
-    add("## 10. Readiness: what has to be in place")
+    add("## 11. Readiness: what has to be in place")
     add("")
     add(md_table(["Ref", "Article", "Requirement", "Status", "Owner"],
                  [[r.ref, r.article, r.requirement, r.status, r.owner] for r in ready.itertuples()],
@@ -627,7 +701,7 @@ def write(w: pd.DataFrame) -> dict:
         "the workbook's Readiness sheet.*")
     add("")
 
-    add("## 11. The next 90 days")
+    add("## 12. The next 90 days")
     add("")
     add("1. **Agree the job evaluation with workers' representatives** in each country, starting from the Italian "
         "collective agreement's classification. Categories decide every later number.")
@@ -635,7 +709,7 @@ def write(w: pd.DataFrame) -> dict:
         "and budget the remedy for the rest before the first report is filed: the register in section 9 has an owner "
         "and a review date for each.")
     add("3. **Review the Sales territory allocation** and any other rule that decides who can earn a component.")
-    add("4. **Close the recruitment gaps now**: pay ranges in vacancies, no pay-history questions, "
+    add("4. **Close the recruitment gaps now**: pay ranges in vacancies (after the conversation in section 10), no pay-history questions, "
         "gender-neutral titles - already law in Italy and Poland.")
     add("5. **Build the information-request route** (two-month answer, from the reply in section 9) and the annual "
         "notice to workers.")
@@ -643,7 +717,7 @@ def write(w: pd.DataFrame) -> dict:
         "management confirm the figures after consulting workers' representatives (Article 9(6)).")
     add("")
 
-    add("## 12. Method, choices and limits")
+    add("## 13. Method, choices and limits")
     add("")
     add("- **Two engines, one answer.** Every figure is computed in pandas and again by live formulas in "
         "[the workbook](../deliverables/pay_transparency_model.xlsx); its Reconciliation sheet checks "

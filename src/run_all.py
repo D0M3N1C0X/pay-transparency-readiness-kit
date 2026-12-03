@@ -9,6 +9,7 @@ payroll extract and reference year -> job evaluation -> Article 9 and 10 -> repo
 import time
 
 import article7
+import build_brief
 import build_catalogue
 import build_deck
 import build_extract
@@ -29,6 +30,7 @@ def main() -> None:
     workers = load_workers()
     build_report.write(workers)
     report_html.build()
+    build_brief.build()
     print("report -> reports/readiness_report.md, reports/index.html, reports/figures/")
     model = build_workbook.build(workers)
     print(f"workbook -> deliverables/pay_transparency_model.xlsx ({len(model.checks)} reconciliation checks)")

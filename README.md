@@ -6,6 +6,7 @@
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><b>Run it on your own payroll</b></a> ·
   <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/">Read the report</a> ·
+  <a href="deliverables/brief.pdf">One-page brief (PDF)</a> ·
   <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/board_briefing.pdf">Board briefing (PDF)</a> ·
   <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/raw/main/deliverables/pay_transparency_model.xlsx">Excel model</a>
 </p>
@@ -32,7 +33,7 @@ gaps and why, and what would closing them cost.
 > **Synthetic data, not legal advice.** The organisation is the one analysed in
 > [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics); pay components and one discriminatory
 > mechanism were added here and are [declared openly](data/README.md#what-is-planted-stated-openly). Transposition
-> rechecked on 2 December 2026: Italy and Spain have transposed, Poland in part, Germany not yet. The Italian decree was
+> rechecked on 3 December 2026: Italy and Spain have transposed, Poland in part, Germany not yet. The Italian decree was
 > read in the Gazzetta Ufficiale, the Spanish one in the BOE; every source in the [verification register](docs/verification.md).
 
 ## The answer, for the board
@@ -45,6 +46,12 @@ gaps and why, and what would closing them cost.
 | **Italy measures the gap on fixed pay only** (livello retributivo, D.lgs. 96/2026): Milan's gap is **18.0%** on that measure against 19.7% on total pay. The same categories are flagged; what each has to justify changes. | **The categories depend on the job evaluation weights.** With the EU guidelines' illustrative weights (EC and EIGE, March 2026), 4 of 36 roles change category and 11 categories are flagged instead of 12. |
 | **None of the 12 flags is clear of the 5% line.** Against a known ground truth, 6 are caused by the two discriminatory mechanisms planted in the data and 6 would be there without them; the same-role gap is about 2% in every employer and indistinguishable from zero once the mechanisms are removed. | **On a full year of pay, leavers and joiners in, 15 categories are flagged and only 8 are the same.** All 7 newcomers were marked as close to the line; 7 of the 15 flags come from annual pay alone, which moves with turnover. |
 | **Against Eurostat, Milan's and Kraków's gaps are 3.4 and 3.5 times the national figure**, yet inside the range of the sectors they resemble; Barcelona is above every one of them. | **Every flag has a register row**: what drives it, the evidence it needs, who owns it, a review date; and a worker's Article 7 request has a generated answer in Italian and English. |
+
+**What to do about the flags.** Each flagged category is priced three ways: closing the gap outright (€1.9 million a
+year at most), bringing it just under the line (€0.9 million, the weakest remedy: the 5% line triggers an assessment,
+it is not a safe harbour) and equal pay role by role (€1.4 million), which clears 10 of 11 comparable categories. And
+before any job advert carries a pay range, 351 people are paid below the minimum their own role would advertise,
+56% of them women.
 
 <img alt="Hourly pay gap by employer and category" src="reports/figures/03_category_screen.svg" width="100%">
 
@@ -84,6 +91,18 @@ with the exact numeric column headings; HR completes and confirms it locally bef
 | [`docs/method.md`](docs/method.md) · [`docs/verification.md`](docs/verification.md) | reviewers | Every choice the Directive leaves open, and the source and status of every legal statement. |
 | [`docs/catalogue.md`](docs/catalogue.md) | reviewers | One card per reporting item: result per employer, the workbook formula, the choice made, what a statutory report adds. |
 | [`docs/engagement-playbook.md`](docs/engagement-playbook.md) | the client's HR and reward team | How the assessment runs, step by step: who does what, what each step hands over, the gate before the next. |
+| [One-page brief](deliverables/brief.pdf) | the board, on one sheet | Four decisions (categories first, a remedy per category, Sales allocation, pay ranges after looking inward), computed from the same functions as the report. |
+| [`docs/playbook.md`](docs/playbook.md) · [`templates/`](templates/) | the in-house reward team, every year | The twelve months from closing the reference year to remedies; forms in English and Italian for job adverts, justification evidence, the remediation decision and a joint pay assessment. |
+
+## For the people who will use it
+
+| You are | Start with | Then |
+|---|---|---|
+| Board member, CFO | [the one-page brief](deliverables/brief.pdf) | The [board briefing](https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/board_briefing.pdf) |
+| Head of reward, HRBP | [the playbook](docs/playbook.md) | Report sections 4, 9 and 10; the [templates](templates/) |
+| Employment lawyer | [the verification register](docs/verification.md) | The [filing pack](deliverables/filing/) and the [joint pay assessment plan](templates/en/joint-pay-assessment-plan.md) |
+| People analytics, consultant | [the method](docs/method.md) | `src/article10.py`, `src/remedies.py`, the Excel model's reconciliation sheet |
+| Talent acquisition | [the job advert checklist](templates/en/job-advert-pay-range.md) | Report section 10, pay ranges by role |
 | [`docs/architecture.md`](docs/architecture.md) · [`docs/roadmap.md`](docs/roadmap.md) · [`CHANGELOG.md`](CHANGELOG.md) | whoever maintains or extends it | How the engines stay equal and how to run it on real data; what comes next; what changed. |
 
 ## The judgement calls
@@ -169,6 +188,8 @@ The reconciliation check, the LibreOffice recalculation and the byte-stable work
 │   ├── workers.py               hourly pay, categories, quartile bands
 │   ├── article9.py              the seven reporting items
 │   ├── article10.py             category gaps, the 5% screen, remediation cost
+│   ├── remedies.py              three remedies per flag; pay ranges for job adverts
+│   ├── build_brief.py           the one-page brief
 │   ├── certainty.py             intervals, the split of each gap, the screen against the ground truth
 │   ├── obligations.py           size bands, deadlines, readiness
 │   ├── build_workbook.py        the Excel model and its reconciliation sheet
