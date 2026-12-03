@@ -11,7 +11,7 @@ All synthetic. No real person's pay is in this repository.
 | `payroll_reference_year.csv` | `src/build_period.py`, seed 2026 + 1 for the leavers | Pay actually paid from 1 July 2025 to 30 June 2026 to the 4,000 workers employed in it, leavers and joiners included, in the browser tool's actual-pay layout. |
 | `eurostat_gpg.csv` | `src/fetch_eurostat.py` from Eurostat [earn_gr_gpgr2](https://ec.europa.eu/eurostat/databrowser/view/earn_gr_gpgr2/default/table) | The official unadjusted gender pay gap, 2018 onwards, for the EU and the four countries: the business economy and sections J, M and N. Real data, read on the date in the file. |
 | `job_evaluation.csv` | written by hand | The scored role grid: 36 roles × the four Article 4(4) criteria, with a rationale per role. |
-| `transposition.csv` | written by hand from the sources in [docs/verification.md](../docs/verification.md) | National status, rechecked on the date in `checked_on` (2 December 2026). |
+| `transposition.csv` | written by hand from the sources in [docs/verification.md](../docs/verification.md) | National status, rechecked on the date in `checked_on` (3 December 2026). |
 | `readiness_checklist.csv` | written by hand | Fourteen obligations from Articles 4 to 12, with illustrative statuses. |
 
 Reusing the organisation from hr-people-analytics is deliberate: that project found a 15.4% gap

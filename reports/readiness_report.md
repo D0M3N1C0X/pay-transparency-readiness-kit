@@ -25,7 +25,7 @@
 | DE · Munich | 741 | Every year | 7 Jun 2027 | 7 Dec 2027 | Not transposed |
 | ES · Barcelona | 493 | Every year | 7 Jun 2027 | 7 Dec 2027 | Transposed |
 
-*Remedy by: six months after the first report, the latest date to justify or close a category gap before a joint pay assessment is due. National status as checked on 2 December 2026; sources in [docs/verification.md](../docs/verification.md).*
+*Remedy by: six months after the first report, the latest date to justify or close a category gap before a joint pay assessment is due. National status as checked on 3 December 2026; sources in [docs/verification.md](../docs/verification.md).*
 
 For Italy, applying a national collective agreement signed by the unions comparatively most representative at national level is presumed to comply, classification included, unless individual discriminatory pay treatment is shown (D.lgs. 96/2026, art. 4(1)); the agreement's levels are the reference for comparing work of equal value; an employer's own job evaluation may complement them if its criteria are objective and gender-neutral (art. 4(4)). So the categories of workers should start from the agreement's levels and use job evaluation to refine them, not replace them. The categories in this dry run come from job evaluation alone, because the synthetic organisation has no collective agreement.
 
@@ -215,7 +215,45 @@ Each flagged category needs a justification on objective, gender-neutral criteri
 - **4 flags do not survive the reference year** (J03, J08, J11, J12). Prepare them all the same: the statutory year decides, and section 6 says they are close calls either way.
 - **The right to information comes first in practice.** It applies as soon as national law does, a year before the first report and in Italy already: any worker can ask in writing for their own pay level and the average pay levels by sex of their category, answered within two months (Article 7). The categories here are those workers, so the answer comes from the same data: [docs/article7-response.md](../docs/article7-response.md) has a generated reply in Italian and English, and one for a category too small to show averages.
 
-## 10. Readiness: what has to be in place
+## 10. Remedies, priced three ways, and the pay ranges a job advert commits to
+
+Section 4 prices one remedy, closing each gap outright. A reward team weighs three, for every flagged category with at least 5 of each sex:
+
+- **Close the gap**: the lower-paid sex's average lifted to the other's.
+- **Under the line**: lifted only until the gap, hourly and annual, is 4%, a margin below 5% because section 7 shows a category's gap moving with the year.
+- **Equal pay role by role**: each worker of the lower-paid sex lifted to the other sex's average in the same role; then the category's gap is measured again.
+
+| Employer | Category | Hourly gap | Close the gap | Under the line | Role by role | Workers raised, role by role | Gap after |  |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| IT · Milan | Cat B | 7.4% | €331,912 | €198,698 | €200,167 | 75 of 147 | 4.0% | clear |
+| PL · Kraków | Cat D | 5.7% | €262,744 | €96,735 | €180,605 | 60 of 125 | 2.2% | clear |
+| DE · Munich | Cat E | 6.0% | €254,265 | €97,677 | €215,322 | 31 of 47 | 1.2% | clear |
+| PL · Kraków | Cat F | 8.0% | €222,454 | €110,922 | €162,709 | 21 of 37 | 2.2% | clear |
+| PL · Kraków | Cat E | 7.9% | €188,889 | €92,746 | €117,285 | 31 of 49 | 2.9% | clear |
+| ES · Barcelona | Cat D | 6.9% | €173,333 | €77,213 | €84,216 | 28 of 56 | 3.7% | clear |
+| ES · Barcelona | Cat F | -5.2% | €107,053 | €57,386 | €33,175 | 6 of 24 | 5.1% | flagged |
+| ES · Barcelona | Cat B | 5.3% | €97,880 | €27,561 | €107,736 | 37 of 64 | -0.3% | clear |
+| IT · Milan | Cat G | 10.5% | €95,319 | €58,883 | €87,813 | 5 of 7 | 0.8% | clear |
+| IT · Milan | Cat A | 4.1% | €85,246 | €30,323 | €126,322 | 48 of 72 | -0.5% | clear |
+| ES · Barcelona | Cat E | 5.0% | €82,584 | €17,165 | €76,979 | 15 of 28 | 0.4% | clear |
+| **Total** |  |  | **€1,901,678** | **€865,310** | **€1,392,328** | 357 of 656 |  | 10 of 11 clear |
+
+- **Equal pay role by role clears 10 of the 11 categories** for €1.4 million a year, raising 357 people rather than all 656 of the lower-paid sex. Where it clears a category, the gap sits between people in the same role. Some of those differences may be justified (experience, performance, documented and gender-neutral): the register decides which, and lifting everyone to the average pays for the justified ones too, so this is an upper bound as well. Where it does not (ES · Barcelona Cat F), the gap is which roles each sex holds inside a category of equal value: the answer is the grading or the pay structure, and individual raises will not reach it.
+- **Under the line costs €0.9 million**, the least, and is the weakest remedy: it avoids the joint pay assessment and leaves same-role differences in place, which is what an equal-pay claim is about. The 5% line triggers an assessment (Article 10(1)); it is not a safe harbour, and equal pay for work of equal value (Article 4) applies below it. Where it is chosen, the register still needs a justification for what remains.
+- **Role by role can cost more than closing the gap** (IT · Milan Cat A, ES · Barcelona Cat B): it lifts everyone below the other sex's average for the role and lowers no one, so it pays for the spread of pay inside each role, not only the difference between averages. That is the price of an equal-pay review run person by person.
+
+**The pay range in a job advert.** Applicants must be told the initial pay or its range before the interview (Article 5(1)); Spain now requires the starting pay in the offer itself. The range is read by the employer's own staff too. Drawn at 15% either side of each role's median base pay (illustrative: a client sets it from its pay structure and the market), across 119 roles with at least 5 incumbents:
+
+| Employer | Roles | Incumbents | Below the advertised minimum | Of whom women | Above the maximum | Cost to lift to the minimum |
+|---|---:|---:|---:|---:|---:|---:|
+| DE · Munich | 29 | 724 | 78 | 44 | 48 | €258,351 |
+| ES · Barcelona | 27 | 473 | 37 | 17 | 28 | €101,680 |
+| IT · Milan | 32 | 1,044 | 114 | 71 | 53 | €279,500 |
+| PL · Kraków | 31 | 1,144 | 122 | 66 | 73 | €277,192 |
+
+*351 people (10.4%) are paid below the minimum their own role would advertise, in 102 of 119 roles; 56% of them are women, against 50% of incumbents. Lifting them to the minimum costs €0.9 million a year. Publish ranges after this conversation, not before: the first applicant to ask is often already on the payroll.*
+
+## 11. Readiness: what has to be in place
 
 | Ref | Article | Requirement | Status | Owner |
 |---|---|---|---|---|
@@ -236,16 +274,16 @@ Each flagged category needs a justification on objective, gender-neutral criteri
 
 *Statuses are illustrative for the demonstration organisation. Evidence expected for each item is in the workbook's Readiness sheet.*
 
-## 11. The next 90 days
+## 12. The next 90 days
 
 1. **Agree the job evaluation with workers' representatives** in each country, starting from the Italian collective agreement's classification. Categories decide every later number.
 2. **Write or rule out a justification for each flagged category**, beginning with the most expensive, and budget the remedy for the rest before the first report is filed: the register in section 9 has an owner and a review date for each.
 3. **Review the Sales territory allocation** and any other rule that decides who can earn a component.
-4. **Close the recruitment gaps now**: pay ranges in vacancies, no pay-history questions, gender-neutral titles - already law in Italy and Poland.
+4. **Close the recruitment gaps now**: pay ranges in vacancies (after the conversation in section 10), no pay-history questions, gender-neutral titles - already law in Italy and Poland.
 5. **Build the information-request route** (two-month answer, from the reply in section 9) and the annual notice to workers.
 6. **Rerun this model on calendar-year 2026 payroll** once each country's rules are final, and have management confirm the figures after consulting workers' representatives (Article 9(6)).
 
-## 12. Method, choices and limits
+## 13. Method, choices and limits
 
 - **Two engines, one answer.** Every figure is computed in pandas and again by live formulas in [the workbook](../deliverables/pay_transparency_model.xlsx); its Reconciliation sheet checks each pair, and CI recalculates the workbook with LibreOffice and fails on any mismatch.
 - **Where the Directive leaves a choice, the choice is stated.** Pay includes base, bonus, commission and allowances; hourly pay uses contractual hours; components gaps (b) and (d) are among recipients; quartile bands are four equal groups by hourly pay with ties broken by row order; a category is flagged at 5% in either direction on hourly or annual pay. Full list in [docs/method.md](../docs/method.md).

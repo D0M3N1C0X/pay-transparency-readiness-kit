@@ -4,7 +4,7 @@ One section per employer: what the data show, then what has to happen before the
 
 ## IT · Milan
 
-**Basis:** D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9. National status: Transposed (checked 2026-12-02).
+**Basis:** D.lgs. 96/2026: items on livello retributivo (art. 3(1)(b)); thresholds and dates as in Art. 9. National status: Transposed (checked 2026-12-03).
 
 **Reporting:** every year, 1,053 workers; first report by 7 June 2027 on the previous calendar year [V08, N01, N02, N04, N11, N12, N14].
 
@@ -26,7 +26,7 @@ One section per employer: what the data show, then what has to happen before the
 
 ## PL · Kraków
 
-**Basis:** Directive (EU) 2023/970 Art. 9, pending a national reporting act. National status: Partly transposed (checked 2026-12-02).
+**Basis:** Directive (EU) 2023/970 Art. 9, pending a national reporting act. National status: Partly transposed (checked 2026-12-03).
 
 **Reporting:** every year, 1,156 workers; first report by 7 June 2027 on the previous calendar year [V08].
 
@@ -48,7 +48,7 @@ One section per employer: what the data show, then what has to happen before the
 
 ## DE · Munich
 
-**Basis:** Directive (EU) 2023/970 Art. 9, pending a national reporting act. National status: Not transposed (checked 2026-12-02).
+**Basis:** Directive (EU) 2023/970 Art. 9, pending a national reporting act. National status: Not transposed (checked 2026-12-03).
 
 **Reporting:** every year, 741 workers; first report by 7 June 2027 on the previous calendar year [V08].
 
@@ -70,7 +70,7 @@ One section per employer: what the data show, then what has to happen before the
 
 ## ES · Barcelona
 
-**Basis:** Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report. National status: Transposed (checked 2026-12-02).
+**Basis:** Real Decreto-ley 39/2026: items of RD 902/2020 art. 11(1); 50 workers or more report. National status: Transposed (checked 2026-12-03).
 
 **Reporting:** every year, 493 workers; first report by 8 June 2027 on the previous calendar year [V08, N09, N15, N16].
 

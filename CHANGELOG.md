@@ -5,7 +5,23 @@ in [docs/roadmap.md](docs/roadmap.md).
 
 ## [Unreleased]
 
+### Added
+
+- **Remedies priced three ways** (`src/remedies.py`, report section 10): close the gap, bring it under the line (4%,
+  with margin) or equal pay role by role, then the category's gap measured again; the weakest option says why.
+  **Pay ranges for job adverts** (Article 5(1)): who sits below the minimum their own role would advertise, by sex,
+  and what lifting them costs.
+- **One-page brief** for the board (`src/build_brief.py`, `deliverables/brief.pdf`), rendered by
+  `tools/render_brief.py`, which refuses more than one page; tests tie its figures to the report.
+- **In-house playbook** (`docs/playbook.md`) and **templates** in English and Italian (`templates/`): job advert pay
+  range, justification evidence file, remediation decision memo, joint pay assessment plan (Article 10(2)-(3), read
+  in EUR-Lex on 3 December 2026).
+
 ### Changed
+
+- **Sources rechecked on 3 December 2026**: Spain's Real Decreto-ley 39/2026 convalidated by the Congress's
+  Diputación Permanente (BOE-A-2026-25022, read in the BOE); Germany, Poland and Italy's implementing decrees: no
+  adoption found. `checked_on` moves to 3 December 2026.
 
 - **Spain has transposed the Directive**: Real Decreto-ley 39/2026 of 17 November 2026 (BOE No. 287, in force 19 November),
   read in the BOE on 2 December 2026. `data/transposition.csv` moves Spain from Draft to Transposed, with its own threshold

@@ -177,6 +177,33 @@ the number cannot say, in `src/certainty.py`:
 The rebuilt salaries can sit up to 25 euro away from the ones the source would have drawn, because the source
 rounded salaries to 50 after taking the residual off.
 
+## Remedies, priced three ways
+
+`src/remedies.py`, report section 10. For each flagged category with at least five workers of each sex:
+
+| Remedy | Computation | What it buys |
+|---|---|---|
+| **Close the gap** | (mean hourly pay of the higher-paid sex - of the lower-paid) × annual hours of the lower-paid sex | The upper bound of section 4 |
+| **Under the line** | A uniform hourly uplift to every lower-paid worker until both the hourly and the annual gap are 4% | Avoids the joint pay assessment; leaves same-role differences in place |
+| **Role by role** | Each lower-paid worker lifted to the other sex's mean hourly pay in the same role, where both sexes hold it; the category's gap measured again | An equal-pay review's first step; shows whether the gap is within roles or between them |
+
+**Why 4%, not 4.99%.** Section 7 shows a category's gap moving by more than a point between the snapshot and a full
+year of pay. A remedy that lands at 4.9% is a flag next year. **Why "under the line" is the weakest option.** The
+5% line is the trigger for a joint pay assessment (Article 10(1)); the principle of equal pay for work of equal value
+(Article 4) has no threshold. **Why role by role can cost more than closing the gap.** It lifts everyone below the
+other sex's average for their role and lowers no one, so it pays for the spread inside each role. *Alternatives
+rejected:* a regression-adjusted remedy (lift each person to their predicted pay), which needs a pay model the
+employer must defend factor by factor, and which hides the choice of factors inside the model.
+
+## Pay ranges for job adverts
+
+Article 5(1) gives applicants the initial pay or its range before the interview. For each employer and role with at
+least five incumbents, the module draws a range at 15% either side of the median base pay, an illustrative spread a
+client replaces with its own pay structure, and counts the incumbents below the minimum and above the maximum, by
+sex, with the cost of lifting them to the minimum. Base pay only, because a job advert states base pay. *What it
+leaves out:* the market. A range set below the market fills slowly; one above the internal structure creates the
+same conversation the other way round.
+
 ## Two engines, one answer
 
 Every figure is computed twice:

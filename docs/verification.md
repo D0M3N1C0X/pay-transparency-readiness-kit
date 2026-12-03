@@ -52,7 +52,7 @@ Office ([CELEX 32023L0970](https://eur-lex.europa.eu/eli/dir/2023/970/oj)).
 | N06 | Poland: draft act on reporting and information rights published 29 April 2026; in force six months after publication; 250+ yearly, 100-249 every three years; later reports by 31 March | [DLA Piper, 18 May 2026](https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/Poland-publishes-new-draft-legislation-implementing-the-Gender-Pay-Transparency-Directive) | Single source · adoption after May 2026 **to verify** |
 | N07 | **Germany**: no transposing act adopted; Bundestag press notice of 16 July 2026 | [Ius Laboris tracker, updated 26 August 2026](https://iuslaboris.com/insights/eu-pay-transparency-directive-which-countries-have-transposed/) | Single source · **to verify** |
 | N08 | Germany: the Entgelttransparenzgesetz (2017) remains in force until replaced | - | Background |
-| N09 | **Spain** transposed with Real Decreto-ley 39/2026 of 17 November 2026, published in BOE No. 287 of 18 November 2026, in force 19 November 2026. Employers with 50 or more workers report to the Comisión para el seguimiento de la transparencia retributiva, yearly from 250, every three years from 50 to 249; first reports before 8 June 2027 (150 or more) and before 8 June 2031 (50-149) | [BOE-A-2026-24121](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121): preamble; RD 902/2020 art. 11(1), (3) and transitional provision 2 as amended; final provision 7 | Verified on the BOE text, 2 December 2026. Replaces the August draft. Validation by the Congress (BOE-A-2026-25022, 26 November 2026) **to verify** |
+| N09 | **Spain** transposed with Real Decreto-ley 39/2026 of 17 November 2026, published in BOE No. 287 of 18 November 2026, in force 19 November 2026. Employers with 50 or more workers report to the Comisión para el seguimiento de la transparencia retributiva, yearly from 250, every three years from 50 to 249; first reports before 8 June 2027 (150 or more) and before 8 June 2031 (50-149) | [BOE-A-2026-24121](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121): preamble; RD 902/2020 art. 11(1), (3) and transitional provision 2 as amended; final provision 7 | Verified on the BOE text, 2 December 2026. Replaces the August draft. Convalidated by the Congress's Diputación Permanente on 26 November 2026: [BOE-A-2026-25022](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25022), BOE No. 296 of 28 November 2026, read 3 December 2026 · Verified |
 | N15 | Spain: the pay register must justify an average gap of 25% or more from 50 workers and of 5% or more from 100; job offers state the starting pay and may not ask pay history; information requests answered within two months | BOE-A-2026-24121: ET art. 28(3); Ley 3/2023 art. 5(g); RD 902/2020 art. 10(4) | Verified |
 | N16 | Spain: employers of 50 or more give the reporting items to the Comisión after consulting the workers' legal representatives; the gap by category (item g) goes to all workers and their representatives | [BOE-A-2026-24121](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121): RD 902/2020 art. 11(1), (4) as amended | Verified on the BOE text, 2 December 2026 |
 | N10 | Spain: existing pay-register and pay-audit duties (Royal Decree 902/2020) | - | Background |
@@ -77,6 +77,16 @@ the 9 October recheck; it now carries this date. Source:
 ### Rechecked on 2 December 2026
 
 **Spain** has transposed: Real Decreto-ley 39/2026, read in the BOE (N09, N15). Its reporting threshold is lower than the Directive's: 50 workers, not 100. **Poland**: the reporting act is still not adopted; firms expect entry into force in early 2027 ([TGC Corporate Lawyers](https://www.tgc.eu/en/specializations/labour-law/pay-transparency/)). **Germany**: no government bill found; the 2017 Entgelttransparenzgesetz still applies (practitioner guides only, e.g. [gleichstellungakademie.de, October 2026](https://www.gleichstellungakademie.de/entgelttransparenzgesetz-aktueller-stand/)). **Italy**: no ministerial decree on data collection found (N14 stays **to verify**). `checked_on` carries this date for all four rows.
+
+### Rechecked on 3 December 2026
+
+**Spain**: the convalidation of Real Decreto-ley 39/2026 read in the BOE (N09): the decree stays in force; it may
+still be amended if processed as a bill. **Germany**: no transposing act adopted; a Bundestag document summary
+lists the bill as announced, with a cabinet decision planned for December 2026 ([bundestagszusammenfasser.de,
+6 November 2026](https://bundestagszusammenfasser.de/details?docid=1240), single source, **to verify**).
+**Poland**: no adoption found; practitioners still describe the reporting act as a draft. **Italy**: no ministerial
+decree on data collection found (N14 stays **to verify**). `checked_on` carries this date for all four rows.
+Article 5(1)-(2) and Article 10(2)-(3) of the Directive reread in EUR-Lex for the new templates (V04, V12).
 
 ## Job evaluation guidance
 

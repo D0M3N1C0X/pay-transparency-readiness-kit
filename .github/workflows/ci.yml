@@ -41,7 +41,7 @@ jobs:
 
       - name: Text outputs are unchanged
         run: |
-          git diff --exit-code --stat -- data reports tableau web tests/fixtures deliverables/filing \
+          git diff --exit-code --stat -- data reports tableau web tests/fixtures deliverables/filing deliverables/brief.html \
             || (echo "::error::Rebuilding changed a committed output - the pipeline is not deterministic" && exit 1)
 
       - name: Office files have the same content
