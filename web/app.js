@@ -1141,7 +1141,7 @@ function sezioneItalia() {
       return `<tr><td class="l"><b>${esc(r.category)}</b></td><td>${r.women}</td><td>${r.men}</td>
         ${r.small_cell ? `<td>${lock}</td><td>${lock}</td>` : `<td><b>${pct(r.gap_hourly)}</b></td><td>${pct(r.gap_annual)}</td>`}
         <td class="l">${pill(r.status)}</td><td class="l">${d.status ? pill(d.status) : "–"}</td>
-        <td>${r.status !== "flag" ? "–" : r.small_cell ? lock : soldi(r.remedy_cost)}</td></tr>`; }).join("");
+        <td>${r.status !== "flag" ? "–" : r.small_cell ? lock : r.remedy_basis === "annual_only" ? esc(t("annualOnlyReview")) : soldi(r.remedy_cost)}</td></tr>`; }).join("");
   const cambiano = righe.filter((r) => dirRow.get(r.category)?.status !== r.status).length;
   const f = risultato.fisse;
   $("nota-italia").textContent = `${cambiano ? t("italiaCambia", { n: cambiano }) : t("italiaUguale")} ${f.length ? t("italiaFisse", { c: f.join(", ") }) : t("italiaSoloBase")}`;
@@ -1289,7 +1289,7 @@ $("scarica-xlsx").addEventListener("click", () => {
       [t("hCategoria"), t("donne"), t("uomini"), `${t("hDivOrario")} (%)`, `${t("hDivAnnuo")} (%)`, t("hEsitoIt"), t("hEsitoDir"), t("hCosto")],
       ...risultato.nscreen.filter((r) => r.country === c).map((r) => [r.category, r.women, r.men,
         r.small_cell ? t("riservato") : p100(r.gap_hourly), r.small_cell ? t("riservato") : p100(r.gap_annual), stato(r.status),
-        stato(dirStato.get(r.category)), r.status !== "flag" ? "" : r.small_cell ? t("riservato") : Math.round(r.remedy_cost)]),
+        stato(dirStato.get(r.category)), r.status !== "flag" ? "" : r.small_cell ? t("riservato") : r.remedy_basis === "annual_only" ? t("annualOnlyReview") : Math.round(r.remedy_cost)]),
       [], [risultato.fisse.length ? t("italiaFisse", { c: risultato.fisse.join(", ") }) : t("italiaSoloBase")]],
       widths: [60, 22, 22, 14, 14, 20, 20, 14] });
   }
