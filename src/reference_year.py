@@ -39,8 +39,14 @@ def compare(snapshot: pd.DataFrame, period: pd.DataFrame | None = None) -> dict:
     fs, fp = _flags(scr_s), _flags(scr_p)
     flagged_p = scr_p[scr_p["status"] == article10.STATUS_FLAG]
     annual_only = flagged_p[flagged_p["remedy_basis"] == "annual_only"]
-    priced_s = scr_s[(scr_s["status"] == article10.STATUS_FLAG) & (scr_s["remedy_basis"] == "hourly") & (scr_s["small_cell"] == 0)]
-    priced_p = flagged_p[(flagged_p["remedy_basis"] == "hourly") & (flagged_p["small_cell"] == 0)]
+    priced_s = scr_s[
+        (scr_s["status"] == article10.STATUS_FLAG)
+        & (scr_s["remedy_basis"] == "hourly")
+        & (scr_s["small_cell"] == 0)
+    ]
+    priced_p = flagged_p[
+        (flagged_p["remedy_basis"] == "hourly") & (flagged_p["small_cell"] == 0)
+    ]
     verdicts = certainty.intervals(snapshot).set_index(["country", "category"])["verdict"]
     new = sorted(fp - fs)
     leavers = period[period["period_status"].isin(LEFT)]
