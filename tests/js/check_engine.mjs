@@ -49,6 +49,27 @@ V.cases.forEach((c, k) => {
     for (const [key, v] of Object.entries(e)) expect(close(a[key], v), `case ${k} obligations ${e.country} ${key}: ${a[key]} vs ${v}`);
   }
 });
+// Regression: annual-only gaps must remain flagged but must not be assigned an hourly remediation price.
+const synthetic = (gender, base_pay, weekly_hours) => ({ worker_id: gender, country: "IT", gender,
+  category: "Annual-only test", base_pay, components: [], fixed: [], weekly_hours });
+const annualOnly = screen(derive([
+  synthetic("F", 33280, 32), synthetic("M", 41600, 40)
+], V.cfg), ["IT"], ["Annual-only test"], V.cfg)[0];
+expect(annualOnly.status === "flag" && annualOnly.remedy_basis === "annual_only", "annual-only gap remains flagged for review");
+expect(annualOnly.remedy_cost === 0 && annualOnly.remedy_cost_status.startsWith("Not estimated: annual-only gap"),
+  "annual-only gap is not presented as a priced zero-cost remediation");
+const smallHourly = screen(derive([
+  synthetic("F", 19.02 * 32 * 52, 32), synthetic("M", 20 * 40 * 52, 40)
+], V.cfg), ["IT"], ["Annual-only test"], V.cfg)[0];
+expect(Math.abs(smallHourly.gap_hourly) < V.cfg.threshold && smallHourly.status === "flag"
+  && smallHourly.remedy_basis === "annual_only" && smallHourly.remedy_cost === 0,
+  "sub-threshold hourly gap is not priced just because the annual gap flags");
+const hourlyGap = screen(derive([
+  synthetic("F", 19 * 40 * 52, 40), synthetic("M", 20 * 40 * 52, 40)
+], V.cfg), ["IT"], ["Annual-only test"], V.cfg)[0];
+expect(hourlyGap.remedy_basis === "hourly" && hourlyGap.remedy_cost > 0,
+  "hourly remediation is priced when the hourly threshold is met");
+
 // Reading values the way payroll exports write them
 for (const [v, s] of [["F", "F"], ["donna", "F"], ["Kobieta", "F"], ["M", "M"], ["Uomo", "M"], ["Mężczyzna", "M"], ["X", null], ["", null],
   ["d", null], ["h", null], ["Mujeres", "F"], ["Hombres", "M"], ["Frauen", "F"]])
