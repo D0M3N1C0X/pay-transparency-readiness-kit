@@ -262,7 +262,7 @@ const UI = {
     quartili: "Donne e uomini in ogni quartile retributivo, indicatore (f)", donne: "Donne", uomini: "Uomini", quartile: "Quartile {q}",
     qBassa: "il più basso", qAlta: "il più alto",
     categorie: "Categorie di lavoratori, indicatore (g) e articolo 10",
-    hDivOrario: "Divario, orario", hDivAnnuo: "Divario, annuo", hDivBase: "Divario, paga base", hEsito: "Esito", hCosto: "Tetto del costo",
+    hDivOrario: "Divario, orario", hDivAnnuo: "Divario, annuo", hDivBase: "Divario, paga base", hEsito: "Esito", hCosto: "Stima remediation / valutazione", annualOnlyReview: "Verificare orario/composizione — non stimato", notaAnnualeOnly: "{n} segnalazioni basate solo sul divario annuo richiedono una verifica di orario e composizione della retribuzione; il costo di remediation non è stimato.",
     hGiust: "Giustificazione o rimedio", hMediaD: "Donne, media oraria", hMediaU: "Uomini, media oraria",
     sFlag: "Giustificare o correggere", sOk: "Sotto il 5%", sOneSex: "Un solo sesso",
     giustPh: "Il motivo neutro rispetto al genere, o il rimedio e la sua data",
