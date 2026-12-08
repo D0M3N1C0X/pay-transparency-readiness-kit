@@ -112,6 +112,7 @@ Where the Directive leaves room, the kit makes a choice and says why. The ones t
 - **Pay level means hourly and annual pay.** Items (a) and (c) are reported both ways, because Article 3 defines pay
   level as both; a part-time-heavy workforce can look fair on one and not on the other.
 - **A category is flagged in either direction**, on hourly or annual pay. A gap against men is still a gap.
+- **An annual-only flag is not a priced remediation.** It remains flagged; review hours, part-year service and pay composition. A cost estimate is shown only when the hourly gap itself reaches 5%.
 - **In Italy, both measures.** The decree computes the gaps and the 5% test on fixed and continuing pay; the
   Directive on total pay. The kit reports both for Milan, counts allowances paid by a general rule as fixed and leaves
   bonus and commission out, and names the open question (an individual superminimo).
