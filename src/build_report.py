@@ -82,7 +82,7 @@ def weights_test(w: pd.DataFrame, cats: pd.DataFrame) -> dict:
     return {"roles": moved, "workers": int(w["role"].isin(moved["role"]).sum()), "n_roles": len(ours),
             "only_ours": sorted(flags(cats) - flags(other)), "only_eige": sorted(flags(other) - flags(cats)),
             "flags_eige": len(flags(other)),
-            "cost_eige": float(other.loc[other["status"] == article10.STATUS_FLAG, "remedy_cost"].sum())}
+            "cost_eige": float(other.loc[(other["status"] == article10.STATUS_FLAG) & (other["remedy_basis"] == "hourly"), "remedy_cost"].sum())}
 
 
 def facts(w: pd.DataFrame) -> dict:
@@ -125,15 +125,17 @@ def italy(add, w, ind, nat, cats, ncats) -> None:
     n = ncats[ncats["country"] == "IT"].set_index("category")
     show = [c for c in n.index if n.loc[c, "status"] == article10.STATUS_FLAG or d.loc[c, "status"] == article10.STATUS_FLAG]
     add(md_table(["Category", "Hourly gap, total pay", "Hourly gap, livello retributivo", "Annual gap, livello retributivo",
-                  "Status, Italy", "Cost to close, Italy"],
+                  "Status, Italy", "Cost estimate / assessment"],
                  [[c, pct(d.loc[c, "gap_hourly"]), pct(n.loc[c, "gap_hourly"]), pct(n.loc[c, "gap_annual"]),
-                   n.loc[c, "status"], eur(n.loc[c, "remedy_cost"])] for c in show], "lrrrlr"))
+                   n.loc[c, "status"], ("Review hours/pay mix; not priced" if n.loc[c, "remedy_basis"] == "annual_only"
+                                        else eur(n.loc[c, "remedy_cost"]))] for c in show], "lrrrlr"))
     add("")
     changed = [c for c in n.index if n.loc[c, "status"] != d.loc[c, "status"]]
     shift = n["gap_hourly"] - d["gap_hourly"]
     up, down = shift.idxmax(), shift.idxmin()
-    cost_d = d.loc[d["status"] == article10.STATUS_FLAG, "remedy_cost"].sum()
-    cost_n = n.loc[n["status"] == article10.STATUS_FLAG, "remedy_cost"].sum()
+    cost_d = d.loc[(d["status"] == article10.STATUS_FLAG) & (d["remedy_basis"] == "hourly"), "remedy_cost"].sum()
+    cost_n = n.loc[(n["status"] == article10.STATUS_FLAG) & (n["remedy_basis"] == "hourly"), "remedy_cost"].sum()
+    annual_only_n = int(((n["status"] == article10.STATUS_FLAG) & (n["remedy_basis"] == "annual_only")).sum())
     add("What changes, and why it matters for the justification:")
     add("")
     if changed:
@@ -150,7 +152,8 @@ def italy(add, w, ind, nat, cats, ncats) -> None:
         add(f"- **In {up}, the hourly gap rises from {pct(d.loc[up, 'gap_hourly'])} to {pct(n.loc[up, 'gap_hourly'])}**: "
             f"bonus and commission partly offset a gap in fixed pay, and the decree takes that offset away. The "
             f"justification has to be about fixed pay.")
-    add(f"- **The cost ceiling for Milan moves from {eur(cost_d)} to {eur(cost_n)} a year.**")
+    add(f"- **The priced hourly-gap estimate for Milan moves from {eur(cost_d)} to {eur(cost_n)} a year.** "
+        f"{annual_only_n} annual-only flags under the Italian measure remain unpriced pending an hours/pay-composition review.")
     add("- **Keep both measures on file.** The Directive sets the floor and the Commission is checking national "
         "laws for conformity; if the narrower definition does not survive, the total-pay figures are the ones "
         "that count. Whether an individual superminimo or a role allowance is \"fixed and continuing\" is the open "
@@ -505,7 +508,9 @@ def write(w: pd.DataFrame) -> dict:
     G = ind["Group"]
     first = obl["first_report"].min()
     remedy_by = obl["remedy_by"].min()
-    total_cost = flagged["remedy_cost"].sum()
+    annual_only = flagged[flagged["remedy_basis"] == "annual_only"]
+    priced = flagged[flagged["remedy_basis"] == "hourly"]
+    total_cost = priced["remedy_cost"].sum()
     counts = ready["status"].value_counts()
     rate = f["sales_rate"]
     gap_widening = G["a_mean_gap_hourly"] - G["base_mean_gap_hourly"]
@@ -543,8 +548,9 @@ def write(w: pd.DataFrame) -> dict:
         f"objective, gender-neutral justification or a remedy within six months of the report "
         f"({day(remedy_by)}); otherwise a joint pay assessment with workers' representatives follows "
         f"(Article 10).")
-    add(f"- **Closing those gaps outright would cost at most {eur_m(total_cost)} a year**, before any part of "
-        f"them is justified.")
+    add(f"- **The priced upper-bound estimate for hourly gaps is {eur_m(total_cost)} a year.** "
+        f"{len(annual_only)} annual-only flags are not priced: review working hours and pay composition before "
+        "estimating remediation. Any justified part of an hourly gap reduces its estimate.")
     add(f"- **The organisation is not ready yet:** of 14 obligations, {counts.get('Ready', 0)} is in place, "
         f"{counts.get('Partial', 0)} are partly in place and {counts.get('Gap', 0)} are missing - pay ranges in "
         f"vacancies, published progression criteria and a route for workers' information requests among them.")
@@ -640,18 +646,19 @@ def write(w: pd.DataFrame) -> dict:
     add("")
     drivers = {(r.country, r.category): driver(r._asdict()) for r in flagged.itertuples()}
     rows = [[ENTITIES[r.country], r.category, f"{r.women} / {r.men}", pct(r.gap_hourly), pct(r.gap_annual),
-             drivers[(r.country, r.category)], eur(r.remedy_cost)]
+             drivers[(r.country, r.category)],
+             "Review hours/pay mix; not priced" if r.remedy_basis == "annual_only" else eur(r.remedy_cost)]
             for r in flagged.sort_values("remedy_cost", ascending=False).itertuples()]
     by_base = sum(d.startswith("Base pay") for d in drivers.values())
     by_comp = sum(d.startswith("Components") for d in drivers.values())
     add(md_table(["Employer", "Category", "Women / men", "Hourly gap", "Annual gap", "Main driver",
-                  "Cost to close, upper bound"], rows, "llrrrlr"))
+                  "Cost estimate / assessment"], rows, "llrrrlr"))
     add("")
     small = cats[cats["small_cell"] == 1]
-    add(f"*Cost to close: the lower-paid sex's average hourly pay lifted to the other's, for all their hours, a "
-        f"year. {len(small)} categories have fewer than {MIN_CELL} workers of one sex "
-        f"({', '.join(f'{ENTITIES[r.country]} {r.category}' for r in small.itertuples())}); their figures should "
-        f"go only to workers' representatives, the labour inspectorate or the equality body (Article 12(3)).*")
+    add(f"*For hourly flags, the estimate lifts the lower-paid sex's average hourly pay to the other's for all "
+        f"their hours over a year. Annual-only flags are not priced: review hours and pay composition first. "
+        f"{len(small)} categories have fewer than {MIN_CELL} workers of one sex; their figures should go only to "
+        f"workers' representatives, the labour inspectorate or the equality body (Article 12(3)).*")
     add("")
     add("How to read the list:")
     add("")
