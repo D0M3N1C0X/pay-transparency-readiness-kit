@@ -11,7 +11,7 @@
 - **Every employer reports every year, starting 7 June 2027.** All four have 250 workers or more, so the first report covers pay in 2026 (Article 9(2)).
 - **The gender pay gap on hourly pay is 17.6% across the group**, from 14.5% in DE · Munich to 21.5% in ES · Barcelona. On base pay alone it is 15.4% - the figure hr-people-analytics reports - so bonuses, commission and allowances add 2.2 points.
 - **12 of 28 categories of workers show a difference of 5% or more.** Each needs an objective, gender-neutral justification or a remedy within six months of the report (7 December 2027); otherwise a joint pay assessment with workers' representatives follows (Article 10).
-- **The priced upper-bound estimate for hourly gaps is €1.8 million a year.** 2 annual-only flags are not priced: review working hours and pay composition before estimating remediation. Any justified part of an hourly gap reduces its estimate.
+- **The priced upper-bound estimate for hourly gaps is €1.8 million a year.** 1 annual-only flags are not priced: review working hours and pay composition before estimating remediation. 1 small-cell flags are withheld from this cost total. Any justified part of an hourly gap reduces its estimate.
 - **The organisation is not ready yet:** of 14 obligations, 1 is in place, 6 are partly in place and 7 are missing - pay ranges in vacancies, published progression criteria and a route for workers' information requests among them.
 - **Italy measures the gap on fixed pay, and the Milan figures change.** The decree counts only fixed and continuing pay (livello retributivo): the Milan gap is 18.0% on that measure against 19.7% on total pay. The same categories are flagged; what each one has to justify is not the same (section 5).
 - **The law is settled in two countries of four.** Legislative Decree No. 96 of 7 May 2026 in Italy and Real Decreto-ley 39/2026 of 17 November 2026 in Spain transpose the Directive; Poland has transposed the recruitment rules only; Germany has not finished.
@@ -82,7 +82,7 @@ Categories come from a gender-neutral job evaluation: every role is scored 1-5 o
 | IT · Milan | Cat G | 7 / 20 | 10.5% | 10.5% | Components (5.4 of 10.5 pts) | €95,319 |
 | ES · Barcelona | Cat E | 28 / 41 | 5.0% | 4.4% | Components (2.8 of 5.0 pts) | €82,584 |
 | IT · Milan | Cat A | 72 / 55 | 4.1% | 5.4% | Hours worked: flagged on annual pay only | Review hours/pay mix; not priced |
-| ES · Barcelona | Cat G | 4 / 9 | 2.4% | 7.1% | Hours worked: flagged on annual pay only | Review hours/pay mix; not priced |
+| ES · Barcelona | Cat G | 4 / 9 | 2.4% | 7.1% | Hours worked: flagged on annual pay only | Withheld: small cell |
 
 *For hourly flags, the estimate lifts the lower-paid sex's average hourly pay to the other's for all their hours over a year. Annual-only flags are not priced: review hours and pay composition first. 2 categories have fewer than 5 workers of one sex; their figures should go only to workers' representatives, the labour inspectorate or the equality body (Article 12(3)).*
 
@@ -118,7 +118,7 @@ What changes, and why it matters for the justification:
 - **The same categories are flagged under both measures**, so the Milan employer's to-do list does not change. What has to be justified does.
 - **In Cat G, the hourly gap falls from 10.5% to 6.1%** once bonus and commission are left out: 4.4 of its points sit outside the Italian 5% test, but they stay in items (b) and (d) and in any equal-pay claim.
 - **In Cat A, the hourly gap rises from 4.1% to 6.1%**: bonus and commission partly offset a gap in fixed pay, and the decree takes that offset away. The justification has to be about fixed pay.
-- **The priced hourly-gap estimate for Milan moves from €427,231 to €503,242 a year.** 0 annual-only flags under the Italian measure remain unpriced pending an hours/pay-composition review.
+- **The priced hourly-gap estimate for Milan moves from €427,231 to €503,242 a year.** 0 annual-only flags under the Italian measure remain unpriced pending an hours/pay-composition review; 0 small-cell flags are withheld.
 - **Keep both measures on file.** The Directive sets the floor and the Commission is checking national laws for conformity; if the narrower definition does not survive, the total-pay figures are the ones that count. Whether an individual superminimo or a role allowance is "fixed and continuing" is the open question; the ministerial decrees on the data to collect (art. 9(4)(b)) are the likelier place for an answer.
 - **The excluded components stay visible.** Item (g) still breaks each category's gap down into ordinary base pay and complementary or variable components (art. 9(1)(g)), and items (b) and (d) report the components on their own.
 
@@ -166,7 +166,7 @@ The statutory report does not look at the people on the payroll on one day: it c
 - **The hourly gap is 16.8% over the year against 17.6% at the snapshot.** The people who left had a smaller gap between them (14.2%) than the people who stayed or joined (17.1%).
 - **15 categories are flagged instead of 12, and only 8 are the same.** DE · Munich Cat E, ES · Barcelona Cat B, ES · Barcelona Cat E, ES · Barcelona Cat G drop out; DE · Munich Cat A, DE · Munich Cat G, ES · Barcelona Cat C, IT · Milan Cat C, IT · Milan Cat E, PL · Kraków Cat C, PL · Kraków Cat G come in. All 7 newcomers were marked *could cross* in section 6, and none was clearly below 5%: the interval says which categories to watch.
 - **7 of the 15 flags come from annual pay alone.** Someone paid for four months has a low annual total whatever their rate, so where women and men joined or left in different numbers, the annual gap moves with turnover, not with pay: the median annual gap falls from 16.7% to 12.9%. The Directive defines pay level as annual and hourly pay but does not say how to count a part-year worker's annual pay. The kit reports it as paid, as the browser's actual-pay mode does, and reads an annual-only flag as a question of time worked to explain, not a rate to remedy; national guidance may settle it otherwise.
-- **The cost ceiling is €1.34 million a year instead of €1.82 million.** The 8 flags that stay carry 87% of it: the expensive categories are the stable ones.
+- **The priced hourly-gap estimate is €1.34 million a year instead of €1.82 million.** 7 annual-only flags remain unpriced and 1 small-cell flags are withheld. The 8 categories that stay flagged carry 87% of the priced estimate.
 
 ![The category screen on the reference year](figures/05_reference_year_screen.svg)
 
