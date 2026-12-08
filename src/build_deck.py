@@ -514,8 +514,8 @@ def build(w=None) -> Path:
     decisions = [
         ("Mandate the job evaluation", "Owner: Reward, with workers' representatives in each country. Categories "
                                        "decide every later number."),
-        (f"Reserve up to €{flagged['remedy_cost'].sum() / 1e6:.1f}M a year",
-         "A ceiling for remedies, released category by category once justifications are reviewed."),
+        (f"Reserve up to €{flagged.loc[flagged['remedy_basis'] == 'hourly', 'remedy_cost'].sum() / 1e6:.1f}M a year",
+         f"Priced hourly-gap estimate only; {int((flagged['remedy_basis'] == 'annual_only').sum())} annual-only flags require an hours/pay-composition review."),
         ("Name owners for Articles 5 to 7", "Recruitment, pay criteria and information requests, live before the "
                                            "first report."),
     ]
