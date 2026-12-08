@@ -49,8 +49,8 @@ gaps and why, and what would closing them cost.
 
 **What to do about the flags.** For categories whose hourly gap itself reaches 5%, the toolkit prices three remedies:
 closing the gap outright (€1.8 million a year at most), bringing it just under the line (€0.9 million, the weakest
-remedy: the 5% line triggers an assessment, it is not a safe harbour) and equal pay role by role (€1.4 million),
-which clears 10 of 11 comparable categories. Annual-only flags remain visible but are not priced until hours and
+remedy: the 5% line triggers an assessment, it is not a safe harbour) and equal pay role by role (€1.3 million),
+which clears 9 of 10 comparable categories. Annual-only flags remain visible but are not priced until hours and
 pay composition are reviewed; small-cell costs are withheld. And before any job advert carries a pay range, 351
 people are paid below the minimum their own role would advertise, 56% of them women.
 
