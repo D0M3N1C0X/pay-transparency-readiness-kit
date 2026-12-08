@@ -11,7 +11,7 @@
 - **Every employer reports every year, starting 7 June 2027.** All four have 250 workers or more, so the first report covers pay in 2026 (Article 9(2)).
 - **The gender pay gap on hourly pay is 17.6% across the group**, from 14.5% in DE · Munich to 21.5% in ES · Barcelona. On base pay alone it is 15.4% - the figure hr-people-analytics reports - so bonuses, commission and allowances add 2.2 points.
 - **12 of 28 categories of workers show a difference of 5% or more.** Each needs an objective, gender-neutral justification or a remedy within six months of the report (7 December 2027); otherwise a joint pay assessment with workers' representatives follows (Article 10).
-- **Closing those gaps outright would cost at most €1.9 million a year**, before any part of them is justified.
+- **Closing those gaps outright would cost at most €1.8 million a year**, before any part of them is justified.
 - **The organisation is not ready yet:** of 14 obligations, 1 is in place, 6 are partly in place and 7 are missing - pay ranges in vacancies, published progression criteria and a route for workers' information requests among them.
 - **Italy measures the gap on fixed pay, and the Milan figures change.** The decree counts only fixed and continuing pay (livello retributivo): the Milan gap is 18.0% on that measure against 19.7% on total pay. The same categories are flagged; what each one has to justify is not the same (section 5).
 - **The law is settled in two countries of four.** Legislative Decree No. 96 of 7 May 2026 in Italy and Real Decreto-ley 39/2026 of 17 November 2026 in Spain transpose the Directive; Poland has transposed the recruitment rules only; Germany has not finished.
@@ -80,9 +80,9 @@ Categories come from a gender-neutral job evaluation: every role is scored 1-5 o
 | ES · Barcelona | Cat F | 5 / 24 | -5.2% | -7.1% | Base pay (-5.7 of -5.2 pts) | €107,053 |
 | ES · Barcelona | Cat B | 64 / 48 | 5.3% | 5.5% | Base pay (5.2 of 5.3 pts) | €97,880 |
 | IT · Milan | Cat G | 7 / 20 | 10.5% | 10.5% | Components (5.4 of 10.5 pts) | €95,319 |
-| IT · Milan | Cat A | 72 / 55 | 4.1% | 5.4% | Hours worked: flagged on annual pay only | €85,246 |
 | ES · Barcelona | Cat E | 28 / 41 | 5.0% | 4.4% | Components (2.8 of 5.0 pts) | €82,584 |
-| ES · Barcelona | Cat G | 4 / 9 | 2.4% | 7.1% | Hours worked: flagged on annual pay only | €12,024 |
+| IT · Milan | Cat A | 72 / 55 | 4.1% | 5.4% | Hours worked: flagged on annual pay only | €0 |
+| ES · Barcelona | Cat G | 4 / 9 | 2.4% | 7.1% | Hours worked: flagged on annual pay only | €0 |
 
 *Cost to close: the lower-paid sex's average hourly pay lifted to the other's, for all their hours, a year. 2 categories have fewer than 5 workers of one sex (DE · Munich Cat G, ES · Barcelona Cat G); their figures should go only to workers' representatives, the labour inspectorate or the equality body (Article 12(3)).*
 
@@ -93,7 +93,7 @@ How to read the list:
 - **A flag on annual pay only points to hours worked.** Part-time work is a legitimate reason for a lower annual total; the hourly figure is the one to defend.
 - **Gaps in either direction count.** A category where men are paid less is flagged the same way.
 
-**How much the categories depend on the weights.** The EU-wide guidelines on gender-neutral job evaluation (European Commission and EIGE, March 2026) come with preset, illustrative weights of 40% skills, 35% responsibility, 15% effort and 10% working conditions; this kit uses 35/35/15/15. With the guidelines' weights, 4 of 36 roles change category (Operations L4, Tech L4, Finance L4, HR L4), moving 260 workers; 11 categories are flagged instead of 12 (DE · Munich Cat E, PL · Kraków Cat F drop out; DE · Munich Cat F comes in), and the cost ceiling is €1.5 million instead of €1.9 million. The weights are a negotiated choice, not a technical one: agree them with workers' representatives before anyone sees the pay figures, and test them on women- and men-dominated roles, as the guidelines ask. The comparison with the guidelines' method is in [docs/job-evaluation-eige.md](../docs/job-evaluation-eige.md).
+**How much the categories depend on the weights.** The EU-wide guidelines on gender-neutral job evaluation (European Commission and EIGE, March 2026) come with preset, illustrative weights of 40% skills, 35% responsibility, 15% effort and 10% working conditions; this kit uses 35/35/15/15. With the guidelines' weights, 4 of 36 roles change category (Operations L4, Tech L4, Finance L4, HR L4), moving 260 workers; 11 categories are flagged instead of 12 (DE · Munich Cat E, PL · Kraków Cat F drop out; DE · Munich Cat F comes in), and the cost ceiling is €1.2 million instead of €1.8 million. The weights are a negotiated choice, not a technical one: agree them with workers' representatives before anyone sees the pay figures, and test them on women- and men-dominated roles, as the guidelines ask. The comparison with the guidelines' method is in [docs/job-evaluation-eige.md](../docs/job-evaluation-eige.md).
 
 ## 5. Italy measures the gap on fixed pay
 
@@ -118,7 +118,7 @@ What changes, and why it matters for the justification:
 - **The same categories are flagged under both measures**, so the Milan employer's to-do list does not change. What has to be justified does.
 - **In Cat G, the hourly gap falls from 10.5% to 6.1%** once bonus and commission are left out: 4.4 of its points sit outside the Italian 5% test, but they stay in items (b) and (d) and in any equal-pay claim.
 - **In Cat A, the hourly gap rises from 4.1% to 6.1%**: bonus and commission partly offset a gap in fixed pay, and the decree takes that offset away. The justification has to be about fixed pay.
-- **The cost ceiling for Milan moves from €512,477 to €503,242 a year.**
+- **The cost ceiling for Milan moves from €427,231 to €503,242 a year.**
 - **Keep both measures on file.** The Directive sets the floor and the Commission is checking national laws for conformity; if the narrower definition does not survive, the total-pay figures are the ones that count. Whether an individual superminimo or a role allowance is "fixed and continuing" is the open question; the ministerial decrees on the data to collect (art. 9(4)(b)) are the likelier place for an answer.
 - **The excluded components stay visible.** Item (g) still breaks each category's gap down into ordinary base pay and complementary or variable components (art. 9(1)(g)), and items (b) and (d) report the components on their own.
 
@@ -166,7 +166,7 @@ The statutory report does not look at the people on the payroll on one day: it c
 - **The hourly gap is 16.8% over the year against 17.6% at the snapshot.** The people who left had a smaller gap between them (14.2%) than the people who stayed or joined (17.1%).
 - **15 categories are flagged instead of 12, and only 8 are the same.** DE · Munich Cat E, ES · Barcelona Cat B, ES · Barcelona Cat E, ES · Barcelona Cat G drop out; DE · Munich Cat A, DE · Munich Cat G, ES · Barcelona Cat C, IT · Milan Cat C, IT · Milan Cat E, PL · Kraków Cat C, PL · Kraków Cat G come in. All 7 newcomers were marked *could cross* in section 6, and none was clearly below 5%: the interval says which categories to watch.
 - **7 of the 15 flags come from annual pay alone.** Someone paid for four months has a low annual total whatever their rate, so where women and men joined or left in different numbers, the annual gap moves with turnover, not with pay: the median annual gap falls from 16.7% to 12.9%. The Directive defines pay level as annual and hourly pay but does not say how to count a part-year worker's annual pay. The kit reports it as paid, as the browser's actual-pay mode does, and reads an annual-only flag as a question of time worked to explain, not a rate to remedy; national guidance may settle it otherwise.
-- **The cost ceiling is €1.85 million a year instead of €1.91 million.** The 8 flags that stay carry 68% of it: the expensive categories are the stable ones.
+- **The cost ceiling is €1.34 million a year instead of €1.82 million.** The 8 flags that stay carry 87% of it: the expensive categories are the stable ones.
 
 ![The category screen on the reference year](figures/05_reference_year_screen.svg)
 
@@ -206,13 +206,13 @@ Each flagged category needs a justification on objective, gender-neutral criteri
 | J07 | ES · Barcelona | Cat F | -5.2% | Role mix | Base pay | Reward | Yes | €107,053 |
 | J08 | ES · Barcelona | Cat B | 5.3% | Same role | Base pay | Reward with line managers | No | €97,880 |
 | J09 | IT · Milan | Cat G | 10.5% | Rating and part-time | Components | HR business partners, Sales operations, Reward | Yes | €95,319 |
-| J10 | IT · Milan | Cat A | 5.4% † | Time worked | Base pay | HR operations | Yes | €85,246 |
-| J11 | ES · Barcelona | Cat E | 5.1% | Role mix | Components | Reward, Sales operations | No | €82,584 |
-| J12 | ES · Barcelona | Cat G | 7.1% † | Time worked | Components | HR operations | No | €12,024 |
+| J10 | ES · Barcelona | Cat E | 5.1% | Role mix | Components | Reward, Sales operations | No | €82,584 |
+| J11 | IT · Milan | Cat A | 5.4% † | Time worked | Base pay | HR operations | Yes | €0 |
+| J12 | ES · Barcelona | Cat G | 7.1% † | Time worked | Components | HR operations | No | €0 |
 
 - **8 of the 12 justifications are about role mix**: why roles of equal value are paid differently, and how women and men came to hold them. Market data alone will not carry it; the hiring and promotion record has to show the allocation was neutral.
 - **1 is about the same role**, the hardest kind: each pay decision and the criterion behind it.
-- **4 flags do not survive the reference year** (J03, J08, J11, J12). Prepare them all the same: the statutory year decides, and section 6 says they are close calls either way.
+- **4 flags do not survive the reference year** (J03, J08, J10, J12). Prepare them all the same: the statutory year decides, and section 6 says they are close calls either way.
 - **The right to information comes first in practice.** It applies as soon as national law does, a year before the first report and in Italy already: any worker can ask in writing for their own pay level and the average pay levels by sex of their category, answered within two months (Article 7). The categories here are those workers, so the answer comes from the same data: [docs/article7-response.md](../docs/article7-response.md) has a generated reply in Italian and English, and one for a category too small to show averages.
 
 ## 10. Remedies, priced three ways, and the pay ranges a job advert commits to
@@ -234,9 +234,9 @@ Section 4 prices one remedy, closing each gap outright. A reward team weighs thr
 | ES · Barcelona | Cat F | -5.2% | €107,053 | €57,386 | €33,175 | 6 of 24 | 5.1% | flagged |
 | ES · Barcelona | Cat B | 5.3% | €97,880 | €27,561 | €107,736 | 37 of 64 | -0.3% | clear |
 | IT · Milan | Cat G | 10.5% | €95,319 | €58,883 | €87,813 | 5 of 7 | 0.8% | clear |
-| IT · Milan | Cat A | 4.1% | €85,246 | €30,323 | €126,322 | 48 of 72 | -0.5% | clear |
 | ES · Barcelona | Cat E | 5.0% | €82,584 | €17,165 | €76,979 | 15 of 28 | 0.4% | clear |
-| **Total** |  |  | **€1,901,678** | **€865,310** | **€1,392,328** | 357 of 656 |  | 10 of 11 clear |
+| IT · Milan | Cat A | 4.1% | €0 | €30,323 | €126,322 | 48 of 72 | -0.5% | clear |
+| **Total** |  |  | **€1,816,432** | **€865,310** | **€1,392,328** | 357 of 656 |  | 10 of 11 clear |
 
 - **Equal pay role by role clears 10 of the 11 categories** for €1.4 million a year, raising 357 people rather than all 656 of the lower-paid sex. Where it clears a category, the gap sits between people in the same role. Some of those differences may be justified (experience, performance, documented and gender-neutral): the register decides which, and lifting everyone to the average pays for the justified ones too, so this is an upper bound as well. Where it does not (ES · Barcelona Cat F), the gap is which roles each sex holds inside a category of equal value: the answer is the grading or the pay structure, and individual raises will not reach it.
 - **Under the line costs €0.9 million**, the least, and is the weakest remedy: it avoids the joint pay assessment and leaves same-role differences in place, which is what an equal-pay claim is about. The 5% line triggers an assessment (Article 10(1)); it is not a safe harbour, and equal pay for work of equal value (Article 4) applies below it. Where it is chosen, the register still needs a justification for what remains.
