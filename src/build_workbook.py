@@ -608,7 +608,7 @@ class Model:
               "Italy measures the gaps of items (a) and (c), the quartile bands (f) and the 5% test on fixed and continuing "
               "pay (art. 3(1)(b), art. 9, art. 10): base pay plus the components paid by a general rule. Bonus and "
               "commission are left out. The Directive's measure is total pay.")
-        widths(ws, {"A": 3, "B": 52, **{get_column_letter(i): 13 for i in range(3, 15)}})
+        widths(ws, {"A": 3, "B": 52, **{get_column_letter(i): 13 for i in range(3, 15)}, "O": 62})
         it_col, rows9 = self.cols9["IT"], self.item_rows
         ctry, sex = f'{c("country")},"IT"', lambda s: f'{c("gender")},"{s}"'
         cond = f'({c("country")}="IT")*'
@@ -701,7 +701,9 @@ class Model:
         put(ws, f"B{r}", "Total", bold=True)
         put(ws, f"L{r}", f'=COUNTIF(L{first}:L{last},"{article10.STATUS_FLAG}")&" to justify or remedy"', bold=True)
         put(ws, f"N{r}", f"=SUM(N{first}:N{last})", bold=True, fmt=EUR)
-        self.check("Italy", "IT", "Total cost to close, livello retributivo", float(screen["remedy_cost"].sum()), f"Italy!N{r}")
+        annual_only_count = int((screen["remedy_basis"] == "annual_only").sum())
+        put(ws, f"O{r}", f'{annual_only_count} annual-only flags require review; not priced', color=MUTED, italic=True)
+        self.check("Italy", "IT", "Total priced hourly-gap remediation, livello retributivo", float(screen["remedy_cost"].sum()), f"Italy!N{r}")
         self.italy_total = f"Italy!N{r}"
         r += 2
         for note in [
