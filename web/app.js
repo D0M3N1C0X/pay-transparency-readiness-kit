@@ -108,7 +108,7 @@ const UI = {
     f_fte: "Full-time share (FTE)", f_annual_hours: "Contractual hours in the selected calendar year",
     f_payroll_total: "Separate gross total paid in the selected year",
     entitaLabel: "Employer", gruppo: "Group (not a statutory figure)",
-    kLavoratori: "Workers", kDivario: "Mean hourly pay gap", kCategorie: "Categories to justify or remedy", kCosto: "Cost ceiling to close them, a year",
+    kLavoratori: "Workers", kDivario: "Mean hourly pay gap", kCategorie: "Categories to justify or remedy", kCosto: "Priced estimate for hourly gaps, a year",
     obblighi: "What each employer owes, and when",
     obblighiSub: "Article 9(2)-(4): the size of the employer sets how often it reports and from when. A gap of 5% or more in a category has to be justified or remedied within six months of the report (Article 10).",
     categorieSub: "Gap in mean hourly pay, by category of equal value. Right of zero, women are paid less; past the dashed lines the gap reaches 5%. A category needs a justification or a remedy when its hourly or its annual gap reaches 5%, in either direction.",
@@ -119,7 +119,7 @@ const UI = {
     quartili: "Women and men in each quartile pay band, item (f)", donne: "Women", uomini: "Men", quartile: "Band {q}",
     qBassa: "lowest", qAlta: "highest",
     categorie: "Categories of workers, item (g) and Article 10",
-    hDivOrario: "Gap, hourly", hDivAnnuo: "Gap, annual", hDivBase: "Gap, base pay", hEsito: "Status", hCosto: "Cost ceiling",
+    hDivOrario: "Gap, hourly", hDivAnnuo: "Gap, annual", hDivBase: "Gap, base pay", hEsito: "Status", hCosto: "Remediation estimate / assessment", annualOnlyReview: "Review hours/pay mix — not priced", notaAnnualeOnly: "{n} annual-only flags require a review of working hours and pay composition; no remediation cost is estimated.",
     hGiust: "Justification or remedy", hMediaD: "Women, mean hourly", hMediaU: "Men, mean hourly",
     sFlag: "Justify or remedy", sOk: "Below 5%", sOneSex: "One sex only",
     giustPh: "The gender-neutral reason, or the remedy and its date",
@@ -1088,10 +1088,13 @@ function mostra() {
   const it = items[entita], cats = righeEntita();
   const flag = cats.filter((r) => r.status === "flag");
   // small categories stay out of the total: with the other costs on show, it would give theirs away
-  const costo = flag.filter((r) => !r.small_cell).reduce((s, r) => s + r.remedy_cost, 0);
+  const costo = flag.filter((r) => !r.small_cell && r.remedy_basis === "hourly").reduce((s, r) => s + r.remedy_cost, 0);
   const fuori = flag.filter((r) => r.small_cell).length;
+  const annualOnly = flag.filter((r) => !r.small_cell && r.remedy_basis === "annual_only").length;
+  const noteCosto = (fuori ? '<div class="note">' + esc(t("notaCosto", { n: fuori })) + "</div>" : "")
+    + (annualOnly ? '<div class="note">' + esc(t("notaAnnualeOnly", { n: annualOnly })) + "</div>" : "");
   $("kpis").innerHTML = [[t("kLavoratori"), i18n.number(it.workers), ""], [t("kDivario"), pct(it.a_mean_gap_hourly), Math.abs(it.a_mean_gap_hourly) >= CFG.threshold ? "is-bad" : "is-good"],
-    [t("kCategorie"), `${flag.length} / ${cats.length}`, flag.length ? "is-bad" : "is-good"], [t("kCosto"), soldi(costo) + (fuori ? `<div class="note">${esc(t("notaCosto", { n: fuori }))}</div>` : ""), ""]]
+    [t("kCategorie"), `${flag.length} / ${cats.length}`, flag.length ? "is-bad" : "is-good"], [t("kCosto"), soldi(costo) + noteCosto, ""]]
     .map(([k, v, c]) => `<div class="s-kpi ${c}"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`).join("");
   const basisLabel = t(risultato.basis === "actual" ? "basisActual" : "basisAnnualized");
   $("stampa-meta").textContent = nomeEntita(entita) + " · " + t("stampaMeta", { f: t("payrollFileLabel"), basis: basisLabel, year: risultato.year, oggi: data(risultato.oggi), n: i18n.number(it.workers) });
@@ -1194,7 +1197,7 @@ function tabellaCategorie(cats) {
       <td>${r.small_cell ? lock : ora(r.hourly_total_women)}</td><td>${r.small_cell ? lock : ora(r.hourly_total_men)}</td>
       ${r.small_cell ? `<td>${lock}</td><td>${lock}</td><td>${lock}</td><td>${lock}</td>`
         : `<td>${pct(r.gap_base)}</td><td>${pct(r.gap_components)}</td><td><b>${pct(r.gap_hourly)}</b></td><td>${pct(r.gap_annual)}</td>`}<td class="l">${pill(r.status)}</td>
-      <td>${r.status !== "flag" ? "–" : r.small_cell ? lock : soldi(r.remedy_cost)}</td></tr>${r.status !== "flag" ? ""
+      <td>${r.status !== "flag" ? "–" : r.small_cell ? lock : r.remedy_basis === "annual_only" ? esc(t("annualOnlyReview")) : soldi(r.remedy_cost)}</td></tr>${r.status !== "flag" ? ""
         : `<tr class="giust-row"><td class="l" colspan="${entita === "Group" ? 12 : 11}"><label class="s-why" for="g-${esc(k)}">${esc(t("hGiust"))} · ${esc(r.category)}</label>
         <textarea class="giust" id="g-${esc(k)}" data-k="${esc(k)}" placeholder="${esc(t("giustPh"))}">${esc(testo)}</textarea><div class="giust-print">${esc(testo)}</div></td></tr>`}`;
     }).join("");
@@ -1226,7 +1229,7 @@ $("scarica-xlsx").addEventListener("click", () => {
     ...s.map((r) => [nomeEntita(r.country), r.category, r.women, r.men, r.small_cell ? t("riservato") : Math.round(r.hourly_total_women * 100) / 100,
       r.small_cell ? t("riservato") : Math.round(r.hourly_total_men * 100) / 100,
       ...(r.small_cell ? Array(4).fill(t("riservato")) : [p100(r.gap_base), p100(r.gap_components), p100(r.gap_hourly), p100(r.gap_annual)]),
-      stato(r.status), r.status !== "flag" ? "" : r.small_cell ? t("riservato") : Math.round(r.remedy_cost),
+      stato(r.status), r.status !== "flag" ? "" : r.small_cell ? t("riservato") : r.remedy_basis === "annual_only" ? t("annualOnlyReview") : Math.round(r.remedy_cost),
       giust[chiaveGiust(r)] || "", "", r.status === "flag" ? remedy[r.country] || "" : ""])];
   const obblighi = [[t("hPaese"), t("hLavoratori"), t("hFascia"), t("hFrequenza"), t("hPrimo"), t("hRimedio"), t("hStato"), t("xIstituto"), t("xNote"), t("xVerificato")],
     ...duties.map((o) => { const [fa, fr] = fascia(o), n = o.transposition || {};
