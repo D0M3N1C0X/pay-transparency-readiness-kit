@@ -558,12 +558,13 @@ class Model:
                 put(ws, f"U{r}", (f'=IF(R{r}<>"{article10.STATUS_FLAG}","Not required",IF(LEN(S{r})>0,'
                                   f'"Record the justification and share it",IF(T{r}="Yes","Remedied",'
                                   f'"Joint pay assessment unless remedied in time")))'), wrap=True)
-                put(ws, f"V{r}", (f'=IF(AND(R{r}="{article10.STATUS_FLAG}",ABS(M{r})>={thr}),IF(M{r}>0,(L{r}-K{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
-                                  f'(K{r}-L{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0)'), fmt=EUR)
-                put(ws, f"W{r}", (f'=IF(R{r}="{article10.STATUS_FLAG}",IF(ABS(M{r})>={thr},'
-                                  f'"Estimated upper bound from hourly gap",'
+                put(ws, f"V{r}", (f'=IF(Q{r}="Yes",0,IF(AND(R{r}="{article10.STATUS_FLAG}",ABS(M{r})>={thr}),'
+                                  f'IF(M{r}>0,(L{r}-K{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
+                                  f'(K{r}-L{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0))'), fmt=EUR)
+                put(ws, f"W{r}", (f'=IF(Q{r}="Yes","Withheld: small cell",IF(R{r}="{article10.STATUS_FLAG}",'
+                                  f'IF(ABS(M{r})>={thr},"Estimated upper bound from hourly gap",'
                                   f'"Not estimated: annual-only gap requires review of hours and pay composition"),'
-                                  f'IF(R{r}="{article10.STATUS_ONE_SEX}","Not applicable: one sex only","Not required: below threshold"))'), wrap=True)
+                                  f'IF(R{r}="{article10.STATUS_ONE_SEX}","Not applicable: one sex only","Not required: below threshold")))'), wrap=True)
                 if (code, cat) in python.index:
                     p = python.loc[(code, cat)]
                     label = f"{cat}"
@@ -571,6 +572,10 @@ class Model:
                                        ("gap_hourly", "M"), ("gap_annual", "P"), ("status", "R"),
                                        ("remedy_cost", "V"), ("remedy_cost_status", "W")]:
                         value = p[item]
+                        if item == "remedy_cost" and p["small_cell"]:
+                            value = 0.0
+                        if item == "remedy_cost_status" and p["small_cell"]:
+                            value = "Withheld: small cell"
                         self.check("Categories", code, f"{label}: {item.replace('_', ' ')}",
                                    value.item() if hasattr(value, "item") else value, f"Categories!{col_}{r}")
                     self.check("Categories", code, f"{label}: small cell",
@@ -585,10 +590,12 @@ class Model:
         put(ws, f"B{r}", "Total", bold=True)
         put(ws, f"R{r}", f'=COUNTIF(R{first}:R{last},"{article10.STATUS_FLAG}")&" to justify or remedy"', bold=True)
         put(ws, f"V{r}", f"=SUM(V{first}:V{last})", bold=True, fmt=EUR)
+        public_cost = python.loc[python["small_cell"] == 0, "remedy_cost"]
         self.check("Categories", "", "Priced hourly-gap remediation, upper bound",
-                   float(python["remedy_cost"].sum()), f"Categories!V{r}")
-        annual_only_count = int((python["remedy_basis"] == "annual_only").sum())
-        put(ws, f"W{r}", f'{annual_only_count} annual-only flags require review; not priced', color=MUTED, italic=True)
+                   float(public_cost.sum()), f"Categories!V{r}")
+        annual_only_count = int(((python["remedy_basis"] == "annual_only") & (python["small_cell"] == 0)).sum())
+        small_flag_count = int((python["small_cell"] == 1).sum())
+        put(ws, f"W{r}", f'{annual_only_count} annual-only flags require review; {small_flag_count} small-cell flags withheld', color=MUTED, italic=True)
         r += 2
         notes = [
             "Components per hour = bonus, commission and allowances divided by annual contractual hours, averaged over all workers in the category.",
@@ -682,17 +689,22 @@ class Model:
             put(ws, f"L{r}", (f'=IF(C{r}+D{r}=0,"No workers",IF(OR(C{r}=0,D{r}=0),"{article10.STATUS_ONE_SEX}",'
                               f'IF(OR(ABS(G{r})>={thr},ABS(J{r})>={thr}),"{article10.STATUS_FLAG}","{article10.STATUS_OK}")))'))
             put(ws, f"M{r}", f"=Categories!R{self.cat_rows[('IT', cat)]}", color=GREEN)
-            put(ws, f"N{r}", (f'=IF(AND(L{r}="{article10.STATUS_FLAG}",ABS(G{r})>={thr}),IF(G{r}>0,(F{r}-E{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
-                              f'(E{r}-F{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0)'), fmt=EUR)
-            put(ws, f"O{r}", (f'=IF(L{r}="{article10.STATUS_FLAG}",IF(ABS(G{r})>={thr},'
-                              f'"Estimated upper bound from hourly gap",'
+            put(ws, f"N{r}", (f'=IF(K{r}="Yes",0,IF(AND(L{r}="{article10.STATUS_FLAG}",ABS(G{r})>={thr}),'
+                              f'IF(G{r}>0,(F{r}-E{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
+                              f'(E{r}-F{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0))'), fmt=EUR)
+            put(ws, f"O{r}", (f'=IF(K{r}="Yes","Withheld: small cell",IF(L{r}="{article10.STATUS_FLAG}",'
+                              f'IF(ABS(G{r})>={thr},"Estimated upper bound from hourly gap",'
                               f'"Not estimated: annual-only gap requires review of hours and pay composition"),'
-                              f'IF(L{r}="{article10.STATUS_ONE_SEX}","Not applicable: one sex only","Not required: below threshold"))'), wrap=True)
+                              f'IF(L{r}="{article10.STATUS_ONE_SEX}","Not applicable: one sex only","Not required: below threshold")))'), wrap=True)
             if cat in screen.index:
                 p_ = screen.loc[cat]
                 for item, col_ in [("women", "C"), ("men", "D"), ("gap_hourly", "G"), ("gap_annual", "J"),
                                    ("status", "L"), ("remedy_cost", "N"), ("remedy_cost_status", "O")]:
                     v = p_[item]
+                    if item == "remedy_cost" and p_["small_cell"]:
+                        v = 0.0
+                    if item == "remedy_cost_status" and p_["small_cell"]:
+                        v = "Withheld: small cell"
                     self.check("Italy", "IT", f"{cat}: {item.replace('_', ' ')}, livello retributivo",
                                v.item() if hasattr(v, "item") else v, f"Italy!{col_}{r}")
             r += 1
@@ -701,9 +713,11 @@ class Model:
         put(ws, f"B{r}", "Total", bold=True)
         put(ws, f"L{r}", f'=COUNTIF(L{first}:L{last},"{article10.STATUS_FLAG}")&" to justify or remedy"', bold=True)
         put(ws, f"N{r}", f"=SUM(N{first}:N{last})", bold=True, fmt=EUR)
-        annual_only_count = int((screen["remedy_basis"] == "annual_only").sum())
-        put(ws, f"O{r}", f'{annual_only_count} annual-only flags require review; not priced', color=MUTED, italic=True)
-        self.check("Italy", "IT", "Total priced hourly-gap remediation, livello retributivo", float(screen["remedy_cost"].sum()), f"Italy!N{r}")
+        annual_only_count = int(((screen["remedy_basis"] == "annual_only") & (screen["small_cell"] == 0)).sum())
+        small_flag_count = int((screen["small_cell"] == 1).sum())
+        put(ws, f"O{r}", f'{annual_only_count} annual-only flags require review; {small_flag_count} small-cell flags withheld', color=MUTED, italic=True)
+        public_cost = screen.loc[screen["small_cell"] == 0, "remedy_cost"]
+        self.check("Italy", "IT", "Total priced hourly-gap remediation, livello retributivo", float(public_cost.sum()), f"Italy!N{r}")
         self.italy_total = f"Italy!N{r}"
         r += 2
         for note in [
