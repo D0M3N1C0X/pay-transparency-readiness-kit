@@ -61,7 +61,11 @@ def _same_role(low: pd.DataFrame, high: pd.DataFrame) -> tuple[pd.Series, float]
 def options(w: pd.DataFrame, cats: pd.DataFrame) -> pd.DataFrame:
     """The three remedies for every flagged category with enough of both sexes to compare."""
     rows = []
-    flagged = cats[(cats["status"] == article10.STATUS_FLAG) & (cats["small_cell"] == 0)]
+    # A priced remedy is available only where the hourly gap itself reaches the threshold.
+    # Annual-only flags remain in Article 10 reporting, but need an hours/pay-composition review first.
+    flagged = cats[(cats["status"] == article10.STATUS_FLAG)
+                   & (cats["small_cell"] == 0)
+                   & (cats["remedy_basis"] == "hourly")]
     for r in flagged.itertuples():
         g = w[(w["country"] == r.country) & (w["category"] == r.category)]
         low, high = _lower(g, r.gap_hourly)
