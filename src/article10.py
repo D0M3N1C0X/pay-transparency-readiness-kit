@@ -60,9 +60,9 @@ def _verdict(row: dict, f: pd.DataFrame, m: pd.DataFrame, hourly: str) -> dict:
     row["status"] = STATUS_FLAG if flagged else STATUS_OK
     # Upper bound of the annual cost of closing the hourly gap by lifting the lower-paid
     # group's average to the other's, before any part of the gap is justified.
-    if flagged and row["gap_hourly"] > 0:
+    if abs(row["gap_hourly"]) >= JPA_THRESHOLD and row["gap_hourly"] > 0:
         row["remedy_cost"] = (row[f"{hourly}_men"] - row[f"{hourly}_women"]) * f["annual_hours"].sum()
-    elif flagged and row["gap_hourly"] < 0:
+    elif abs(row["gap_hourly"]) >= JPA_THRESHOLD and row["gap_hourly"] < 0:
         row["remedy_cost"] = (row[f"{hourly}_women"] - row[f"{hourly}_men"]) * m["annual_hours"].sum()
     else:
         row["remedy_cost"] = 0.0
