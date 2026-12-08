@@ -127,15 +127,17 @@ def italy(add, w, ind, nat, cats, ncats) -> None:
     add(md_table(["Category", "Hourly gap, total pay", "Hourly gap, livello retributivo", "Annual gap, livello retributivo",
                   "Status, Italy", "Cost estimate / assessment"],
                  [[c, pct(d.loc[c, "gap_hourly"]), pct(n.loc[c, "gap_hourly"]), pct(n.loc[c, "gap_annual"]),
-                   n.loc[c, "status"], ("Review hours/pay mix; not priced" if n.loc[c, "remedy_basis"] == "annual_only"
-                                        else eur(n.loc[c, "remedy_cost"]))] for c in show], "lrrrlr"))
+                   n.loc[c, "status"], ("Withheld: small cell" if n.loc[c, "small_cell"] else
+                                         "Review hours/pay mix; not priced" if n.loc[c, "remedy_basis"] == "annual_only"
+                                         else eur(n.loc[c, "remedy_cost"]))] for c in show], "lrrrlr"))
     add("")
     changed = [c for c in n.index if n.loc[c, "status"] != d.loc[c, "status"]]
     shift = n["gap_hourly"] - d["gap_hourly"]
     up, down = shift.idxmax(), shift.idxmin()
-    cost_d = d.loc[(d["status"] == article10.STATUS_FLAG) & (d["remedy_basis"] == "hourly"), "remedy_cost"].sum()
-    cost_n = n.loc[(n["status"] == article10.STATUS_FLAG) & (n["remedy_basis"] == "hourly"), "remedy_cost"].sum()
-    annual_only_n = int(((n["status"] == article10.STATUS_FLAG) & (n["remedy_basis"] == "annual_only")).sum())
+    cost_d = d.loc[(d["status"] == article10.STATUS_FLAG) & (d["remedy_basis"] == "hourly") & (d["small_cell"] == 0), "remedy_cost"].sum()
+    cost_n = n.loc[(n["status"] == article10.STATUS_FLAG) & (n["remedy_basis"] == "hourly") & (n["small_cell"] == 0), "remedy_cost"].sum()
+    annual_only_n = int(((n["status"] == article10.STATUS_FLAG) & (n["remedy_basis"] == "annual_only") & (n["small_cell"] == 0)).sum())
+    small_flagged_n = int(((n["status"] == article10.STATUS_FLAG) & (n["small_cell"] == 1)).sum())
     add("What changes, and why it matters for the justification:")
     add("")
     if changed:
@@ -153,7 +155,8 @@ def italy(add, w, ind, nat, cats, ncats) -> None:
             f"bonus and commission partly offset a gap in fixed pay, and the decree takes that offset away. The "
             f"justification has to be about fixed pay.")
     add(f"- **The priced hourly-gap estimate for Milan moves from {eur(cost_d)} to {eur(cost_n)} a year.** "
-        f"{annual_only_n} annual-only flags under the Italian measure remain unpriced pending an hours/pay-composition review.")
+        f"{annual_only_n} annual-only flags under the Italian measure remain unpriced pending an hours/pay-composition review; "
+        f"{small_flagged_n} small-cell flags are withheld.")
     add("- **Keep both measures on file.** The Directive sets the floor and the Commission is checking national "
         "laws for conformity; if the narrower definition does not survive, the total-pay figures are the ones "
         "that count. Whether an individual superminimo or a role allowance is \"fixed and continuing\" is the open "
@@ -508,8 +511,9 @@ def write(w: pd.DataFrame) -> dict:
     G = ind["Group"]
     first = obl["first_report"].min()
     remedy_by = obl["remedy_by"].min()
-    annual_only = flagged[flagged["remedy_basis"] == "annual_only"]
-    priced = flagged[flagged["remedy_basis"] == "hourly"]
+    annual_only = flagged[(flagged["remedy_basis"] == "annual_only") & (flagged["small_cell"] == 0)]
+    priced = flagged[(flagged["remedy_basis"] == "hourly") & (flagged["small_cell"] == 0)]
+    small_flagged = flagged[flagged["small_cell"] == 1]
     total_cost = priced["remedy_cost"].sum()
     counts = ready["status"].value_counts()
     rate = f["sales_rate"]
@@ -550,7 +554,8 @@ def write(w: pd.DataFrame) -> dict:
         f"(Article 10).")
     add(f"- **The priced upper-bound estimate for hourly gaps is {eur_m(total_cost)} a year.** "
         f"{len(annual_only)} annual-only flags are not priced: review working hours and pay composition before "
-        "estimating remediation. Any justified part of an hourly gap reduces its estimate.")
+        f"estimating remediation. {len(small_flagged)} small-cell flags are withheld from this cost total. "
+        "Any justified part of an hourly gap reduces its estimate.")
     add(f"- **The organisation is not ready yet:** of 14 obligations, {counts.get('Ready', 0)} is in place, "
         f"{counts.get('Partial', 0)} are partly in place and {counts.get('Gap', 0)} are missing - pay ranges in "
         f"vacancies, published progression criteria and a route for workers' information requests among them.")
@@ -647,7 +652,8 @@ def write(w: pd.DataFrame) -> dict:
     drivers = {(r.country, r.category): driver(r._asdict()) for r in flagged.itertuples()}
     rows = [[ENTITIES[r.country], r.category, f"{r.women} / {r.men}", pct(r.gap_hourly), pct(r.gap_annual),
              drivers[(r.country, r.category)],
-             "Review hours/pay mix; not priced" if r.remedy_basis == "annual_only" else eur(r.remedy_cost)]
+             ("Withheld: small cell" if r.small_cell else
+              "Review hours/pay mix; not priced" if r.remedy_basis == "annual_only" else eur(r.remedy_cost))]
             for r in flagged.sort_values("remedy_cost", ascending=False).itertuples()]
     by_base = sum(d.startswith("Base pay") for d in drivers.values())
     by_comp = sum(d.startswith("Components") for d in drivers.values())
