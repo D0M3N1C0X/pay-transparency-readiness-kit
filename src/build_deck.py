@@ -384,7 +384,7 @@ def build(w=None) -> Path:
     for i, r in enumerate(top.itertuples(), start=1):
         values = [ENTITIES[r.country], r.category.replace("Cat ", ""), f"{r.women} / {r.men}", pct(r.gap_hourly),
                   build_report.driver(r._asdict()),
-                  ("Review hours/mix" if r.remedy_basis == "annual_only" else f"€{r.remedy_cost / 1000:,.0f}k")]
+                  ("Withheld" if r.small_cell else "Review hours/mix" if r.remedy_basis == "annual_only" else f"€{r.remedy_cost / 1000:,.0f}k")]
         for j, v in enumerate(values):
             c = table.cell(i, j)
             c.fill.solid()
