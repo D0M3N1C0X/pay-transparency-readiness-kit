@@ -52,6 +52,8 @@ def _verdict(row: dict, f: pd.DataFrame, m: pd.DataFrame, hourly: str) -> dict:
     if len(f) == 0 or len(m) == 0:
         row["status"] = STATUS_ONE_SEX
         row["remedy_cost"] = 0.0
+        row["remedy_cost_status"] = "Not applicable: one sex only"
+        row["remedy_basis"] = "none"
         return row
     # "a difference ... of at least 5%": either direction, on either measure of pay level.
     flagged = abs(row["gap_hourly"]) >= JPA_THRESHOLD or abs(row["gap_annual"]) >= JPA_THRESHOLD
@@ -64,6 +66,17 @@ def _verdict(row: dict, f: pd.DataFrame, m: pd.DataFrame, hourly: str) -> dict:
         row["remedy_cost"] = (row[f"{hourly}_women"] - row[f"{hourly}_men"]) * m["annual_hours"].sum()
     else:
         row["remedy_cost"] = 0.0
+    # An annual-pay flag can be driven by hours worked rather than hourly remuneration.
+    # Do not present a zero estimate as a priced remediation: explicitly route it for review.
+    if not flagged:
+        row["remedy_cost_status"] = "Not required: below threshold"
+        row["remedy_basis"] = "none"
+    elif abs(row["gap_hourly"]) >= JPA_THRESHOLD:
+        row["remedy_cost_status"] = "Estimated upper bound from hourly gap"
+        row["remedy_basis"] = "hourly"
+    else:
+        row["remedy_cost_status"] = "Not estimated: annual-only gap requires review of hours and pay composition"
+        row["remedy_basis"] = "annual_only"
     return row
 
 
