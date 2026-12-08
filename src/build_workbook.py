@@ -558,11 +558,12 @@ class Model:
                 put(ws, f"U{r}", (f'=IF(R{r}<>"{article10.STATUS_FLAG}","Not required",IF(LEN(S{r})>0,'
                                   f'"Record the justification and share it",IF(T{r}="Yes","Remedied",'
                                   f'"Joint pay assessment unless remedied in time")))'), wrap=True)
-                put(ws, f"V{r}", (f'=IF(AND(Q{r}="Yes",R{r}="{article10.STATUS_FLAG}"),0,IF(AND(R{r}="{article10.STATUS_FLAG}",ABS(M{r})>={thr}),'
-                                  f'IF(M{r}>0,(L{r}-K{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
-                                  f'(K{r}-L{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0))'), fmt=EUR)
-                put(ws, f"W{r}", (f'=IF(AND(Q{r}="Yes",R{r}="{article10.STATUS_FLAG}"),"Withheld: small cell",IF(R{r}="{article10.STATUS_FLAG}",'
-                                  f'IF(ABS(M{r})>={thr},"Estimated upper bound from hourly gap",'
+                put(ws, f"V{r}", (f'=IF(AND(Q{r}="Yes",R{r}="{article10.STATUS_FLAG}"),0,IF(R{r}="{article10.STATUS_FLAG}",'
+                                  f'IF(ABS(M{r})>={thr},IF(M{r}>0,(L{r}-K{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
+                                  f'(K{r}-L{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0),0))'), fmt=EUR)
+                put(ws, f"W{r}", (f'=IF(AND(Q{r}="Yes",R{r}="{article10.STATUS_FLAG}"),"Withheld: small cell",'
+                                  f'IF(R{r}="{article10.STATUS_FLAG}",IF(ABS(M{r})>={thr},'
+                                  f'"Estimated upper bound from hourly gap",'
                                   f'"Not estimated: annual-only gap requires review of hours and pay composition"),'
                                   f'IF(R{r}="{article10.STATUS_ONE_SEX}","Not applicable: one sex only","Not required: below threshold")))'), wrap=True)
                 if (code, cat) in python.index:
@@ -689,11 +690,12 @@ class Model:
             put(ws, f"L{r}", (f'=IF(C{r}+D{r}=0,"No workers",IF(OR(C{r}=0,D{r}=0),"{article10.STATUS_ONE_SEX}",'
                               f'IF(OR(ABS(G{r})>={thr},ABS(J{r})>={thr}),"{article10.STATUS_FLAG}","{article10.STATUS_OK}")))'))
             put(ws, f"M{r}", f"=Categories!R{self.cat_rows[('IT', cat)]}", color=GREEN)
-            put(ws, f"N{r}", (f'=IF(AND(K{r}="Yes",L{r}="{article10.STATUS_FLAG}"),0,IF(AND(L{r}="{article10.STATUS_FLAG}",ABS(G{r})>={thr}),'
-                              f'IF(G{r}>0,(F{r}-E{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
-                              f'(E{r}-F{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0))'), fmt=EUR)
-            put(ws, f"O{r}", (f'=IF(AND(K{r}="Yes",L{r}="{article10.STATUS_FLAG}"),"Withheld: small cell",IF(L{r}="{article10.STATUS_FLAG}",'
-                              f'IF(ABS(G{r})>={thr},"Estimated upper bound from hourly gap",'
+            put(ws, f"N{r}", (f'=IF(AND(K{r}="Yes",L{r}="{article10.STATUS_FLAG}"),0,IF(L{r}="{article10.STATUS_FLAG}",'
+                              f'IF(ABS(G{r})>={thr},IF(G{r}>0,(F{r}-E{r})*SUMIFS({c("annual_hours")},{crit(r, "F")}),'
+                              f'(E{r}-F{r})*SUMIFS({c("annual_hours")},{crit(r, "M")})),0),0))'), fmt=EUR)
+            put(ws, f"O{r}", (f'=IF(AND(K{r}="Yes",L{r}="{article10.STATUS_FLAG}"),"Withheld: small cell",'
+                              f'IF(L{r}="{article10.STATUS_FLAG}",IF(ABS(G{r})>={thr},'
+                              f'"Estimated upper bound from hourly gap",'
                               f'"Not estimated: annual-only gap requires review of hours and pay composition"),'
                               f'IF(L{r}="{article10.STATUS_ONE_SEX}","Not applicable: one sex only","Not required: below threshold")))'), wrap=True)
             if cat in screen.index:
