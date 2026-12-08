@@ -315,8 +315,10 @@ def reference_section(add, w) -> dict:
         "annual-only flag as a question of time worked to explain, not a rate to remedy; national guidance may "
         "settle it otherwise.")
     m2 = lambda x: f"€{x / 1e6:.2f} million"
-    add(f"- **The cost ceiling is {m2(r['cost_p'])} a year instead of {m2(r['cost_s'])}.** The {len(r['kept'])} "
-        f"flags that stay carry {pct(r['kept_cost_share'], 0)} of it: the expensive categories are the stable ones.")
+    small_p = int(((r["scr_p"]["status"] == article10.STATUS_FLAG) & (r["scr_p"]["small_cell"] == 1)).sum())
+    add(f"- **The priced hourly-gap estimate is {m2(r['cost_p'])} a year instead of {m2(r['cost_s'])}.** "
+        f"{len(r['annual_only'])} annual-only flags remain unpriced and {small_p} small-cell flags are withheld. "
+        f"The {len(r['kept'])} categories that stay flagged carry {pct(r['kept_cost_share'], 0)} of the priced estimate.")
     add("")
     add("![The category screen on the reference year](figures/05_reference_year_screen.svg)")
     add("")
