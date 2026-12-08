@@ -4,6 +4,7 @@ from datetime import date
 import pandas as pd
 import pytest
 
+import article10
 import build_period
 import certainty
 import reference_year
@@ -64,3 +65,18 @@ def test_the_new_flags_were_close_to_the_line():
     assert r["new"], "the reference year should move some flags"
     assert all(v in (certainty.NEAR, certainty.CLOSE) for v in r["new_verdicts"].values())
     assert sum(r["counts"].values()) == 4000
+
+
+def test_reference_year_costs_only_include_priced_non_small_hourly_flags():
+    result = reference_year.compare(load_workers())
+    for key, screen in (("cost_s", result["scr_s"]), ("cost_p", result["scr_p"])):
+        priced = screen[(screen["status"] == article10.STATUS_FLAG)
+                        & (screen["remedy_basis"] == "hourly")
+                        & (screen["small_cell"] == 0)]
+        assert result[key] == pytest.approx(priced["remedy_cost"].sum())
+    priced_period = result["scr_p"][(result["scr_p"]["status"] == article10.STATUS_FLAG)
+                                     & (result["scr_p"]["remedy_basis"] == "hourly")
+                                     & (result["scr_p"]["small_cell"] == 0)]
+    kept = priced_period[[tuple(k) in set(result["kept"]) for k in priced_period[["country", "category"]].values]]
+    expected_share = kept["remedy_cost"].sum() / priced_period["remedy_cost"].sum()
+    assert result["kept_cost_share"] == pytest.approx(expected_share)
