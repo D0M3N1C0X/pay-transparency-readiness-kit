@@ -224,8 +224,8 @@ def build(w=None) -> Path:
         (f"{first:%b %Y}", f"first report due {day(first)}, then every year (Art. 9(2))", NAVY),
         (pct(G["a_mean_gap_hourly"]), "gender pay gap on hourly pay across the group (Art. 9(1)(a))", ORANGE),
         (f"{len(flagged)} of {len(cats)}", "categories of workers at 5% or more: justify or remedy (Art. 10)", ORANGE),
-        (f"€{flagged.loc[flagged['remedy_basis'] == 'hourly', 'remedy_cost'].sum() / 1e6:.1f}M",
-         f"priced hourly-gap estimate; {int((flagged['remedy_basis'] == 'annual_only').sum())} annual-only flags excluded pending review", NAVY),
+        (f"€{flagged.loc[(flagged['remedy_basis'] == 'hourly') & (flagged['small_cell'] == 0), 'remedy_cost'].sum() / 1e6:.1f}M",
+         f"priced hourly-gap estimate; {int(((flagged['remedy_basis'] == 'annual_only') & (flagged['small_cell'] == 0)).sum())} annual-only flags need review; {int((flagged['small_cell'] == 1).sum())} small-cell flags withheld", NAVY),
     ])
     text(s, MARGIN, Inches(4.8), W - 2 * MARGIN, Inches(1.6), [
         (f"Readiness: {counts.get('Ready', 0)} of {len(ready)} obligations in place, {counts.get('Partial', 0)} partly, "
@@ -514,8 +514,8 @@ def build(w=None) -> Path:
     decisions = [
         ("Mandate the job evaluation", "Owner: Reward, with workers' representatives in each country. Categories "
                                        "decide every later number."),
-        (f"Reserve up to €{flagged.loc[flagged['remedy_basis'] == 'hourly', 'remedy_cost'].sum() / 1e6:.1f}M a year",
-         f"Priced hourly-gap estimate only; {int((flagged['remedy_basis'] == 'annual_only').sum())} annual-only flags require an hours/pay-composition review."),
+        (f"Reserve up to €{flagged.loc[(flagged['remedy_basis'] == 'hourly') & (flagged['small_cell'] == 0), 'remedy_cost'].sum() / 1e6:.1f}M a year",
+         f"Priced hourly-gap estimate; {int(((flagged['remedy_basis'] == 'annual_only') & (flagged['small_cell'] == 0)).sum())} annual-only flags need review; {int((flagged['small_cell'] == 1).sum())} small-cell flags withheld."),
         ("Name owners for Articles 5 to 7", "Recruitment, pay criteria and information requests, live before the "
                                            "first report."),
     ]
