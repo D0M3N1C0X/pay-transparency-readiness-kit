@@ -1,7 +1,6 @@
 name: CI
 
 on:
-  push:
   pull_request:
   workflow_dispatch:
 
@@ -18,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff==0.16.10
-      - run: ruff check .
+      - run: ruff check --output-format=github .
 
   pipeline:
     runs-on: ubuntu-latest
@@ -27,32 +26,24 @@ jobs:
         python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-
       - name: Install
         run: pip install -r requirements-dev.txt
-
       - name: Rebuild everything from the seed
         run: python src/run_all.py
-
       - name: Text outputs are unchanged
         run: |
           git diff --exit-code --stat -- data reports tableau web tests/fixtures deliverables/filing deliverables/brief.html \
             || (echo "::error::Rebuilding changed a committed output - the pipeline is not deterministic" && exit 1)
-
       - name: Office files have the same content
         run: python src/deterministic.py --check deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
-
       - name: Tests, with coverage
         run: pytest -q --cov --cov-report=term
-
       - name: The browser tool gives the same results as pandas
         run: node tests/js/check_engine.mjs
-
       - name: Coverage in the run summary
         if: matrix.python-version == '3.12'
         run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
@@ -62,27 +53,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
       - name: Install LibreOffice and the kit
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libreoffice-calc libreoffice-impress
           pip install -r requirements.txt
-
       - name: Recalculate the workbook
         run: python src/recalc_libreoffice.py deliverables/pay_transparency_model.xlsx build/
-
       - name: Every formula reproduces the pipeline
         run: python src/check_workbook.py build/pay_transparency_model.xlsx
-
       - name: Render the deck to PDF
         run: soffice --headless --convert-to pdf --outdir build deliverables/board_briefing.pptx
-
       - uses: actions/upload-artifact@v4
         with:
           name: deliverables-rendered

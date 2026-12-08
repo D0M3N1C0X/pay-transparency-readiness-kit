@@ -23,9 +23,9 @@ employer's twelve months, every year from the first report. The method behind ea
 
 | Result | What it means | Do |
 |---|---|---|
-| 12 of 28 categories at 5% or more | Each needs a justification or a remedy within six months of the report | Open an evidence file per category now, not after the report |
+| 12 of 28 categories at 5% or more | Each needs a justification or a remedy within six months of the report; annual-only flags need an hours/pay-composition review before pricing | Open an evidence file per category now, not after the report |
 | None of the 12 is clear of the line once uncertainty is counted | A flag can come and go with a year's turnover | Budget for the close calls; do not argue a 5.1% flag down to 4.9% |
-| Role by role clears 10 of 11 categories for €1.4M | The gap sits between people in the same role | Run an equal-pay review role by role; the register decides which differences are justified |
+| Role by role clears 9 of 10 categories for €1.3M | The gap sits between people in the same role | Run an equal-pay review role by role; the register decides which differences are justified |
 | One category stays flagged after role by role | The gap is which roles each sex holds inside a category of equal value | Look at grading and pay structure; individual raises will not reach it |
 | Under the line costs €0.9M, the least | It avoids the assessment and leaves same-role differences | Choose it only where what remains is documented and justified |
 | 351 people below the minimum their role would advertise, 56% of them women | A published range is read by staff first | Decide what happens to them before the first advert goes out |
@@ -36,7 +36,7 @@ employer's twelve months, every year from the first report. The method behind ea
 | Question | The answer the analysis supports |
 |---|---|
 | "When do we report?" | Every entity of 250 or more, every year, first by 7 June 2027, on 2026 pay. Remedies or justifications by 7 December 2027. |
-| "What does it cost to fix?" | At most €1.9M a year to close every flagged gap outright; €1.4M to equalise pay role by role, which clears 10 of 11 categories; €0.9M to bring every gap just under the line, the weakest option. |
+| "What does it cost to fix?" | At most €1.8M a year for the priced hourly-gap flags; €1.3M to equalise pay role by role, which clears 9 of 10 comparable categories; €0.9M to bring those gaps just under the line, the weakest option. Annual-only flags remain flagged but are not priced until hours and pay composition are reviewed. |
 | "Can we just get under 5%?" | It avoids the joint pay assessment. It does not make a same-role difference lawful: equal pay for work of equal value has no threshold. |
 | "Can we keep the Sales scheme?" | The rules can stay; the allocation of territories that pays women less under them cannot, unless it rests on documented, gender-neutral criteria. |
 | "Do we publish ranges now?" | After deciding what happens to the 351 people paid below the minimum their own role would advertise. |

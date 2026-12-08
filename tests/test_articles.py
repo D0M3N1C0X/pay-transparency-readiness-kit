@@ -75,8 +75,21 @@ def test_screen_flags_either_direction_and_annual_only():
     assert men_paid_less["gap_hourly"] < 0 and men_paid_less["status"] == article10.STATUS_FLAG
     annual_only = article10.category_row(frame([("IT", "F", 33280, 0, 32, "A"), ("IT", "M", 41600, 0, 40, "A")]))
     assert abs(annual_only["gap_hourly"]) < 0.05 and annual_only["status"] == article10.STATUS_FLAG
+    assert annual_only["remedy_cost"] == 0
+    assert annual_only["remedy_basis"] == "annual_only"
+    assert annual_only["remedy_cost_status"].startswith("Not estimated: annual-only gap")
+    # A sub-threshold hourly difference must not be priced merely because the annual gap flags.
+    annual_and_small_hourly = article10.category_row(frame([
+        ("IT", "F", 19.02 * 32 * 52, 0, 32, "A"),
+        ("IT", "M", 20.00 * 40 * 52, 0, 40, "A"),
+    ]))
+    assert abs(annual_and_small_hourly["gap_hourly"]) < 0.05
+    assert annual_and_small_hourly["status"] == article10.STATUS_FLAG
+    assert annual_and_small_hourly["remedy_cost"] == 0
+    assert annual_and_small_hourly["remedy_basis"] == "annual_only"
     below = article10.category_row(frame([("IT", "F", 39000, 0, 40, "A"), ("IT", "M", 40000, 0, 40, "A")]))
     assert below["status"] == article10.STATUS_OK and below["remedy_cost"] == 0
+    assert below["remedy_basis"] == "none" and below["remedy_cost_status"] == "Not required: below threshold"
 
 
 def test_screen_one_sex_and_small_cells():

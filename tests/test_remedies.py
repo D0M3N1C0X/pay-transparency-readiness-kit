@@ -18,7 +18,9 @@ def setup():
 
 def test_options_cover_every_comparable_flag(setup):
     _, cats, o, _ = setup
-    comparable = cats[(cats["status"] == article10.STATUS_FLAG) & (cats["small_cell"] == 0)]
+    comparable = cats[(cats["status"] == article10.STATUS_FLAG)
+                      & (cats["small_cell"] == 0)
+                      & (cats["remedy_basis"] == "hourly")]
     assert len(o) == len(comparable) > 0
     assert o["cost_full"].tolist() == pytest.approx(comparable["remedy_cost"].tolist())
 

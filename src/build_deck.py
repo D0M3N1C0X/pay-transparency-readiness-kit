@@ -224,7 +224,8 @@ def build(w=None) -> Path:
         (f"{first:%b %Y}", f"first report due {day(first)}, then every year (Art. 9(2))", NAVY),
         (pct(G["a_mean_gap_hourly"]), "gender pay gap on hourly pay across the group (Art. 9(1)(a))", ORANGE),
         (f"{len(flagged)} of {len(cats)}", "categories of workers at 5% or more: justify or remedy (Art. 10)", ORANGE),
-        (f"€{flagged['remedy_cost'].sum() / 1e6:.1f}M", "a year, at most, to close those gaps outright", NAVY),
+        (f"€{flagged.loc[(flagged['remedy_basis'] == 'hourly') & (flagged['small_cell'] == 0), 'remedy_cost'].sum() / 1e6:.1f}M",
+         f"priced hourly-gap estimate; {int(((flagged['remedy_basis'] == 'annual_only') & (flagged['small_cell'] == 0)).sum())} annual-only flags need review; {int((flagged['small_cell'] == 1).sum())} small-cell flags withheld", NAVY),
     ])
     text(s, MARGIN, Inches(4.8), W - 2 * MARGIN, Inches(1.6), [
         (f"Readiness: {counts.get('Ready', 0)} of {len(ready)} obligations in place, {counts.get('Partial', 0)} partly, "
@@ -374,7 +375,7 @@ def build(w=None) -> Path:
     widths = [2.0, 1.1, 1.4, 1.3, 4.6, 1.73]
     for i, wd in enumerate(widths):
         table.columns[i].width = Inches(wd)
-    heads = ["Employer", "Category", "Women / men", "Hourly gap", "Main driver", "Cost to close"]
+    heads = ["Employer", "Category", "Women / men", "Hourly gap", "Main driver", "Cost / review"]
     for j, h_ in enumerate(heads):
         c = table.cell(0, j)
         c.fill.solid()
@@ -382,7 +383,8 @@ def build(w=None) -> Path:
         c.text = h_
     for i, r in enumerate(top.itertuples(), start=1):
         values = [ENTITIES[r.country], r.category.replace("Cat ", ""), f"{r.women} / {r.men}", pct(r.gap_hourly),
-                  build_report.driver(r._asdict()), f"€{r.remedy_cost / 1000:,.0f}k"]
+                  build_report.driver(r._asdict()),
+                  ("Withheld" if r.small_cell else "Review hours/mix" if r.remedy_basis == "annual_only" else f"€{r.remedy_cost / 1000:,.0f}k")]
         for j, v in enumerate(values):
             c = table.cell(i, j)
             c.fill.solid()
@@ -401,7 +403,8 @@ def build(w=None) -> Path:
                     run.font.color.rgb = WHITE if i == 0 else INK
     footer(s, 7)
     s.notes_slide.notes_text_frame.text = (
-        "Flag rule: a difference of 5% or more in either direction, on hourly or annual pay. Categories come from "
+        "A cost is priced only when the hourly gap reaches 5%. An annual-only flag is still a flag, but requires "
+        "a review of hours and pay composition before a remediation amount can be estimated. Flag rule: a difference of 5% or more in either direction, on hourly or annual pay. Categories come from "
         "a gender-neutral job evaluation on skills, effort, responsibility and working conditions. Two "
         "categories have fewer than five workers of one sex; their figures go only to workers' representatives, "
         "the labour inspectorate or the equality body.")
@@ -511,8 +514,8 @@ def build(w=None) -> Path:
     decisions = [
         ("Mandate the job evaluation", "Owner: Reward, with workers' representatives in each country. Categories "
                                        "decide every later number."),
-        (f"Reserve up to €{flagged['remedy_cost'].sum() / 1e6:.1f}M a year",
-         "A ceiling for remedies, released category by category once justifications are reviewed."),
+        (f"Reserve up to €{flagged.loc[(flagged['remedy_basis'] == 'hourly') & (flagged['small_cell'] == 0), 'remedy_cost'].sum() / 1e6:.1f}M a year",
+         f"Priced hourly-gap estimate; {int(((flagged['remedy_basis'] == 'annual_only') & (flagged['small_cell'] == 0)).sum())} annual-only flags need review; {int((flagged['small_cell'] == 1).sum())} small-cell flags withheld."),
         ("Name owners for Articles 5 to 7", "Recruitment, pay criteria and information requests, live before the "
                                            "first report."),
     ]
