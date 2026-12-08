@@ -16,7 +16,7 @@ concurrency:
 jobs:
   refresh:
     if: github.ref_name != 'main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,15 +27,21 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -r requirements-dev.txt
+      - name: Install Playwright and Chromium for the one-page brief
+        run: |
+          pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
       - name: Rebuild generated reports, workbook and browser inputs
         run: python src/run_all.py
+      - name: Render the current one-page PDF
+        run: python tools/render_brief.py
       - name: Commit refreshed deliverables to this feature branch
         env:
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports tableau web tests/fixtures deliverables/filing deliverables/brief.html deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
+          git add data reports tableau web tests/fixtures deliverables/filing deliverables/brief.html deliverables/brief.pdf deliverables/brief.pdf.sha256 deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
           if git diff --cached --quiet; then
             echo "Generated deliverables are already current."
             exit 0
