@@ -403,7 +403,7 @@ def build(w=None) -> Path:
                     run.font.color.rgb = WHITE if i == 0 else INK
     footer(s, 7)
     s.notes_slide.notes_text_frame.text = (
-        "A cost is priced only when the hourly gap reaches 5%. An annual-only flag is still a flag, but requires " 
+        "A cost is priced only when the hourly gap reaches 5%. An annual-only flag is still a flag, but requires "
         "a review of hours and pay composition before a remediation amount can be estimated. Flag rule: a difference of 5% or more in either direction, on hourly or annual pay. Categories come from "
         "a gender-neutral job evaluation on skills, effort, responsibility and working conditions. Two "
         "categories have fewer than five workers of one sex; their figures go only to workers' representatives, "
