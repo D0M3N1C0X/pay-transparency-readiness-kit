@@ -11,7 +11,7 @@ import pandas as pd
 import article9
 import article10
 import certainty
-from config import BANDS, ENTITIES, JPA_THRESHOLD, PAYROLL_PERIOD, WEEKS_PER_YEAR
+from config import BANDS, ENTITIES, PAYROLL_PERIOD, WEEKS_PER_YEAR
 from workers import derive
 
 LEFT = ("left", "joined and left")
