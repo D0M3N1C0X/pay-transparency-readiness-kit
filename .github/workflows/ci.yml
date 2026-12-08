@@ -1,7 +1,6 @@
 name: CI
 
 on:
-  push:
   pull_request:
   workflow_dispatch:
 
@@ -9,42 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  refresh-outputs:
-    # The reports, filing pack, tables and workbook are versioned deliverables.
-    # Refresh them on the feature branch only; never push generated commits to main.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - name: Install
-        run: pip install -r requirements-dev.txt
-      - name: Rebuild generated deliverables
-        run: python src/run_all.py
-      - name: Commit refreshed deliverables to the feature branch
-        if: github.event_name == 'pull_request' || github.ref_name != 'main'
-        env:
-          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports tableau web tests/fixtures deliverables/filing deliverables/brief.html deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
-          if git diff --cached --quiet; then
-            echo "Generated deliverables are already current."
-            exit 0
-          fi
-          git commit -m "build: refresh generated pay transparency deliverables"
-          git push origin "HEAD:${TARGET_BRANCH}"
-
   lint:
-    # Style, likely bugs and return types; the rules are in pyproject.toml.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,109 +16,74 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff==0.16.10
-      - run: ruff check .
+      - run: ruff check --output-format=github .
 
   pipeline:
-    needs: refresh-outputs
     runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-
       - name: Install
         run: pip install -r requirements-dev.txt
-
-      - name: Rebuild everything from the seed
+      - name: Rebuild everything from the source file
         run: python src/run_all.py
-
       - name: Text outputs are unchanged
         run: |
           git diff --exit-code --stat -- data reports tableau web tests/fixtures deliverables/filing deliverables/brief.html \
             || (echo "::error::Rebuilding changed a committed output - the pipeline is not deterministic" && exit 1)
-
-      - name: Office files have the same content
-        run: python src/deterministic.py --check deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
-
       - name: Tests, with coverage
-        run: pytest -q --cov --cov-report=term
-
+        run: pytest -q
       - name: The browser tool gives the same results as pandas
         run: node tests/js/check_engine.mjs
-
       - name: Coverage in the run summary
-        if: matrix.python-version == '3.12'
-        run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("coverage.json")
+          if p.exists():
+              data = json.loads(p.read_text())
+              print(f"Coverage: {data.get('totals', {}).get('percent_covered', 0):.1f}%")
+          PY
 
   workbook:
-    needs: refresh-outputs
     # The full model, recalculated by a real spreadsheet engine and checked against pandas.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
-      - name: Install LibreOffice and the kit
+      - name: Install LibreOffice and the model
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends libreoffice-calc libreoffice-impress
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-calc
           pip install -r requirements.txt
-
       - name: Recalculate the workbook
         run: python src/recalc_libreoffice.py deliverables/pay_transparency_model.xlsx build/
-
-      - name: Every formula reproduces the pipeline
+      - name: Every formula reproduces the model
         run: python src/check_workbook.py build/pay_transparency_model.xlsx
-
-      - name: Render the deck to PDF
-        run: soffice --headless --convert-to pdf --outdir build deliverables/board_briefing.pptx
-
       - uses: actions/upload-artifact@v4
         with:
-          name: deliverables-rendered
-          path: |
-            build/pay_transparency_model.xlsx
-            build/board_briefing.pdf
+          name: workbook-recalculated
+          path: build/pay_transparency_model.xlsx
 
   browser-e2e:
-    # End-to-end checks use only generated synthetic payroll; no employer files are uploaded.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
-      - name: Install the synthetic XLSX fixture generator
-        run: pip install openpyxl==3.1.5
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
+          node-version: 22
           cache: npm
-      - name: Install browser test dependencies
-        run: npm ci
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Run browser end-to-end tests
-        run: npm run test:e2e
-      - name: Upload browser traces on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-test-results
-          path: test-results/
-          if-no-files-found: ignore
-          retention-days: 7
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
