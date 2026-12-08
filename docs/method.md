@@ -239,4 +239,6 @@ The screen keeps the legal screening result separate from the cost estimate:
 - `remedy_basis = none`: no Article 10 flag is raised, or a comparison cannot be made because only one sex is represented.
 - Small-cell cost figures are withheld in the report, workbook and board-facing outputs. The employer must apply the applicable disclosure rules before sharing underlying category figures.
 
+The three downstream remedy scenarios (close the gap, bring it under the line, and equalise pay role by role) are calculated only for categories with a priced hourly-gap basis. They are not generated for annual-only flags or small-cell categories.
+
 A priced hourly-gap estimate is not a finding of unlawful discrimination and is not an instruction to raise pay automatically. The employer must assess objective, gender-neutral explanations and determine the appropriate remedy with the required process.
