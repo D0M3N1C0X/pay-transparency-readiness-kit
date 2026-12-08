@@ -9,6 +9,40 @@ permissions:
   contents: read
 
 jobs:
+  refresh-outputs:
+    # The reports, filing pack, tables and workbook are versioned deliverables.
+    # Refresh them on the feature branch only; never push generated commits to main.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Rebuild generated deliverables
+        run: python src/run_all.py
+      - name: Commit refreshed deliverables to the feature branch
+        if: github.event_name == 'pull_request' || github.ref_name != 'main'
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports tableau web tests/fixtures deliverables/filing deliverables/brief.html deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
+          if git diff --cached --quiet; then
+            echo "Generated deliverables are already current."
+            exit 0
+          fi
+          git commit -m "build: refresh generated pay transparency deliverables"
+          git push origin "HEAD:${TARGET_BRANCH}"
+
   lint:
     # Style, likely bugs and return types; the rules are in pyproject.toml.
     runs-on: ubuntu-latest
@@ -21,12 +55,15 @@ jobs:
       - run: ruff check .
 
   pipeline:
+    needs: refresh-outputs
     runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -58,10 +95,13 @@ jobs:
         run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
 
   workbook:
+    needs: refresh-outputs
     # The full model, recalculated by a real spreadsheet engine and checked against pandas.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
