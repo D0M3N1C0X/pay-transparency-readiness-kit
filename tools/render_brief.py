@@ -1,11 +1,12 @@
 """
 Render deliverables/brief.html to deliverables/brief.pdf (A4), and refuse if it runs past one page.
 
-Run locally after the pipeline; CI does not install a browser. The PDF is committed with brief.pdf.sha256, the
-SHA-256 of the HTML it was rendered from, so tests/test_brief.py fails if the brief changes and the PDF is not
-re-rendered.
+Run after rebuilding the brief. The refresh-outputs GitHub Actions workflow installs a pinned Playwright
+version and Chromium, renders the PDF, and updates brief.pdf.sha256. Locally:
 
-    python tools/render_brief.py        # needs playwright and a Chromium
+    pip install playwright==1.65.3
+    python -m playwright install chromium
+    python tools/render_brief.py
 """
 import hashlib
 import re
