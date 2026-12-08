@@ -12,7 +12,7 @@ const UI = {
   en: {
     brand: "Pay Transparency Readiness Kit", eyebrow: "EU Pay Transparency Directive · Articles 9 and 10",
     title: "Run the pay gap assessment on your client's payroll",
-    lead: "Load a payroll export: the seven reporting items, the categories of workers with a gap of 5% or more, what closing them would cost, and when each employer has to report.",
+    lead: "Load a payroll export: the seven reporting items, categories with gaps of 5% or more, an hourly-gap remediation estimate, annual-only cases to review, and each employer's reporting deadlines.",
     privacy: "Remove direct identifiers before import and use pseudonymous worker IDs. Payroll, role and pay-code files are processed in this page and are not uploaded. Working data, role scores and notes stay in memory until cleared or reloaded. Only the language preference is saved; downloaded reports remain confidential company data.",
     step1: "The payroll file", step1sub: "Excel (.xlsx) or CSV, one row per worker, with the pay period stated.",
     dropPaghe: "Payroll extract", dropPagheSub: "Required · drag it here or tap to choose it",
@@ -155,7 +155,7 @@ const UI = {
   it: {
     brand: "Pay Transparency Readiness Kit", eyebrow: "Direttiva UE sulla trasparenza retributiva · articoli 9 e 10",
     title: "La verifica del divario retributivo, sulle paghe del tuo cliente",
-    lead: "Carica un export delle paghe: i sette indicatori da comunicare, le categorie di lavoratori con un divario del 5% o più, quanto costerebbe chiuderli e quando ogni datore di lavoro deve comunicarli.",
+    lead: "Carica un export delle paghe: i sette indicatori, le categorie con divari del 5% o più, una stima di remediation per i divari orari, i casi basati solo sul divario annuo da approfondire e le scadenze di comunicazione.",
     privacy: "Prima dell’importazione rimuovi gli identificativi diretti e usa ID pseudonimi. I file delle paghe, dei ruoli e della mappa codici paga sono elaborati in questa pagina e non vengono caricati online. Dati, punteggi e note restano in memoria finché non svuoti o ricarichi la pagina. Si salva solo la lingua; i report scaricati sono dati aziendali riservati.",
     step1: "Il file delle paghe", step1sub: "Excel (.xlsx) o CSV, una riga per lavoratore, indicando il periodo retributivo.",
     dropPaghe: "Export delle paghe", dropPagheSub: "Obbligatorio · trascinalo qui o tocca per sceglierlo",
