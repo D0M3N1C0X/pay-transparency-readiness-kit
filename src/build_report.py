@@ -82,7 +82,7 @@ def weights_test(w: pd.DataFrame, cats: pd.DataFrame) -> dict:
     return {"roles": moved, "workers": int(w["role"].isin(moved["role"]).sum()), "n_roles": len(ours),
             "only_ours": sorted(flags(cats) - flags(other)), "only_eige": sorted(flags(other) - flags(cats)),
             "flags_eige": len(flags(other)),
-            "cost_eige": float(other.loc[(other["status"] == article10.STATUS_FLAG) & (other["remedy_basis"] == "hourly"), "remedy_cost"].sum())}
+            "cost_eige": float(other.loc[(other["status"] == article10.STATUS_FLAG) & (other["remedy_basis"] == "hourly") & (other["small_cell"] == 0), "remedy_cost"].sum())}
 
 
 def facts(w: pd.DataFrame) -> dict:
@@ -688,7 +688,7 @@ def write(w: pd.DataFrame) -> dict:
         f"{wt['flags_eige']} categories are flagged instead of {len(flagged)}"
         + (f" ({', '.join(map(name, wt['only_ours']))} drop out" if wt["only_ours"] else "")
         + (f"; {', '.join(map(name, wt['only_eige']))} come{'s' if len(wt['only_eige']) == 1 else ''} in)" if wt["only_eige"] else ")" if wt["only_ours"] else "")
-        + f", and the cost ceiling is {eur_m(wt['cost_eige'])} instead of {eur_m(flagged['remedy_cost'].sum())}. "
+        + f", and the cost ceiling is {eur_m(wt['cost_eige'])} instead of {eur_m(priced['remedy_cost'].sum())}. "
         "The weights are a negotiated choice, not a technical one: agree them with workers' representatives "
         "before anyone sees the pay figures, and test them on women- and men-dominated roles, as the guidelines "
         "ask. The comparison with the guidelines' method is in "
