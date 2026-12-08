@@ -43,6 +43,8 @@ def build() -> str:
     first = f["obl"]["first_report"].min()
     remedy_by = f["obl"]["remedy_by"].min()
     status = ready["status"].value_counts()
+    annual_only = flagged[flagged["remedy_basis"] == "annual_only"]
+    priced = flagged[flagged["remedy_basis"] == "hourly"]
     wt = f["weights"]
     rate = f["sales_rate"]
     cleared = int((o["still_flagged_after_same_role"] == 0).sum())
@@ -103,7 +105,7 @@ a {{ color: var(--accent); text-decoration: none; }}
   <div class="kpi"><b>{100 * group:.1f}%</b><span>hourly gender pay gap, group</span></div>
   <div class="kpi"><b>{len(flagged)} of {len(compared)}</b><span>categories at 5% or more: justify or remedy</span></div>
   <div class="kpi"><b>{first:%-d %b %Y}</b><span>first report; remedies by {remedy_by:%-d %b %Y}</span></div>
-  <div class="kpi"><b>{_m(flagged["remedy_cost"].sum())}</b><span>a year at most to close every flagged gap</span></div>
+  <div class="kpi"><b>{_m(priced["remedy_cost"].sum())}</b><span>priced hourly-gap estimate a year; excludes {len(annual_only)} annual-only flags pending review</span></div>
   <div class="kpi"><b>{status.get("Ready", 0)} of {len(ready)}</b><span>obligations in place; {status.get("Gap", 0)} missing</span></div>
 </div>
 
