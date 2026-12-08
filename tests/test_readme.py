@@ -27,7 +27,7 @@ def test_readme_quotes_current_figures(tmp_path):
         f"add {(group['a_mean_gap_hourly'] - group['base_mean_gap_hourly']) * 100:.1f} points",
         f"{len(flagged)} of {len(cats)} categories",
         f"{pct(f['sales_rate']['F'])} of base pay for women and {pct(f['sales_rate']['M'])} for men",
-        f"€{flagged.loc[(flagged['remedy_basis'] == 'hourly') & (flagged['small_cell'] == 0), 'remedy_cost'].sum() / 1e6:.1f} million",
+        f"€{priced / 1e6:.1f} million",
         build_report.day(f["obl"]["remedy_by"].min()),
         f"{counts.get('Ready', 0)} is in place, {counts.get('Partial', 0)} partly, {counts.get('Gap', 0)} missing",
         f"reconciled on {len(build_workbook.build(w, tmp_path / 'm.xlsx').checks)} checks",
