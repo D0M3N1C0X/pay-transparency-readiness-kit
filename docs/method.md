@@ -230,6 +230,13 @@ Everything is rebuilt by `python src/run_all.py` from a fixed seed. CI regenerat
 and fails if a text output changes; for the Office files it compares the unzipped contents,
 because compressed bytes can differ between zlib builds while the content does not.
 
+The pull-request CI additionally runs the Python test and coverage suite, compares the
+browser JavaScript engine with the Python reference vectors, recalculates the workbook in
+LibreOffice and checks every formula against the pipeline, and runs Playwright end-to-end
+tests against synthetic payroll fixtures. CodeQL analyses the Python, JavaScript and workflow
+code. These checks validate implementation consistency; they do not replace legal review of
+a real employer's reporting choices or source data.
+
 ## Interpreting the Article 10 remediation fields
 
 The screen keeps the legal screening result separate from the cost estimate:
