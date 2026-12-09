@@ -3,6 +3,7 @@ from pathlib import Path
 
 import build_report
 import build_workbook
+import remedies
 from workers import load_workers
 
 README = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
@@ -20,6 +21,7 @@ def test_readme_quotes_current_figures(tmp_path):
     priced = float(flagged.loc[
         (flagged["remedy_basis"] == "hourly") & (flagged["small_cell"] == 0), "remedy_cost"
     ].sum())
+    under_line = float(remedies.options(w, cats)["cost_to_line"].sum())
     group = ind["Group"]
     worst = ind.loc["a_mean_gap_hourly", f["codes"]].astype(float)
     counts = ready["status"].value_counts()
@@ -32,6 +34,7 @@ def test_readme_quotes_current_figures(tmp_path):
         f"{len(flagged)} of {len(cats)} categories",
         f"{pct(f['sales_rate']['F'])} of base pay for women and {pct(f['sales_rate']['M'])} for men",
         f"€{priced / 1e6:.1f} million",
+        f"bringing it just under the line (€{under_line / 1e6:.1f} million",
         build_report.day(f["obl"]["remedy_by"].min()),
         f"{counts.get('Ready', 0)} is in place, {counts.get('Partial', 0)} partly, {counts.get('Gap', 0)} missing",
         f"reconciled on {len(build_workbook.build(w, tmp_path / 'm.xlsx').checks)} checks",
