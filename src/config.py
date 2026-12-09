@@ -101,3 +101,15 @@ COMMISSION_RATE = 0.15
 SHIFT_ALLOWANCE_MONTHLY = {"IT": 110, "PL": 70, "DE": 150, "ES": 100}
 # Annual car allowance for L5-L6.
 CAR_ALLOWANCE_ANNUAL = {"IT": 6000, "PL": 4200, "DE": 7200, "ES": 5400}
+
+# ---- Benchmark in the browser tool: where-pay-transparency-bites outputs, pinned by checksum --------------
+BENCHMARK = DATA / "benchmark"
+BENCHMARK_REPO = "https://github.com/D0M3N1C0X/where-pay-transparency-bites"
+BENCHMARK_COMMIT = "df5e00c"
+BENCHMARK_SHA256 = {
+    "gap_latest.csv": "c67bf51a32582a1af53a13ea4c9218e1b6415909f86199ca453ee20452dacdf8",
+    "gap_by_sector_latest.csv": "dc5de01eb82ce15a3ecc107baa153ba62b705675500fbbf2a484fc08f547ad54",
+    "decomposition_sector_2022.csv": "2c11af86fd870d97419ea910c182529be0e32a2152ea8053f31b9f9492b464fd",
+    "gap_by_size_2022.csv": "40a80f27f821bddf7b00d4e959d049206a3e3b148172e1bc43b8f70a4d986542",
+    "names.csv": "58da03829d2386e5d9bd06cdff15f4f98429559b2a967c451cff410f9d9a9e7e",
+}

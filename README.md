@@ -19,6 +19,8 @@
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-6e6e73">
 </p>
 
+<p align="center"><sub><b>Step 2 of 4</b> in <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/">pay transparency, from the data to the report</a>: <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/">what to expect</a> → <b>measure your gap</b> → <a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/">set fair ranges</a> → <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report">report and explain</a>.</sub></p>
+
 ## Why this matters
 
 From **7 June 2027**, every employer in the EU with 150 or more workers has to report its gender pay gap, and
@@ -64,7 +66,7 @@ worker-specific annual contractual hours mapped from the payroll file; confirm t
 Annualized contract amounts are available for simulations only and are labelled as such. The role-scoring grid is exploratory; validate categories
 with HR and worker representatives, and for Italy start from the applicable CCNL classification.
 Payroll, scores and notes stay in page memory until cleared or reloaded; only the language choice is saved. The
-report labels the source generically and does not include the original filename. The downloaded workbook remains confidential company data. For the pilot, include a separate annual gross total per worker when available: the browser checks it against base pay and selected components, including non-comparable gender rows, and reports mismatches without blocking the assessment. Small worker categories stay suppressed in the category breakdown. See the [pilot data contract](docs/pilot-data-contract.md) and [Italian pilot runbook](docs/pilot-runbook-it.md).
+report labels the source generically and does not include the original filename. The downloaded workbook remains confidential company data. For the pilot, include a separate annual gross total per worker when available: the browser checks it against base pay and selected components, including non-comparable gender rows, and reports mismatches without blocking the assessment. Small worker categories stay suppressed in the category breakdown. The result is set against Eurostat's published gap, the gap inside sectors and, if you name the employer's NACE section, the gap in its sector, for any Member State ([figures from where-pay-transparency-bites](data/benchmark/SOURCES.md), pinned by checksum); then the role grid carries on to the [range builder](https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/). See the [pilot data contract](docs/pilot-data-contract.md) and [Italian pilot runbook](docs/pilot-runbook-it.md).
 
 For an Italian actual-pay run with supplementary pay, also import the pay-code dictionary. Use one row per pay code
 with `pay_code`, `column_header` (the exact payroll export heading), `description` and `classification`

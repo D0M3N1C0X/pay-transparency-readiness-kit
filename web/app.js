@@ -7,6 +7,8 @@ import { readTable, parseCsv, matchColumns, applyMapping, savedMapping, remember
 import { writeXlsx } from "./design/xlsx.js";
 
 const CFG = await fetch("./inputs.json").then((r) => r.json());
+// Eurostat's figures for every Member State, from where-pay-transparency-bites; the page works without them.
+const BENCH = await fetch("./benchmark.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 const UI = {
   en: {
@@ -151,6 +153,20 @@ const UI = {
     xIstituto: "Instrument", xNote: "Notes", xVerificato: "Checked on", xPct: "%",
     statusT: { Transposed: "Transposed", "Partly transposed": "Partly transposed", "Not transposed": "Not transposed", Draft: "Draft" },
     paesi: { IT: "Italy", PL: "Poland", DE: "Germany", ES: "Spain", XX: "Another EU country" },
+    pathTitle: "Pay transparency, step by step", pathHow: "how the steps fit",
+    pathStep1: "What to expect", pathStep2: "Measure your gap", pathStep3: "Set fair ranges", pathStep4: "Report and explain",
+    settore: "Main activity of the employer", settoreSub: "Optional. NACE section, to set the result against the gap in the same sector.", settoreNessuno: "Not set",
+    confronto: "Against the published figures",
+    confrontoSub: "{e}: the employer's gap next to the figures it will be compared with once it is published.",
+    bTuo: "This employer, item (a)", bTuoSub: "mean hourly pay, this file",
+    bNaz: "{c}, published national gap ({y})", bInside: "{c}, the gap inside sectors (2022)", bInsideSub: "the national gap with women and men spread across sectors alike",
+    bSettore: "{c}, {s} ({y})", bGrandi: "{c}, enterprises of 250 or more (2022)", bUE: "EU, published gap ({y})",
+    bLettura: "A gap above the national figure is common: inside sectors, {c}'s gap was {i} in 2022 against {p} published. Prepare the comparison before a works council or a journalist makes it.",
+    bLetturaSotto: "The employer is below its national figure; inside sectors, {c}'s gap was {i} in 2022. A good number still needs its reasons written down.",
+    notaConfronto: "Eurostat counts regular pay and paid overtime and leaves annual bonuses out, in enterprises of ten or more: read the comparison as an order of magnitude, not a test. Figures from",
+    prossimo: "Next: pay ranges of equal value",
+    prossimoSub: "The same categories become grades. Take the same payroll file and the role grid to the range builder: it sets one range per grade and country, shows who is paid below the minimum and what bringing them up costs, and gives the range to publish in each job advert (Articles 4 and 5). Nothing is uploaded there either.",
+    vaiFasce: "Open the range builder", prossimoNota: "Using the categories in your file instead of the grid? The range builder reads a category column too.",
   },
   it: {
     brand: "Pay Transparency Readiness Kit", eyebrow: "Direttiva UE sulla trasparenza retributiva · articoli 9 e 10",
@@ -294,6 +310,20 @@ const UI = {
     xIstituto: "Atto", xNote: "Note", xVerificato: "Verificato il", xPct: "%",
     statusT: { Transposed: "Recepita", "Partly transposed": "Recepita in parte", "Not transposed": "Non recepita", Draft: "In bozza" },
     paesi: { IT: "Italia", PL: "Polonia", DE: "Germania", ES: "Spagna", XX: "Altro paese UE" },
+    pathTitle: "Trasparenza retributiva, passo per passo", pathHow: "come si collegano i passi",
+    pathStep1: "Cosa aspettarsi", pathStep2: "Misura il tuo divario", pathStep3: "Fasce di pari valore", pathStep4: "Comunica e spiega",
+    settore: "Attività principale del datore di lavoro", settoreSub: "Facoltativa. Sezione NACE, per confrontare il risultato con il divario nello stesso settore.", settoreNessuno: "Non indicata",
+    confronto: "Rispetto ai dati pubblicati",
+    confrontoSub: "{e}: il divario del datore di lavoro accanto ai dati con cui verrà confrontato una volta pubblicato.",
+    bTuo: "Questo datore di lavoro, indicatore (a)", bTuoSub: "paga oraria media, questo file",
+    bNaz: "{c}, divario nazionale pubblicato ({y})", bInside: "{c}, il divario dentro i settori (2022)", bInsideSub: "il divario nazionale con donne e uomini distribuiti allo stesso modo tra i settori",
+    bSettore: "{c}, {s} ({y})", bGrandi: "{c}, imprese con 250 addetti o più (2022)", bUE: "UE, divario pubblicato ({y})",
+    bLettura: "Un divario sopra il dato nazionale è frequente: dentro i settori, il divario in {c} era {i} nel 2022 contro il {p} pubblicato. Prepara il confronto prima che lo faccia una RSU o un giornalista.",
+    bLetturaSotto: "Il datore di lavoro è sotto il dato nazionale; dentro i settori, il divario in {c} era {i} nel 2022. Anche un buon numero va motivato per iscritto.",
+    notaConfronto: "Eurostat conta la retribuzione regolare e gli straordinari pagati e lascia fuori i bonus annuali, nelle imprese con almeno dieci addetti: il confronto dà un ordine di grandezza, non è una verifica. Dati da",
+    prossimo: "Il passo successivo: fasce retributive di pari valore",
+    prossimoSub: "Le stesse categorie diventano gradi. Porta lo stesso file paghe e la griglia dei ruoli al costruttore di fasce: imposta una fascia per grado e paese, mostra chi è pagato sotto il minimo e quanto costa portarlo su, e dà la fascia da pubblicare in ogni annuncio (articoli 4 e 5). Anche lì non si carica nulla.",
+    vaiFasce: "Apri il costruttore di fasce", prossimoNota: "Usi le categorie del file invece della griglia? Il costruttore di fasce legge anche una colonna di categoria.",
   },
 };
 const FASCE = { it: [["250 o più", "Ogni anno"], ["Da 150 a 249", "Ogni tre anni"], ["Da 100 a 149", "Ogni tre anni"],
@@ -441,6 +471,9 @@ $("anno-paghe").value = new Date().getFullYear() - 1;
 function opzioni() {
   const p = $("paese").value || "IT", q = $("periodo").value || "pAnnuale";
   $("paese").innerHTML = Object.entries(L().paesi).map(([k, v]) => `<option value="${k}" ${k === p ? "selected" : ""}>${esc(v)}</option>`).join("");
+  const sett = $("settore").value;
+  $("settore").innerHTML = `<option value="">${esc(t("settoreNessuno"))}</option>` + Object.entries(BENCH?.sections || {})
+    .map(([k, v]) => `<option value="${k}" ${k === sett ? "selected" : ""}>${esc(`${k} · ${v}`)}</option>`).join("");
   $("periodo").innerHTML = Object.keys(PERIODI).map((k) => `<option value="${k}" ${k === q ? "selected" : ""}>${esc(t(k))}</option>`).join("");
   aggiornaBaseDatiUI();
 }
@@ -747,7 +780,7 @@ function pronto() {
     && (fonte() === "file" || ruoli().every(([r]) => valutato(r))) && !payCodeErrors.length && !unresolvedPayrollTotal);
 }
 
-$("scarica-griglia").addEventListener("click", () => {
+function scaricaGriglia() {
   const rows = [[t("hRuolo"), t("hLavoratori"), ...CFG.factors.map((f) => t(f)), t("hPunti"), t("hCategoria")],
     ...ruoli().map(([role, n]) => {
       const s = punteggi[role] || {}, p = valutato(role) ? points(s, CFG) : "";
@@ -755,7 +788,9 @@ $("scarica-griglia").addEventListener("click", () => {
     })];
   download(writeXlsx([{ name: t("x_griglia"), rows, widths: [30, 12, 14, 12, 16, 20, 10, 12] }]),
     `${i18n.lang === "it" ? "griglia_ruoli" : "job_evaluation"}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-});
+}
+$("scarica-griglia").addEventListener("click", scaricaGriglia);
+$("scarica-griglia-2").addEventListener("click", scaricaGriglia);
 
 // ---- the assessment -----------------------------------------------------------------------------------------
 const PAESI = { it: "IT", ita: "IT", italy: "IT", italia: "IT", pl: "PL", pol: "PL", poland: "PL", polska: "PL", polonia: "PL",
@@ -1030,6 +1065,7 @@ $("base-dati").addEventListener("change", () => {
   pronto();
 });
 $("valuta").addEventListener("change", () => mostra());
+$("settore").addEventListener("change", () => mostra());
 
 $("pulisci").addEventListener("click", () => {
   store.clear();
@@ -1115,6 +1151,30 @@ function mostra() {
   $("grafico-categorie").innerHTML = graficoCategorie(cats);
   tabellaCategorie(cats);
   sezioneItalia();
+  confronto(it);
+  $("scarica-griglia-2").hidden = fonte() !== "griglia";
+  $("vai-fasce").href = `https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/${i18n.lang === "it" ? "?lang=it" : ""}`;
+}
+
+// The employer's gap next to Eurostat's: national, inside sectors, its own sector, large enterprises, the EU.
+const GEO = { GR: "EL" };
+function confronto(it) {
+  const geo = GEO[entita] || entita, c = BENCH?.countries[geo], eu = BENCH?.countries[BENCH?.eu];
+  $("sez-confronto").style.display = c ? "block" : "none";
+  if (!c) return;
+  const nome = nomePaese(entita) === entita ? c.name : nomePaese(entita), q = (x) => pct(x / 100);
+  const sett = $("settore").value, rows = [[t("bTuo"), pct(it.a_mean_gap_hourly), t("bTuoSub")],
+    [t("bNaz", { c: nome, y: c.published_year }), q(c.published), ""]];
+  if (c.inside_sectors_2022 != null) rows.push([t("bInside", { c: nome }), q(c.inside_sectors_2022), t("bInsideSub")]);
+  if (sett && c.sectors[sett] != null) rows.push([t("bSettore", { c: nome, s: BENCH.sections[sett], y: c.sector_year }), q(c.sectors[sett]), ""]);
+  if (c.large_2022 != null) rows.push([t("bGrandi", { c: nome }), q(c.large_2022), ""]);
+  if (eu) rows.push([t("bUE", { y: eu.published_year }), q(eu.published), ""]);
+  $("confronto-sub").textContent = t("confrontoSub", { e: nomeEntita(entita) });
+  $("tab-confronto").innerHTML = rows.map(([k, v, sub], i) =>
+    `<tr><td class="l">${i ? esc(k) : `<b>${esc(k)}</b>`}${sub ? `<small>${esc(sub)}</small>` : ""}</td><td>${i ? v : `<b>${v}</b>`}</td></tr>`).join("");
+  const lettura = c.inside_sectors_2022 == null ? ""
+    : t(it.a_mean_gap_hourly * 100 > c.published ? "bLettura" : "bLetturaSotto", { c: nome, i: q(c.inside_sectors_2022), p: q(c.published_2022) }) + " ";
+  $("nota-confronto").innerHTML = `${esc(lettura)}${esc(t("notaConfronto"))} <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/" target="_blank" rel="noreferrer">where-pay-transparency-bites</a>.`;
 }
 
 // Italy's narrower measure, side by side with the Directive's, for an Italian employer.
