@@ -70,6 +70,11 @@ Real, published figures: the only file here that is not synthetic.
 | `dataset_updated` | When Eurostat last updated the dataset |
 | `read_on` | When this file was fetched |
 
+## `benchmark/`, Eurostat figures for the browser tool
+
+Five files copied from where-pay-transparency-bites and pinned by checksum; what each holds and how to refresh them
+is in [benchmark/SOURCES.md](benchmark/SOURCES.md).
+
 ## `job_evaluation.csv`, one row per role
 
 The four Article 4(4) criteria, scored 1 to 5; the weights and the point bands that turn scores into

@@ -1,0 +1,46 @@
+kind,code,name
+country,BE,Belgium
+country,BG,Bulgaria
+country,CZ,Czechia
+country,DK,Denmark
+country,DE,Germany
+country,EE,Estonia
+country,IE,Ireland
+country,EL,Greece
+country,ES,Spain
+country,FR,France
+country,HR,Croatia
+country,IT,Italy
+country,CY,Cyprus
+country,LV,Latvia
+country,LT,Lithuania
+country,LU,Luxembourg
+country,HU,Hungary
+country,MT,Malta
+country,NL,Netherlands
+country,AT,Austria
+country,PL,Poland
+country,PT,Portugal
+country,RO,Romania
+country,SI,Slovenia
+country,SK,Slovakia
+country,FI,Finland
+country,SE,Sweden
+country,EU27_2020,EU-27
+section,B,Mining and quarrying
+section,C,Manufacturing
+section,D,"Electricity, gas, steam and air conditioning supply"
+section,E,"Water supply; sewerage, waste management and remediation activities"
+section,F,Construction
+section,G,Wholesale and retail trade; repair of motor vehicles and motorcycles
+section,H,Transportation and storage
+section,I,Accommodation and food service activities
+section,J,Information and communication
+section,K,Financial and insurance activities
+section,L,Real estate activities
+section,M,"Professional, scientific and technical activities"
+section,N,Administrative and support service activities
+section,P,Education
+section,Q,Human health and social work activities
+section,R,"Arts, entertainment and recreation"
+section,S,Other service activities

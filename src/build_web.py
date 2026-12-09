@@ -4,6 +4,7 @@ checked against (tests/fixtures/js_vectors.json): the sample payroll and random 
 results computed here by pandas. tests/js/check_engine.mjs recomputes every case with web/engine.js and fails at
 the first difference, so the page and the pipeline cannot drift apart.
 """
+import hashlib
 import json
 import math
 import random
@@ -15,6 +16,10 @@ import article10
 import obligations
 from config import (
     BANDS,
+    BENCHMARK,
+    BENCHMARK_COMMIT,
+    BENCHMARK_REPO,
+    BENCHMARK_SHA256,
     ENTITIES,
     FACTOR_WEIGHTS,
     FACTORS,
@@ -155,8 +160,46 @@ def write_vectors(n: int = 6, seed: int = 9) -> int:
     return len(cases)
 
 
+def benchmark() -> dict:
+    """What the page sets the employer's gap against: the published gap, the gap inside sectors, the gap in the
+    employer's own sector and in large enterprises, per Member State, from where-pay-transparency-bites."""
+    for name, digest in BENCHMARK_SHA256.items():
+        actual = hashlib.sha256((BENCHMARK / name).read_bytes()).hexdigest()
+        if actual != digest:
+            raise ValueError(f"data/benchmark/{name} differs from the pinned copy ({actual})")
+    read = lambda name: pd.read_csv(BENCHMARK / name, keep_default_na=False)  # noqa: E731
+    names = read("names.csv")
+    latest = read("gap_latest.csv").set_index("geo")
+    inside = read("decomposition_sector_2022.csv").set_index("geo")
+    sectors = read("gap_by_sector_latest.csv")
+    size = read("gap_by_size_2022.csv")
+    countries = {}
+    for r in names[names["kind"] == "country"].itertuples(index=False):
+        g = r.code
+        row = {"name": r.name, "published": float(latest.loc[g, "latest_gap"]),
+               "published_year": int(latest.loc[g, "latest_year"])}
+        if g in inside.index and str(inside.loc[g, "usable"]).upper() == "TRUE":
+            row["published_2022"] = round(float(inside.loc[g, "official"]), 1)
+            row["inside_sectors_2022"] = round(float(inside.loc[g, "within"]), 1)
+        s = sectors[sectors["geo"] == g]
+        # Eurostat's flag u marks low reliability: such a figure is left out rather than set against an employer
+        row["sectors"] = {x.nace: float(x.gap) for x in s.itertuples(index=False) if x.gap != "" and "u" not in x.flag}
+        row["sector_year"] = int(s["year"].max()) if len(s) else None
+        large = size[(size["geo"] == g) & (size["band"] == "250 or more")]
+        if len(large):
+            row["large_2022"] = round(float(large["gap"].iloc[0]), 1)
+        countries[g] = row
+    return {"source": f"{BENCHMARK_REPO}/tree/{BENCHMARK_COMMIT}", "eu": "EU27_2020", "countries": countries,
+            "sections": {r.code: r.name for r in names[names["kind"] == "section"].itertuples(index=False)}}
+
+
+def write_benchmark() -> None:
+    (WEB / "benchmark.json").write_text(json.dumps(benchmark(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     write_inputs()
+    write_benchmark()
     print(f"tool -> web/inputs.json; {write_vectors()} cases -> tests/fixtures/js_vectors.json")
 
 
