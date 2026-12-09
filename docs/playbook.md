@@ -27,7 +27,7 @@ employer's twelve months, every year from the first report. The method behind ea
 | None of the 12 is clear of the line once uncertainty is counted | A flag can come and go with a year's turnover | Budget for the close calls; do not argue a 5.1% flag down to 4.9% |
 | Role by role clears 9 of 10 categories for €1.3M | The gap sits between people in the same role | Run an equal-pay review role by role; the register decides which differences are justified |
 | One category stays flagged after role by role | The gap is which roles each sex holds inside a category of equal value | Look at grading and pay structure; individual raises will not reach it |
-| Under the line costs €0.9M, the least | It avoids the assessment and leaves same-role differences | Choose it only where what remains is documented and justified |
+| Under the line costs €0.8M, the least | It avoids the assessment and leaves same-role differences | Choose it only where what remains is documented and justified |
 | 351 people below the minimum their role would advertise, 56% of them women | A published range is read by staff first | Decide what happens to them before the first advert goes out |
 | Sales commission 12.6% of base for women, 15.1% for men, same rules | Neutral rules, unequal allocation | Review territory and account allocation, not the commission rate |
 
