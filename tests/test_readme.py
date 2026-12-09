@@ -6,7 +6,9 @@ import build_workbook
 import remedies
 from workers import load_workers
 
-README = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
+ROOT = Path(__file__).resolve().parent.parent
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+METHOD = (ROOT / "docs" / "method.md").read_text(encoding="utf-8")
 
 
 def pct(x):
@@ -25,6 +27,8 @@ def test_readme_quotes_current_figures(tmp_path):
     group = ind["Group"]
     worst = ind.loc["a_mean_gap_hourly", f["codes"]].astype(float)
     counts = ready["status"].value_counts()
+    n_checks = len(build_workbook.build(w, tmp_path / "m.xlsx").checks)
+    assert f"{n_checks} checks" in METHOD, "docs/method.md quotes a stale workbook reconciliation count"
     expected = [
         pct(group["a_mean_gap_hourly"]),
         pct(worst.min()),
@@ -37,7 +41,7 @@ def test_readme_quotes_current_figures(tmp_path):
         f"bringing it just under the line (€{under_line / 1e6:.1f} million",
         build_report.day(f["obl"]["remedy_by"].min()),
         f"{counts.get('Ready', 0)} is in place, {counts.get('Partial', 0)} partly, {counts.get('Gap', 0)} missing",
-        f"reconciled on {len(build_workbook.build(w, tmp_path / 'm.xlsx').checks)} checks",
+        f"reconciled on {n_checks} checks",
     ]
     missing = [e for e in expected if e not in README]
     assert not missing, f"README is out of date: {missing}"
