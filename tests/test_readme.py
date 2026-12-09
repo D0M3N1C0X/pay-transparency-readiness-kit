@@ -16,6 +16,10 @@ def test_readme_quotes_current_figures(tmp_path):
     w = load_workers()
     f = build_report.facts(w)
     ind, cats, flagged, ready = f["ind"], f["cats"], f["flagged"], f["ready"]
+    # Only non-small categories with a priced hourly-gap basis belong in the public estimate.
+    priced = float(flagged.loc[
+        (flagged["remedy_basis"] == "hourly") & (flagged["small_cell"] == 0), "remedy_cost"
+    ].sum())
     group = ind["Group"]
     worst = ind.loc["a_mean_gap_hourly", f["codes"]].astype(float)
     counts = ready["status"].value_counts()
