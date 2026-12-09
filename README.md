@@ -48,7 +48,7 @@ gaps and why, and what would closing them cost.
 | **Against Eurostat, Milan's and Kraków's gaps are 3.4 and 3.5 times the national figure**, yet inside the range of the sectors they resemble; Barcelona is above every one of them. | **Every flag has a register row**: what drives it, the evidence it needs, who owns it, a review date; and a worker's Article 7 request has a generated answer in Italian and English. |
 
 **What to do about the flags.** For categories whose hourly gap itself reaches 5%, the toolkit prices three remedies:
-closing the gap outright (€1.8 million a year at most), bringing it just under the line (€0.9 million, the weakest
+closing the gap outright (€1.8 million a year at most), bringing it just under the line (€0.8 million, the weakest
 remedy: the 5% line triggers an assessment, it is not a safe harbour) and equal pay role by role (€1.3 million),
 which clears 9 of 10 comparable categories. Annual-only flags remain visible but are not priced until hours and
 pay composition are reviewed; small-cell costs are withheld. And before any job advert carries a pay range, 351
