@@ -36,7 +36,7 @@ employer's twelve months, every year from the first report. The method behind ea
 | Question | The answer the analysis supports |
 |---|---|
 | "When do we report?" | Every entity of 250 or more, every year, first by 7 June 2027, on 2026 pay. Remedies or justifications by 7 December 2027. |
-| "What does it cost to fix?" | At most €1.8M a year for the priced hourly-gap flags; €1.3M to equalise pay role by role, which clears 9 of 10 comparable categories; €0.9M to bring those gaps just under the line, the weakest option. Annual-only flags remain flagged but are not priced until hours and pay composition are reviewed. |
+| "What does it cost to fix?" | At most €1.8M a year for the priced hourly-gap flags; €1.3M to equalise pay role by role, which clears 9 of 10 comparable categories; €0.8M to bring those gaps just under the line, the weakest option. Annual-only flags remain flagged but are not priced until hours and pay composition are reviewed. |
 | "Can we just get under 5%?" | It avoids the joint pay assessment. It does not make a same-role difference lawful: equal pay for work of equal value has no threshold. |
 | "Can we keep the Sales scheme?" | The rules can stay; the allocation of territories that pays women less under them cannot, unless it rests on documented, gender-neutral criteria. |
 | "Do we publish ranges now?" | After deciding what happens to the 351 people paid below the minimum their own role would advertise. |
