@@ -123,15 +123,27 @@ export function categoryRow(g, cfg) {
 
 // Status and remedy cost, from the row's two gaps and its mean hourly pay of women and men.
 function verdict(row, f, m, hourly, cfg) {
-  if (!f.length || !m.length) return { ...row, status: "one_sex", remedy_cost: 0 };
+  if (!f.length || !m.length) return { ...row, status: "one_sex", remedy_cost: 0,
+    remedy_cost_status: "Not applicable: one sex only", remedy_basis: "none" };
   // "a difference ... of at least 5%": either direction, on either measure of pay level
   const flagged = Math.abs(row.gap_hourly) >= cfg.threshold || Math.abs(row.gap_annual) >= cfg.threshold;
   row.status = flagged ? "flag" : "ok";
   // ceiling of the annual cost of lifting the lower-paid group's average hourly pay to the other's
   const hours = (rows) => rows.reduce((s, r) => s + r.annual_hours, 0);
-  if (flagged && row.gap_hourly > 0) row.remedy_cost = (row[`${hourly}_men`] - row[`${hourly}_women`]) * hours(f);
-  else if (flagged && row.gap_hourly < 0) row.remedy_cost = (row[`${hourly}_women`] - row[`${hourly}_men`]) * hours(m);
+  const hourlyFlagged = Math.abs(row.gap_hourly) >= cfg.threshold;
+  if (hourlyFlagged && row.gap_hourly > 0) row.remedy_cost = (row[`${hourly}_men`] - row[`${hourly}_women`]) * hours(f);
+  else if (hourlyFlagged && row.gap_hourly < 0) row.remedy_cost = (row[`${hourly}_women`] - row[`${hourly}_men`]) * hours(m);
   else row.remedy_cost = 0;
+  if (!flagged) {
+    row.remedy_cost_status = "Not required: below threshold";
+    row.remedy_basis = "none";
+  } else if (hourlyFlagged) {
+    row.remedy_cost_status = "Estimated upper bound from hourly gap";
+    row.remedy_basis = "hourly";
+  } else {
+    row.remedy_cost_status = "Not estimated: annual-only gap requires review of hours and pay composition";
+    row.remedy_basis = "annual_only";
+  }
   return row;
 }
 

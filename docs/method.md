@@ -214,7 +214,7 @@ Every figure is computed twice:
    change.
 
 `src/build_workbook.py` writes the pandas value next to each formula on the Reconciliation
-sheet, and the sheet checks every pair to one part in a billion (547 checks). Two engines then
+sheet, and the sheet checks every pair to one part in a billion (582 checks). Two engines then
 evaluate the formulas:
 
 - **LibreOffice**, in CI, on the full workbook (`src/check_workbook.py`);
@@ -229,3 +229,23 @@ dynamic arrays. Medians are classic array formulas (`MEDIAN(IF(...))`).
 Everything is rebuilt by `python src/run_all.py` from a fixed seed. CI regenerates all outputs
 and fails if a text output changes; for the Office files it compares the unzipped contents,
 because compressed bytes can differ between zlib builds while the content does not.
+
+The pull-request CI additionally runs the Python test and coverage suite, compares the
+browser JavaScript engine with the Python reference vectors, recalculates the workbook in
+LibreOffice and checks every formula against the pipeline, and runs Playwright end-to-end
+tests against synthetic payroll fixtures. CodeQL analyses the Python, JavaScript and workflow
+code. These checks validate implementation consistency; they do not replace legal review of
+a real employer's reporting choices or source data.
+
+## Interpreting the Article 10 remediation fields
+
+The screen keeps the legal screening result separate from the cost estimate:
+
+- `remedy_basis = hourly`: the hourly gap itself reaches the threshold; `remedy_cost` is an upper-bound annual estimate before any objective, gender-neutral justification is accepted.
+- `remedy_basis = annual_only`: the annual gap reaches the threshold but the hourly gap does not. The category remains flagged; the tool does not invent an hourly pay increase or report a zero-cost remedy. Review contractual hours, part-year service and pay composition before estimating any adjustment.
+- `remedy_basis = none`: no Article 10 flag is raised, or a comparison cannot be made because only one sex is represented.
+- Small-cell cost figures are withheld in the report, workbook and board-facing outputs. The employer must apply the applicable disclosure rules before sharing underlying category figures.
+
+The three downstream remedy scenarios (close the gap, bring it under the line, and equalise pay role by role) are calculated only for categories with a priced hourly-gap basis. They are not generated for annual-only flags or small-cell categories.
+
+A priced hourly-gap estimate is not a finding of unlawful discrimination and is not an instruction to raise pay automatically. The employer must assess objective, gender-neutral explanations and determine the appropriate remedy with the required process.

@@ -44,16 +44,17 @@ gaps and why, and what would closing them cost.
 |---|---|
 | **All four employers report every year from 7 June 2027.** Italy (D.Lgs. 96/2026) and Spain (RDL 39/2026) have transposed the Directive; Poland only in part; Germany not yet. | **The hourly gender pay gap is 17.6%** across the group, from 14.5% in Munich to 21.5% in Barcelona. |
 | **Base pay alone gives 15.4%** - the same figure hr-people-analytics found. Bonus, commission and allowances add 2.2 points. | **12 of 28 categories of workers** are at 5% or more: each needs a gender-neutral justification or a remedy by **7 December 2027**, or a joint pay assessment follows. |
-| In Sales, commission is **12.6% of base pay for women and 15.1% for men** under identical rules: territories are allocated unequally. | Closing every flagged gap outright would cost **at most €1.9 million a year**. Of 14 obligations, **1 is in place, 6 partly, 7 missing**. |
+| In Sales, commission is **12.6% of base pay for women and 15.1% for men** under identical rules: territories are allocated unequally. | The priced hourly-gap estimate is **€1.8 million a year**; annual-only flags remain flagged but are not priced. Of 14 obligations, **1 is in place, 6 partly, 7 missing**. |
 | **Italy measures the gap on fixed pay only** (livello retributivo, D.lgs. 96/2026): Milan's gap is **18.0%** on that measure against 19.7% on total pay. The same categories are flagged; what each has to justify changes. | **The categories depend on the job evaluation weights.** With the EU guidelines' illustrative weights (EC and EIGE, March 2026), 4 of 36 roles change category and 11 categories are flagged instead of 12. |
 | **None of the 12 flags is clear of the 5% line.** Against a known ground truth, 6 are caused by the two discriminatory mechanisms planted in the data and 6 would be there without them; the same-role gap is about 2% in every employer and indistinguishable from zero once the mechanisms are removed. | **On a full year of pay, leavers and joiners in, 15 categories are flagged and only 8 are the same.** All 7 newcomers were marked as close to the line; 7 of the 15 flags come from annual pay alone, which moves with turnover. |
 | **Against Eurostat, Milan's and Kraków's gaps are 3.4 and 3.5 times the national figure**, yet inside the range of the sectors they resemble; Barcelona is above every one of them. | **Every flag has a register row**: what drives it, the evidence it needs, who owns it, a review date; and a worker's Article 7 request has a generated answer in Italian and English. |
 
-**What to do about the flags.** Each flagged category is priced three ways: closing the gap outright (€1.9 million a
-year at most), bringing it just under the line (€0.9 million, the weakest remedy: the 5% line triggers an assessment,
-it is not a safe harbour) and equal pay role by role (€1.4 million), which clears 10 of 11 comparable categories. And
-before any job advert carries a pay range, 351 people are paid below the minimum their own role would advertise,
-56% of them women.
+**What to do about the flags.** For categories whose hourly gap itself reaches 5%, the toolkit prices three remedies:
+closing the gap outright (€1.8 million a year at most), bringing it just under the line (€0.8 million, the weakest
+remedy: the 5% line triggers an assessment, it is not a safe harbour) and equal pay role by role (€1.3 million),
+which clears 9 of 10 comparable categories. Annual-only flags remain visible but are not priced until hours and
+pay composition are reviewed; small-cell costs are withheld. And before any job advert carries a pay range, 351
+people are paid below the minimum their own role would advertise, 56% of them women.
 
 <img alt="Hourly pay gap by employer and category" src="reports/figures/03_category_screen.svg" width="100%">
 
@@ -82,7 +83,7 @@ with the exact numeric column headings; HR completes and confirms it locally bef
 
 | Deliverable | For | What is in it |
 |---|---|---|
-| [`pay_transparency_model.xlsx`](deliverables/pay_transparency_model.xlsx) | the client team | Thirteen sheets: summary, the seven Article 9 items per employer, the Article 10 screen with space for justifications, Italy's report on livello retributivo, the justification register, the employer against Eurostat, obligations and deadlines, readiness checklist, job evaluation, payroll, settings, and a reconciliation sheet. **Every figure is a live formula**: change a salary, a score or a threshold and the model recalculates. |
+| [`pay_transparency_model.xlsx`](deliverables/pay_transparency_model.xlsx) | the client team | Thirteen sheets: summary, the seven Article 9 items per employer, the Article 10 screen with space for justifications, Italy's report on livello retributivo, the justification register, the employer against Eurostat, obligations and deadlines, readiness checklist, job evaluation, payroll, settings, and a reconciliation sheet. **Every figure is a live formula, reconciled on 582 checks**: change a salary, a score or a threshold and the model recalculates. |
 | [Browser tool](https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/) | the consultant, on the client's own file | Locally reads the payroll export and optional pay-code dictionary, requires actual prior-year pay totals and worker-specific annual contractual hours for an actual-pay run, and exports an Excel assessment with the map used. Annualized contract amounts are labelled as simulation only. Data and notes stay in page memory until cleared or reloaded; the downloaded workbook remains confidential. English and Italian. |
 | [`board_briefing.pptx`](deliverables/board_briefing.pptx) | the board | Eleven slides, answer first, native charts, three decisions to take. |
 | [`readiness_report.md`](reports/readiness_report.md) | HR and Legal | The written read-out: obligations, the seven items, where the gap comes from, flagged categories with their main driver and cost, how much they depend on the job evaluation weights, how far each flag can be trusted against a known ground truth, the figures again on a full year of pay with leavers and joiners, the employer against Eurostat's national and sector figures, Italy's narrower measure, a 90-day plan. |
@@ -114,6 +115,7 @@ Where the Directive leaves room, the kit makes a choice and says why. The ones t
 - **Pay level means hourly and annual pay.** Items (a) and (c) are reported both ways, because Article 3 defines pay
   level as both; a part-time-heavy workforce can look fair on one and not on the other.
 - **A category is flagged in either direction**, on hourly or annual pay. A gap against men is still a gap.
+- **An annual-only flag is not a priced remediation.** It remains flagged; review hours, part-year service and pay composition. A cost estimate is shown only when the hourly gap itself reaches 5%.
 - **In Italy, both measures.** The decree computes the gaps and the 5% test on fixed and continuing pay; the
   Directive on total pay. The kit reports both for Milan, counts allowances paid by a general rule as fixed and leaves
   bonus and commission out, and names the open question (an individual superminimo).
@@ -211,20 +213,28 @@ The reconciliation check, the LibreOffice recalculation and the byte-stable work
 
 </details>
 
+<!-- portfolio-map:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+## Part of one system
+
+<a href="https://d0m3n1c0x.github.io/map/#map-pay-transparency-readiness-kit"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://d0m3n1c0x.github.io/map/img/pay-transparency-readiness-kit-dark.svg">
+  <img alt="Map of the portfolio with pay-transparency-readiness-kit highlighted: takes from hr-people-analytics, where-pay-transparency-bites, controlli-cedolini, excel-twin; gives to equal-value-pay-ranges, workforce-cost-model, ai-act-hr-readiness-kit." src="https://d0m3n1c0x.github.io/map/img/pay-transparency-readiness-kit-light.svg" width="100%">
+</picture></a>
+
+**On its own:** The EU Pay Transparency Directive run end to end for a four-country employer: the seven reporting items, the 5% screen, the cost and the deadlines, in Python, a live Excel model and a browser tool.
+**In the system:** The hub of the reward side: its job evaluation, its pay categories and its headcount feed the pay ranges, the cost model and the AI Act kit.
+
+| | |
+|---|---|
+| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file) · [where-pay-transparency-bites](https://github.com/D0M3N1C0X/where-pay-transparency-bites) (national benchmarks, coming) · [controlli-cedolini](https://github.com/D0M3N1C0X/controlli-cedolini) (Italian payroll extract) · [excel-twin](https://github.com/D0M3N1C0X/excel-twin) (the check that every Excel figure matches Python) |
+| **Gives to** | [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) (job evaluation) · [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) (pay categories and remediation) · [ai-act-hr-readiness-kit](https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit) (headcount) |
+
+[See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
+<!-- portfolio-map:end -->
+
 ## About
 
 Built by **Domenico Perroni**: HR advisory for the Italian market, people analytics and reward, based in Kraków.
 [GitHub](https://github.com/D0M3N1C0X) · [LinkedIn](https://www.linkedin.com/in/domenico-perroni) · [Portfolio](https://d0m3n1c0x.github.io/)
-
-**More from the same portfolio**
-
-- [ai-act-hr-readiness-kit](https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit) — **the AI Act for the same employer's HR function**: twelve AI systems classified, what each owes and from when, and whom to tell in the four countries; the pay review recommender sits under both laws
-- [where-pay-transparency-bites](https://github.com/D0M3N1C0X/where-pay-transparency-bites) — Eurostat data for all 27 Member States, analysed in R: the published gender pay gap understates the gap inside sectors, most of all where it looks small; [article](https://d0m3n1c0x.github.io/where-pay-transparency-bites/), [dashboard](https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/) and [working paper](https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf)
-- [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) — **puts this kit's remediation cost into next year's budget**: Italian and Polish employer costs, the FY2026 budget variance and FY2027 scenarios in a live Excel model reconciled with pandas, with the [memo online](https://d0m3n1c0x.github.io/workforce-cost-model/)
-- [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) — **turns this kit's job evaluation into a pay structure**: one range per grade and country, priced on Eurostat market data, with the range to publish for every vacancy (Article 5) in a [pay range finder](https://d0m3n1c0x.github.io/equal-value-pay-ranges/ads.html)
-- [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) — attrition drivers, EU pay-transparency exposure and HR service-desk performance on a synthetic 4,000-employee organisation, with the [report online](https://d0m3n1c0x.github.io/hr-people-analytics/)
-- [engagement-survey-analytics](https://github.com/D0M3N1C0X/engagement-survey-analytics) — an employee engagement survey analysed end to end, with a [live dashboard](https://d0m3n1c0x.github.io/engagement-survey-analytics/) you can filter in the browser
-- [job-search-agent](https://github.com/D0M3N1C0X/job-search-agent) — a job search run as a pipeline: public ATS board APIs, explainable fit scoring, funnel analytics
-- [pompei-stratificata](https://github.com/D0M3N1C0X/pompei-stratificata) — Pompeii and Herculaneum from AD 79 to today, a [walkable model](https://d0m3n1c0x.github.io/pompei-stratificata/) with a sourced documentary dossier, in six languages
 
 MIT licensed. Reuse anything here.

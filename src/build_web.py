@@ -107,12 +107,12 @@ def expected(extract: pd.DataFrame) -> dict:
     return _clean({
         "items": {col: {k: float(v) for k, v in items[col].items()} for col in items.columns},
         "screen": screen[["country", "category", "women", "men", "gap_base", "gap_components", "gap_hourly",
-                          "gap_annual", "small_cell", "status", "remedy_cost"]].to_dict("records"),
+                          "gap_annual", "small_cell", "status", "remedy_cost", "remedy_basis", "remedy_cost_status"]].to_dict("records"),
         "quartiles": w[["worker_id", "quartile"]].values.tolist(),
         "national_items": {col: {k: float(v) for k, v in nat_items[col].items()} for col in nat_items.columns},
         "national_screen": [] if nat_screen.empty else nat_screen[[
             "country", "category", "women", "men", "gap_hourly", "gap_annual", "small_cell", "status",
-            "remedy_cost"]].to_dict("records"),
+            "remedy_cost", "remedy_basis", "remedy_cost_status"]].to_dict("records"),
         "quartiles_fixed": w[["worker_id", "quartile_fixed"]].values.tolist(),
         "obligations": [{"country": r.country, "workers": int(r.workers), "size_band": r.size_band,
                          "first_report": r.first_report.isoformat() if r.first_report else None,
