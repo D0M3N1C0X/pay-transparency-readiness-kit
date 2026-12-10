@@ -226,7 +226,7 @@ The reconciliation check, the LibreOffice recalculation and the byte-stable work
 
 | | |
 |---|---|
-| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file) · [where-pay-transparency-bites](https://github.com/D0M3N1C0X/where-pay-transparency-bites) (national benchmarks, coming) · [controlli-cedolini](https://github.com/D0M3N1C0X/controlli-cedolini) (Italian payroll extract) · [excel-twin](https://github.com/D0M3N1C0X/excel-twin) (the check that every Excel figure matches Python) |
+| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file) · [where-pay-transparency-bites](https://github.com/D0M3N1C0X/where-pay-transparency-bites) (national benchmarks) · [controlli-cedolini](https://github.com/D0M3N1C0X/controlli-cedolini) (Italian payroll extract) · [excel-twin](https://github.com/D0M3N1C0X/excel-twin) (the check that every Excel figure matches Python) |
 | **Gives to** | [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) (job evaluation) · [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) (pay categories and remediation) · [ai-act-hr-readiness-kit](https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit) (headcount) |
 
 [See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
