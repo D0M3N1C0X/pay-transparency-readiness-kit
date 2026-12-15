@@ -7,6 +7,13 @@ in [docs/roadmap.md](docs/roadmap.md).
 
 ### Added
 
+- **One path across three projects** (`web/path/`, published at `/path/`): what to expect from Eurostat
+  (where-pay-transparency-bites), this kit's assessment, pay ranges of equal value (equal-value-pay-ranges) and the
+  report, in English and Italian, with the same four-step bar on every page.
+- **The browser tool sets the result against the published figures**: national gap, gap inside sectors, the
+  employer's NACE section and enterprises of 250 or more, for any Member State (`web/benchmark.json`, built from
+  where-pay-transparency-bites outputs pinned by checksum in `data/benchmark/`). A last card hands the role grid on to
+  the range builder.
 - **Remedies priced three ways** (`src/remedies.py`, report section 10): close the gap, bring it under the line (4%,
   with margin) or equal pay role by role, then the category's gap measured again; the weakest option says why.
   **Pay ranges for job adverts** (Article 5(1)): who sits below the minimum their own role would advertise, by sex,

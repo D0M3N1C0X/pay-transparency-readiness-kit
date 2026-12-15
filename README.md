@@ -19,6 +19,8 @@
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-6e6e73">
 </p>
 
+<p align="center"><sub><b>Step 2 of 4</b> in <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/">pay transparency, from the data to the report</a>: <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/">what to expect</a> → <b>measure your gap</b> → <a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/">set fair ranges</a> → <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report">report and explain</a>.</sub></p>
+
 ## Why this matters
 
 From **7 June 2027**, every employer in the EU with 150 or more workers has to report its gender pay gap, and
@@ -48,7 +50,7 @@ gaps and why, and what would closing them cost.
 | **Against Eurostat, Milan's and Kraków's gaps are 3.4 and 3.5 times the national figure**, yet inside the range of the sectors they resemble; Barcelona is above every one of them. | **Every flag has a register row**: what drives it, the evidence it needs, who owns it, a review date; and a worker's Article 7 request has a generated answer in Italian and English. |
 
 **What to do about the flags.** For categories whose hourly gap itself reaches 5%, the toolkit prices three remedies:
-closing the gap outright (€1.8 million a year at most), bringing it just under the line (€0.9 million, the weakest
+closing the gap outright (€1.8 million a year at most), bringing it just under the line (€0.8 million, the weakest
 remedy: the 5% line triggers an assessment, it is not a safe harbour) and equal pay role by role (€1.3 million),
 which clears 9 of 10 comparable categories. Annual-only flags remain visible but are not priced until hours and
 pay composition are reviewed; small-cell costs are withheld. And before any job advert carries a pay range, 351
@@ -65,7 +67,7 @@ worker-specific annual contractual hours mapped from the payroll file; confirm t
 Annualized contract amounts are available for simulations only and are labelled as such. The role-scoring grid is exploratory; validate categories
 with HR and worker representatives, and for Italy start from the applicable CCNL classification.
 Payroll, scores and notes stay in page memory until cleared or reloaded; only the language choice is saved. The
-report labels the source generically and does not include the original filename. The downloaded workbook remains confidential company data. For the pilot, include a separate annual gross total per worker when available: the browser checks it against base pay and selected components, including non-comparable gender rows, and reports mismatches without blocking the assessment. Small worker categories stay suppressed in the category breakdown. See the [pilot data contract](docs/pilot-data-contract.md) and [Italian pilot runbook](docs/pilot-runbook-it.md).
+report labels the source generically and does not include the original filename. The downloaded workbook remains confidential company data. For the pilot, include a separate annual gross total per worker when available: the browser checks it against base pay and selected components, including non-comparable gender rows, and reports mismatches without blocking the assessment. Small worker categories stay suppressed in the category breakdown. The result is set against Eurostat's published gap, the gap inside sectors and, if you name the employer's NACE section, the gap in its sector, for any Member State ([figures from where-pay-transparency-bites](data/benchmark/SOURCES.md), pinned by checksum); then the role grid carries on to the [range builder](https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/). See the [pilot data contract](docs/pilot-data-contract.md) and [Italian pilot runbook](docs/pilot-runbook-it.md).
 
 For an Italian actual-pay run with supplementary pay, also import the pay-code dictionary. Use one row per pay code
 with `pay_code`, `column_header` (the exact payroll export heading), `description` and `classification`
@@ -211,20 +213,28 @@ The reconciliation check, the LibreOffice recalculation and the byte-stable work
 
 </details>
 
+<!-- portfolio-map:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+## Part of one system
+
+<a href="https://d0m3n1c0x.github.io/map/#map-pay-transparency-readiness-kit"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://d0m3n1c0x.github.io/map/img/pay-transparency-readiness-kit-dark.svg">
+  <img alt="Map of the portfolio with pay-transparency-readiness-kit highlighted: takes from hr-people-analytics, where-pay-transparency-bites, controlli-cedolini, excel-twin; gives to equal-value-pay-ranges, workforce-cost-model, ai-act-hr-readiness-kit." src="https://d0m3n1c0x.github.io/map/img/pay-transparency-readiness-kit-light.svg" width="100%">
+</picture></a>
+
+**On its own:** The EU Pay Transparency Directive run end to end for a four-country employer: the seven reporting items, the 5% screen, the cost and the deadlines, in Python, a live Excel model and a browser tool.
+**In the system:** The hub of the reward side: its job evaluation, its pay categories and its headcount feed the pay ranges, the cost model and the AI Act kit.
+
+| | |
+|---|---|
+| **Takes from** | [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) (employee file) · [where-pay-transparency-bites](https://github.com/D0M3N1C0X/where-pay-transparency-bites) (national benchmarks) · [controlli-cedolini](https://github.com/D0M3N1C0X/controlli-cedolini) (Italian payroll extract) · [excel-twin](https://github.com/D0M3N1C0X/excel-twin) (the check that every Excel figure matches Python) |
+| **Gives to** | [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) (job evaluation) · [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) (pay categories and remediation) · [ai-act-hr-readiness-kit](https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit) (headcount) |
+
+[See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
+<!-- portfolio-map:end -->
+
 ## About
 
 Built by **Domenico Perroni**: HR advisory for the Italian market, people analytics and reward, based in Kraków.
 [GitHub](https://github.com/D0M3N1C0X) · [LinkedIn](https://www.linkedin.com/in/domenico-perroni) · [Portfolio](https://d0m3n1c0x.github.io/)
-
-**More from the same portfolio**
-
-- [ai-act-hr-readiness-kit](https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit) — **the AI Act for the same employer's HR function**: twelve AI systems classified, what each owes and from when, and whom to tell in the four countries; the pay review recommender sits under both laws
-- [where-pay-transparency-bites](https://github.com/D0M3N1C0X/where-pay-transparency-bites) — Eurostat data for all 27 Member States, analysed in R: the published gender pay gap understates the gap inside sectors, most of all where it looks small; [article](https://d0m3n1c0x.github.io/where-pay-transparency-bites/), [dashboard](https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/) and [working paper](https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf)
-- [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) — **puts this kit's remediation cost into next year's budget**: Italian and Polish employer costs, the FY2026 budget variance and FY2027 scenarios in a live Excel model reconciled with pandas, with the [memo online](https://d0m3n1c0x.github.io/workforce-cost-model/)
-- [equal-value-pay-ranges](https://github.com/D0M3N1C0X/equal-value-pay-ranges) — **turns this kit's job evaluation into a pay structure**: one range per grade and country, priced on Eurostat market data, with the range to publish for every vacancy (Article 5) in a [pay range finder](https://d0m3n1c0x.github.io/equal-value-pay-ranges/ads.html)
-- [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics) — attrition drivers, EU pay-transparency exposure and HR service-desk performance on a synthetic 4,000-employee organisation, with the [report online](https://d0m3n1c0x.github.io/hr-people-analytics/)
-- [engagement-survey-analytics](https://github.com/D0M3N1C0X/engagement-survey-analytics) — an employee engagement survey analysed end to end, with a [live dashboard](https://d0m3n1c0x.github.io/engagement-survey-analytics/) you can filter in the browser
-- [job-search-agent](https://github.com/D0M3N1C0X/job-search-agent) — a job search run as a pipeline: public ATS board APIs, explainable fit scoring, funnel analytics
-- [pompei-stratificata](https://github.com/D0M3N1C0X/pompei-stratificata) — Pompeii and Herculaneum from AD 79 to today, a [walkable model](https://d0m3n1c0x.github.io/pompei-stratificata/) with a sourced documentary dossier, in six languages
 
 MIT licensed. Reuse anything here.

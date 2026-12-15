@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay transparency, from the data to the report</title>
+<meta name="description" content="The EU Pay Transparency Directive in four steps, with three free tools that run in the browser: what to expect for your country and sector, your own pay gap, pay ranges of equal value, and the report.">
+<link rel="stylesheet" href="../design/strumenti.css">
+<style>
+  .steps { display: grid; gap: 16px; counter-reset: step; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; }
+  .step .n { grid-row: span 6; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink); font: 700 19px var(--font-display); }
+  .step h2 { margin: 6px 0 4px; }
+  .step dl { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
+  .step dt { color: var(--muted); font-weight: 600; }
+  .step dd { margin: 0; color: var(--ink-2); }
+  .step .s-actions { margin-top: 14px; }
+  .step .repo { color: var(--muted); font-size: 14px; }
+  .dates td.l { max-width: 32em; }
+  .note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  @media (max-width: 640px) { .step { grid-template-columns: 1fr; } .step .n { grid-row: auto; } .step dl { grid-template-columns: 1fr; gap: 2px; } .step dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<div class="s-page">
+  <div class="s-top">
+    <a class="s-brand" href="../" data-i18n="brand">Pay Transparency Readiness Kit</a>
+    <div class="s-lang" data-lang-switch role="group" aria-label="Language · Lingua">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
+    </div>
+  </div>
+
+  <header class="s-hero">
+    <p class="s-eyebrow" data-i18n="eyebrow">Directive (EU) 2023/970 · four steps, three free tools</p>
+    <h1 data-i18n="title">Pay transparency, from the data to the report</h1>
+    <p data-i18n="lead">From June 2027, every EU employer with 150 or more workers reports its gender pay gap, and every category of workers with a gap of 5% or more has to be justified or fixed. These four steps take an HR team from the public figures to its own report. Every tool runs in the browser: payroll files are never uploaded.</p>
+  </header>
+
+  <div class="s-privacy" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <span data-i18n="privacy">Steps 2 and 3 read the same two files, a payroll export and a role grid, in the page itself. Each offers a sample employer to try first. Not legal advice.</span>
+  </div>
+
+  <div class="steps">
+    <section class="s-card step" aria-labelledby="h1">
+      <span class="n" aria-hidden="true">1</span>
+      <h2 id="h1" data-i18n="s1">What to expect</h2>
+      <p data-i18n="s1p">The national gap Eurostat publishes is the benchmark everyone reaches for, and it flatters: inside the same sector the gap is wider in 22 of the 27 Member States, most of all where the headline is small. Look up your country and sector before you look at your own figures.</p>
+      <dl>
+        <dt data-i18n="need">You need</dt><dd data-i18n="s1need">Nothing: public Eurostat data for all 27 Member States.</dd>
+        <dt data-i18n="get">You get</dt><dd data-i18n="s1get">The published gap, the gap inside sectors, the gap in your sector and in large enterprises, and its trend.</dd>
+      </dl>
+      <div class="s-actions">
+        <a class="s-btn is-primary" href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/" data-i18n="s1go">Explore your country</a>
+        <a class="s-btn is-small" href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/" data-i18n="s1read">Read the article</a>
+      </div>
+      <p class="repo">where-pay-transparency-bites · R</p>
+    </section>
+
+    <section class="s-card step" aria-labelledby="h2">
+      <span class="n" aria-hidden="true">2</span>
+      <h2 id="h2" data-i18n="s2">Measure your gap</h2>
+      <p data-i18n="s2p">The assessment the Directive asks for, on your payroll: the seven reporting items of Article 9 for each employer, the categories of workers of equal value with a gap of 5% or more, what closing them would cost, when each employer reports under its national law, and the result set against the figures of step 1.</p>
+      <dl>
+        <dt data-i18n="need">You need</dt><dd data-i18n="s2need">A payroll export with a pseudonymous worker ID, country, role, gender, hours and annual pay; optionally a role grid scored on skills, effort, responsibility and working conditions.</dd>
+        <dt data-i18n="get">You get</dt><dd data-i18n="s2get">An Excel assessment, a printable read-out, and a role grid to carry into step 3.</dd>
+      </dl>
+      <div class="s-actions">
+        <a class="s-btn is-primary" href="../tool/" data-i18n="s2go">Run the assessment</a>
+        <a class="s-btn is-small" href="../tool/template_payroll.csv" download data-i18n="s2tpl">Payroll template</a>
+      </div>
+      <p class="repo">pay-transparency-readiness-kit · Python, Excel, JavaScript</p>
+    </section>
+
+    <section class="s-card step" aria-labelledby="h3">
+      <span class="n" aria-hidden="true">3</span>
+      <h2 id="h3" data-i18n="s3">Set fair ranges</h2>
+      <p data-i18n="s3p">A gap found is a gap to explain or fix. The categories of step 2 become grades: one pay range per grade and country, priced on your own pay or on Eurostat's market figures, who sits below the minimum and what bringing them up costs, women and men apart, and the range to publish in each job advert before the interview (Articles 4 and 5).</p>
+      <dl>
+        <dt data-i18n="need">You need</dt><dd data-i18n="s3need">The same payroll export and the role grid from step 2, or a category column in the payroll.</dd>
+        <dt data-i18n="get">You get</dt><dd data-i18n="s3get">A range per grade, the cost to the new minimum, the advert sentence for each role, and an Excel file.</dd>
+      </dl>
+      <div class="s-actions">
+        <a class="s-btn is-primary" href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/" data-i18n="s3go">Build the ranges</a>
+        <a class="s-btn is-small" href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/" data-i18n="s3read">Read the worked example</a>
+      </div>
+      <p class="repo">equal-value-pay-ranges · Python, Excel, JavaScript</p>
+    </section>
+
+    <section class="s-card step" id="report" aria-labelledby="h4">
+      <span class="n" aria-hidden="true">4</span>
+      <h2 id="h4" data-i18n="s4">Report and explain</h2>
+      <p data-i18n="s4p">The Excel file of step 2 holds items (a) to (g) for each employer on the measure its national law prescribes. What remains is to file them, tell workers, record why each flagged gap exists and answer the questions that follow. The kit shows each of these for a worked example in four countries.</p>
+      <dl>
+        <dt data-i18n="s4file">File</dt><dd><a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/tree/main/deliverables/filing" data-i18n="s4filego">Article 9 filing pack</a> <span data-i18n="s4filep">· items per employer in Italy, Spain, Poland and Germany, a pre-filing checklist, the notice to workers</span></dd>
+        <dt data-i18n="s4justify">Justify</dt><dd><a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/blob/main/reports/justification_register.csv" data-i18n="s4justifygo">Justification register</a> <span data-i18n="s4justifyp">· driver, evidence, owner and review date for each flagged category</span></dd>
+        <dt data-i18n="s4answer">Answer</dt><dd><a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/blob/main/docs/article7-response.md" data-i18n="s4answergo">Article 7 reply</a> <span data-i18n="s4answerp">· a worker's request for the average pay of their category, in Italian and English</span></dd>
+        <dt data-i18n="s4board">Brief</dt><dd><a href="../board_briefing.pdf" data-i18n="s4boardgo">Board briefing</a> <span data-i18n="s4boardp">· eleven slides, answer first, three decisions to take</span></dd>
+      </dl>
+    </section>
+  </div>
+
+  <section class="s-card" aria-labelledby="h-dates">
+    <h2 id="h-dates" data-i18n="dates">The dates</h2>
+    <p class="s-sub" data-i18n="datesSub">Article 9 of the Directive; national law can bring them forward or add obligations.</p>
+    <div class="s-table-wrap"><table class="s-table dates">
+      <tr><th class="l" data-i18n="hWho">Employer</th><th class="l" data-i18n="hHow">How often</th><th data-i18n="hFirst">First report</th></tr>
+      <tr><td class="l" data-i18n="d250">250 or more workers</td><td class="l" data-i18n="every1">Every year</td><td data-i18n="d2027">7 June 2027</td></tr>
+      <tr><td class="l" data-i18n="d150">150 to 249</td><td class="l" data-i18n="every3">Every three years</td><td data-i18n="d2027b">7 June 2027</td></tr>
+      <tr><td class="l" data-i18n="d100">100 to 149</td><td class="l" data-i18n="every3b">Every three years</td><td data-i18n="d2031">7 June 2031</td></tr>
+    </table></div>
+    <p class="note" data-i18n="status">Transposition was due by 7 June 2026. As checked on 3 December 2026, Italy (D.Lgs. 96/2026) and Spain (RDL 39/2026) have transposed, Poland in part and Germany not yet; the tool of step 2 shows the detail and its sources for each.</p>
+  </section>
+
+  <footer class="s-foot"><span data-i18n="footer">Three open-source projects on one synthetic organisation and public data, by Domenico Perroni.</span>
+    <a href="https://github.com/D0M3N1C0X/where-pay-transparency-bites">where-pay-transparency-bites</a> ·
+    <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit">pay-transparency-readiness-kit</a> ·
+    <a href="https://github.com/D0M3N1C0X/equal-value-pay-ranges">equal-value-pay-ranges</a></footer>
+</div>
+<script type="module">
+import { createI18n } from "../design/i18n.js";
+const UI = {
+  en: {
+    brand: "Pay Transparency Readiness Kit", eyebrow: "Directive (EU) 2023/970 · four steps, three free tools",
+    title: "Pay transparency, from the data to the report",
+    lead: "From June 2027, every EU employer with 150 or more workers reports its gender pay gap, and every category of workers with a gap of 5% or more has to be justified or fixed. These four steps take an HR team from the public figures to its own report. Every tool runs in the browser: payroll files are never uploaded.",
+    privacy: "Steps 2 and 3 read the same two files, a payroll export and a role grid, in the page itself. Each offers a sample employer to try first. Not legal advice.",
+    need: "You need", get: "You get",
+    s1: "What to expect",
+    s1p: "The national gap Eurostat publishes is the benchmark everyone reaches for, and it flatters: inside the same sector the gap is wider in 22 of the 27 Member States, most of all where the headline is small. Look up your country and sector before you look at your own figures.",
+    s1need: "Nothing: public Eurostat data for all 27 Member States.",
+    s1get: "The published gap, the gap inside sectors, the gap in your sector and in large enterprises, and its trend.",
+    s1go: "Explore your country", s1read: "Read the article",
+    s2: "Measure your gap",
+    s2p: "The assessment the Directive asks for, on your payroll: the seven reporting items of Article 9 for each employer, the categories of workers of equal value with a gap of 5% or more, what closing them would cost, when each employer reports under its national law, and the result set against the figures of step 1.",
+    s2need: "A payroll export with a pseudonymous worker ID, country, role, gender, hours and annual pay; optionally a role grid scored on skills, effort, responsibility and working conditions.",
+    s2get: "An Excel assessment, a printable read-out, and a role grid to carry into step 3.",
+    s2go: "Run the assessment", s2tpl: "Payroll template",
+    s3: "Set fair ranges",
+    s3p: "A gap found is a gap to explain or fix. The categories of step 2 become grades: one pay range per grade and country, priced on your own pay or on Eurostat's market figures, who sits below the minimum and what bringing them up costs, women and men apart, and the range to publish in each job advert before the interview (Articles 4 and 5).",
+    s3need: "The same payroll export and the role grid from step 2, or a category column in the payroll.",
+    s3get: "A range per grade, the cost to the new minimum, the advert sentence for each role, and an Excel file.",
+    s3go: "Build the ranges", s3read: "Read the worked example",
+    s4: "Report and explain",
+    s4p: "The Excel file of step 2 holds items (a) to (g) for each employer on the measure its national law prescribes. What remains is to file them, tell workers, record why each flagged gap exists and answer the questions that follow. The kit shows each of these for a worked example in four countries.",
+    s4file: "File", s4filego: "Article 9 filing pack", s4filep: "· items per employer in Italy, Spain, Poland and Germany, a pre-filing checklist, the notice to workers",
+    s4justify: "Justify", s4justifygo: "Justification register", s4justifyp: "· driver, evidence, owner and review date for each flagged category",
+    s4answer: "Answer", s4answergo: "Article 7 reply", s4answerp: "· a worker's request for the average pay of their category, in Italian and English",
+    s4board: "Brief", s4boardgo: "Board briefing", s4boardp: "· eleven slides, answer first, three decisions to take",
+    dates: "The dates", datesSub: "Article 9 of the Directive; national law can bring them forward or add obligations.",
+    hWho: "Employer", hHow: "How often", hFirst: "First report",
+    d250: "250 or more workers", d150: "150 to 249", d100: "100 to 149", every1: "Every year", every3: "Every three years", every3b: "Every three years",
+    d2027: "7 June 2027", d2027b: "7 June 2027", d2031: "7 June 2031",
+    status: "Transposition was due by 7 June 2026. As checked on 3 December 2026, Italy (D.Lgs. 96/2026) and Spain (RDL 39/2026) have transposed, Poland in part and Germany not yet; the tool of step 2 shows the detail and its sources for each.",
+    footer: "Three open-source projects on one synthetic organisation and public data, by Domenico Perroni.",
+  },
+  it: {
+    brand: "Pay Transparency Readiness Kit", eyebrow: "Direttiva (UE) 2023/970 · quattro passi, tre strumenti gratuiti",
+    title: "La trasparenza retributiva, dai dati al report",
+    lead: "Da giugno 2027 ogni datore di lavoro dell'UE con almeno 150 dipendenti comunica il proprio divario retributivo di genere, e ogni categoria di lavoratori con un divario del 5% o più va giustificata o corretta. Questi quattro passi portano un ufficio HR dai dati pubblici al proprio report. Ogni strumento funziona nel browser: i file paghe non vengono mai caricati.",
+    privacy: "I passi 2 e 3 leggono gli stessi due file, un export paghe e una griglia dei ruoli, nella pagina stessa. Entrambi offrono un datore di lavoro di esempio da provare prima. Non è una consulenza legale.",
+    need: "Ti serve", get: "Ottieni",
+    s1: "Cosa aspettarsi",
+    s1p: "Il divario nazionale pubblicato da Eurostat è il termine di paragone a cui tutti ricorrono, ed è indulgente: dentro lo stesso settore il divario è più ampio in 22 dei 27 Stati membri, soprattutto dove il dato nazionale è basso. Guarda il tuo paese e il tuo settore prima dei tuoi numeri.",
+    s1need: "Niente: dati Eurostat pubblici per tutti i 27 Stati membri.",
+    s1get: "Il divario pubblicato, quello dentro i settori, quello del tuo settore e delle grandi imprese, e la sua evoluzione.",
+    s1go: "Esplora il tuo paese", s1read: "Leggi l'articolo",
+    s2: "Misura il tuo divario",
+    s2p: "La verifica richiesta dalla Direttiva, sulle tue paghe: i sette indicatori dell'articolo 9 per ogni datore di lavoro, le categorie di lavoratori di pari valore con un divario del 5% o più, quanto costerebbe chiuderle, quando ogni datore di lavoro deve comunicare secondo la legge nazionale, e il risultato confrontato con i dati del passo 1.",
+    s2need: "Un export paghe con un codice lavoratore pseudonimo, paese, ruolo, genere, ore e retribuzione annua; facoltativa una griglia dei ruoli valutata su competenze, impegno, responsabilità e condizioni di lavoro.",
+    s2get: "Una verifica in Excel, un riepilogo da stampare e una griglia dei ruoli da portare al passo 3.",
+    s2go: "Esegui la verifica", s2tpl: "Modello paghe",
+    s3: "Fasce di pari valore",
+    s3p: "Un divario trovato va spiegato o corretto. Le categorie del passo 2 diventano gradi: una fascia retributiva per grado e paese, calcolata sulle tue paghe o sui dati di mercato Eurostat, chi sta sotto il minimo e quanto costa portarlo su, donne e uomini separati, e la fascia da pubblicare in ogni annuncio prima del colloquio (articoli 4 e 5).",
+    s3need: "Lo stesso export paghe e la griglia dei ruoli del passo 2, oppure una colonna di categoria nelle paghe.",
+    s3get: "Una fascia per grado, il costo per arrivare al nuovo minimo, la frase da annuncio per ogni ruolo e un file Excel.",
+    s3go: "Costruisci le fasce", s3read: "Leggi l'esempio svolto",
+    s4: "Comunica e spiega",
+    s4p: "Il file Excel del passo 2 contiene gli indicatori da (a) a (g) per ogni datore di lavoro, sulla misura prevista dalla sua legge nazionale. Resta da trasmetterli, informare i lavoratori, documentare il motivo di ogni divario segnalato e rispondere alle domande che seguono. Il kit mostra ciascun passaggio su un esempio svolto in quattro paesi.",
+    s4file: "Trasmetti", s4filego: "Pacchetto per l'articolo 9", s4filep: "· indicatori per datore di lavoro in Italia, Spagna, Polonia e Germania, una checklist prima dell'invio, l'informativa ai lavoratori",
+    s4justify: "Giustifica", s4justifygo: "Registro delle giustificazioni", s4justifyp: "· causa, prove, responsabile e data di revisione per ogni categoria segnalata",
+    s4answer: "Rispondi", s4answergo: "Risposta all'articolo 7", s4answerp: "· la richiesta di un lavoratore sulla retribuzione media della sua categoria, in italiano e in inglese",
+    s4board: "Presenta", s4boardgo: "Presentazione al CdA", s4boardp: "· undici slide, prima la risposta, tre decisioni da prendere",
+    dates: "Le scadenze", datesSub: "Articolo 9 della Direttiva; la legge nazionale può anticiparle o aggiungere obblighi.",
+    hWho: "Datore di lavoro", hHow: "Frequenza", hFirst: "Prima comunicazione",
+    d250: "250 dipendenti o più", d150: "Da 150 a 249", d100: "Da 100 a 149", every1: "Ogni anno", every3: "Ogni tre anni", every3b: "Ogni tre anni",
+    d2027: "7 giugno 2027", d2027b: "7 giugno 2027", d2031: "7 giugno 2031",
+    status: "Il recepimento era dovuto entro il 7 giugno 2026. Alla verifica del 3 dicembre 2026, Italia (D.Lgs. 96/2026) e Spagna (RDL 39/2026) hanno recepito, la Polonia in parte e la Germania non ancora; lo strumento del passo 2 mostra i dettagli e le fonti per ciascun paese.",
+    footer: "Tre progetti open source su un'organizzazione sintetica e dati pubblici, di Domenico Perroni.",
+  },
+};
+createI18n(UI, "en").apply();
+</script>
+</body>
+</html>

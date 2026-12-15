@@ -41,7 +41,8 @@ def test_every_text_in_both_languages():
 def test_the_page_loads_nothing_from_outside():
     """'Nothing is sent anywhere': no script, style or font from another site, and no visit counter."""
     page = (WEB / "index.html").read_text(encoding="utf-8")
-    assert not re.search(r'(src|href)="https?://(?!github\.com/D0M3N1C0X/)', page)
+    assert not re.search(r'(src|href)="https?://(?!github\.com/D0M3N1C0X/|d0m3n1c0x\.github\.io/)', page)
+    assert not re.search(r'<(script|link|img|iframe)[^>]+(src|href)="https?://', page)
     for js in WEB.rglob("*.js"):
         text = js.read_text(encoding="utf-8")
         assert "goatcounter" not in text.lower()
@@ -57,3 +58,40 @@ def test_actual_pay_template_includes_annual_hours():
         float(row["annual_hours"]) == float(row["weekly_hours"]) * build_web.WEEKS_PER_YEAR
         for row in rows
     )
+
+
+STEP_BAR = [
+    "https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/",
+    "https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/",
+    "https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/",
+    "https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report",
+]
+
+
+def test_the_tool_carries_the_step_bar_on_step_two():
+    """The bar the three pay transparency projects share: four steps in order, this page marked as the second."""
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav class="ptp".*?</nav>', page, re.S).group(0)
+    assert re.findall(r'<li><a href="([^"]+)"', nav) == STEP_BAR
+    assert re.findall(r'<a href="([^"]+)" aria-current="step"', nav) == [STEP_BAR[1]]
+
+
+def test_the_path_page_in_both_languages():
+    page = (WEB / "path" / "index.html").read_text(encoding="utf-8")
+    keys = set(re.findall(r'data-i18n="(\w+)"', page))
+    dicts = page.split("  it: {", 1)
+    assert len(dicts) == 2
+    assert [k for k in sorted(keys) if f"{k}:" not in dicts[0] or f"{k}:" not in dicts[1]] == []
+    assert not re.search(r'<(script|link|img|iframe)[^>]+(src|href)="https?://', page)
+    status = build_web.obligations.transposition().set_index("country")["checked_on"]
+    checked = {str(d) for d in status}
+    assert len(checked) == 1, "the path page states one check date"
+    day = __import__("datetime").date.fromisoformat(checked.pop())
+    assert f"{day.day} {day:%B %Y}" in page, "the path page's transposition date is out of step with the data"
+
+
+def test_the_benchmark_is_the_pinned_copy():
+    committed = json.loads((WEB / "benchmark.json").read_text(encoding="utf-8"))
+    assert committed == json.loads(json.dumps(build_web.benchmark()))
+    assert committed["countries"]["IT"]["inside_sectors_2022"] == 14.4
+    assert len(committed["countries"]) == 28

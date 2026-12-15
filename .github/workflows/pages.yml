@@ -49,6 +49,10 @@ jobs:
           mkdir -p site/tool
           cp -R web/* site/tool/
           cp data/payroll_extract.csv data/job_evaluation.csv site/tool/
+          # the four-step path across the three pay transparency projects, with the design files it shares
+          mkdir -p site/path
+          cp web/path/index.html site/path/
+          cp -R web/design site/design
 
       - name: Add the link preview
         run: |

@@ -214,7 +214,7 @@ Every figure is computed twice:
    change.
 
 `src/build_workbook.py` writes the pandas value next to each formula on the Reconciliation
-sheet, and the sheet checks every pair to one part in a billion (547 checks). Two engines then
+sheet, and the sheet checks every pair to one part in a billion (582 checks). Two engines then
 evaluate the formulas:
 
 - **LibreOffice**, in CI, on the full workbook (`src/check_workbook.py`);
@@ -229,6 +229,13 @@ dynamic arrays. Medians are classic array formulas (`MEDIAN(IF(...))`).
 Everything is rebuilt by `python src/run_all.py` from a fixed seed. CI regenerates all outputs
 and fails if a text output changes; for the Office files it compares the unzipped contents,
 because compressed bytes can differ between zlib builds while the content does not.
+
+The pull-request CI additionally runs the Python test and coverage suite, compares the
+browser JavaScript engine with the Python reference vectors, recalculates the workbook in
+LibreOffice and checks every formula against the pipeline, and runs Playwright end-to-end
+tests against synthetic payroll fixtures. CodeQL analyses the Python, JavaScript and workflow
+code. These checks validate implementation consistency; they do not replace legal review of
+a real employer's reporting choices or source data.
 
 ## Interpreting the Article 10 remediation fields
 

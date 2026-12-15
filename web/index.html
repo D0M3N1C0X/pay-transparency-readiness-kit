@@ -42,6 +42,20 @@
     details.naz p { display: block; }
     .seg, textarea.giust { display: none; } .giust-print { display: block !important; } }
   .giust-print { display: none; font-size: 12px; }
+  /* the step bar shared by the three pay transparency projects */
+  .ptp{margin:0 0 24px;font:400 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .ptp-h{margin:0 0 8px;color:#6e6e73;font-size:13px}
+  .ptp-h a{color:inherit}
+  .ptp ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .ptp li a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.4);text-decoration:none;color:inherit}
+  .ptp li a:hover{border-color:#0066cc}
+  .ptp li b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font-size:12px}
+  .ptp li a[aria-current]{border-color:#0066cc;background:rgba(0,102,204,.08);font-weight:600}
+  .ptp li a[aria-current] b{background:#0066cc;border-color:#0066cc;color:#fff}
+  @media (max-width:640px){.ptp ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (prefers-color-scheme:dark){.ptp-h{color:#98989d}.ptp li a[aria-current]{border-color:#4da3ff;background:rgba(77,163,255,.14)}.ptp li a[aria-current] b{background:#4da3ff;border-color:#4da3ff;color:#00152b}}
+  @media print{.ptp{display:none}}
+  .bench td.l small { display: block; color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -52,6 +66,8 @@
       <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
     </div>
   </div>
+
+  <nav class="ptp" aria-labelledby="ptp-h"><p class="ptp-h" id="ptp-h"><span data-i18n="pathTitle">Pay transparency, step by step</span> · <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/" data-i18n="pathHow">how the steps fit</a></p><ol><li><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/"><b>1</b><span data-i18n="pathStep1">What to expect</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/" aria-current="step"><b>2</b><span data-i18n="pathStep2">Measure your gap</span></a></li><li><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/"><b>3</b><span data-i18n="pathStep3">Set fair ranges</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report"><b>4</b><span data-i18n="pathStep4">Report and explain</span></a></li></ol></nav>
 
   <header class="s-hero">
     <p class="s-eyebrow" data-i18n="eyebrow">EU Pay Transparency Directive · Articles 9 and 10</p>
@@ -140,6 +156,8 @@
     <div class="s-fields">
       <div class="s-field" id="campo-paese"><label for="paese" data-i18n="paese">Country of the employer</label>
         <select id="paese"></select><small data-i18n="paeseSub">Used when the file has no country column.</small></div>
+      <div class="s-field"><label for="settore" data-i18n="settore">Main activity of the employer</label>
+        <select id="settore"></select><small data-i18n="settoreSub">Optional. NACE section, to set the result against the gap in the same sector.</small></div>
       <div class="s-field"><label for="base-dati" data-i18n="baseDati">Pay data basis</label>
         <select id="base-dati"><option value="actual" data-i18n="basisActual">Actual amounts paid in the selected calendar year</option><option value="annualized" data-i18n="basisAnnualized">Annualized contract amount (simulation only)</option></select><small id="base-dati-sub" data-i18n="baseDatiSub">Choose actual payments for a completed calendar year or an annualized simulation.</small></div>
       <div class="s-field"><label for="anno-paghe" data-i18n="annoPaghe">Calendar year covered by the payroll data</label>
@@ -185,6 +203,13 @@
       <div id="grafico-quartili"></div>
     </section>
 
+    <section class="s-card" id="sez-confronto" aria-labelledby="h-confronto">
+      <h2 id="h-confronto" data-i18n="confronto">Against the published figures</h2>
+      <p class="s-sub" id="confronto-sub"></p>
+      <div class="s-table-wrap"><table class="s-table bench" id="tab-confronto"></table></div>
+      <p class="note" id="nota-confronto"></p>
+    </section>
+
     <section class="s-card" aria-labelledby="h-cat-ris">
       <h2 id="h-cat-ris" data-i18n="categorie">Categories of workers, item (g) and Article 10</h2>
       <p class="s-sub" data-i18n="categorieSub">Gap in mean hourly pay, by category of equal value. Right of zero, women are paid less; past the dashed lines the gap reaches 5% and needs a justification or a remedy.</p>
@@ -203,6 +228,16 @@
       <div class="s-table-wrap"><table class="s-table" id="tab-italia-voci"></table></div>
       <div class="s-table-wrap" style="margin-top:18px"><table class="s-table" id="tab-italia-cat"></table></div>
       <p class="note" id="nota-italia"></p>
+    </section>
+
+    <section class="s-card" id="sez-prossimo" aria-labelledby="h-prossimo">
+      <h2 id="h-prossimo" data-i18n="prossimo">Next: pay ranges of equal value</h2>
+      <p class="s-sub" data-i18n="prossimoSub">The same categories become grades. Take the same payroll file and the role grid to the range builder: it sets one range per grade and country, shows who is paid below the minimum and what bringing them up costs, and gives the range to publish in each job advert (Articles 4 and 5). Nothing is uploaded there either.</p>
+      <div class="s-actions">
+        <a class="s-btn is-primary" id="vai-fasce" href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/" data-i18n="vaiFasce">Open the range builder</a>
+        <button type="button" class="s-btn is-small" id="scarica-griglia-2" data-i18n="scaricaGriglia">Download the grid</button>
+      </div>
+      <p class="note" data-i18n="prossimoNota">Using the categories in your file instead of the grid? The range builder reads a category column too.</p>
     </section>
   </section>
 

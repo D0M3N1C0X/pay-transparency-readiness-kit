@@ -10,3 +10,4 @@ build/
 reports/*.fragment.html
 test-results/
 playwright-report/
+node_modules/
