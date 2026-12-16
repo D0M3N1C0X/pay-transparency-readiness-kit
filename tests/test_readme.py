@@ -1,4 +1,5 @@
 """The headline numbers quoted in the README are the ones the pipeline produces."""
+import re
 from pathlib import Path
 
 import build_report
@@ -43,5 +44,7 @@ def test_readme_quotes_current_figures(tmp_path):
         f"{counts.get('Ready', 0)} is in place, {counts.get('Partial', 0)} partly, {counts.get('Gap', 0)} missing",
         f"reconciled on {n_checks} checks",
     ]
+    quoted = {int(x.replace(",", "")) for x in re.findall(r"reconciled on ([\d,]+) checks", README)}
+    assert quoted == {n_checks}, f"README quotes {sorted(quoted)} reconciliation checks, the workbook has {n_checks}"
     missing = [e for e in expected if e not in README]
     assert not missing, f"README is out of date: {missing}"
