@@ -154,11 +154,11 @@ C20  (f) Women in quartile pay band 4 (highest)
 
 | Employer | Categories | Flagged | Upper-bound cost to close, a year |
 |---|---:|---:|---:|
-| IT · Milan | 7 | 3 | €512,477 |
+| IT · Milan | 7 | 3 | €427,231 |
 | PL · Kraków | 7 | 3 | €674,086 |
 | DE · Munich | 7 | 1 | €254,265 |
-| ES · Barcelona | 7 | 5 | €472,874 |
-| **Group** | **28** | **12** | **€1,913,702** |
+| ES · Barcelona | 7 | 5 | €460,850 |
+| **Group** | **28** | **12** | **€1,816,432** |
 
 **In the Excel model.** Sheet Categories: one row per employer and category, with the gaps, the flag and two columns the client fills in, the justification and whether it was remedied.
 
