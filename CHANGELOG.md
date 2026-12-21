@@ -3,10 +3,16 @@
 What changed in each release. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). What comes next is
 in [docs/roadmap.md](docs/roadmap.md).
 
-## [Unreleased]
+## [1.4.0] - 2026-12-21
 
 ### Added
 
+- **For contributors and first-time readers**: a status line in the README that says how far the project has been
+  tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
+- **The date the rules were last checked and the notice** "not a certification, and not legal advice" on the README,
+  the report and the browser tool, held together by `tests/test_notice.py`.
+- **The pilot documents in English**: [data contract](docs/pilot-data-contract.md) and
+  [runbook](docs/pilot-runbook.md), beside the Italian ones.
 - **One path across three projects** (`web/path/`, published at `/path/`): what to expect from Eurostat
   (where-pay-transparency-bites), this kit's assessment, pay ranges of equal value (equal-value-pay-ranges) and the
   report, in English and Italian, with the same four-step bar on every page.
@@ -176,7 +182,7 @@ After an independent review of v1.3.0:
 First complete release: Article 9 reporting items, the Article 10 screen, a live Excel model reconciled with
 pandas on 460 checks, a board briefing, a written report and a verification register.
 
-[Unreleased]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/compare/v1.3.1...HEAD
+[1.4.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.4.0
 [1.2.1]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.2.1
 [1.2.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.2.0
 [1.1.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.1.0
