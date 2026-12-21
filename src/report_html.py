@@ -119,7 +119,7 @@ footer.colophon{max-width:44rem; margin:3.5rem auto 0; padding-top:1.25rem; bord
 
 COLOPHON = ('<footer class="colophon">Generated from <code>reports/readiness_report.md</code> by '
             '<code>python3 src/run_all.py</code>. Synthetic data, fixed seed: no real person\'s pay. '
-            'Not legal advice. Source: <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit">'
+            'National rules last checked at the source on 3 December 2026. Not a certification, and not legal advice. Source: <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit">'
             'pay-transparency-readiness-kit</a>.</footer>')
 
 PILLS = {"Justify or remedy": "flag", "Gap": "flag", "Not transposed": "flag",

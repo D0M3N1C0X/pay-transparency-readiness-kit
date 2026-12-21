@@ -1,5 +1,7 @@
 # Runbook per il pilot italiano
 
+[English](pilot-runbook.md)
+
 ## Obiettivo e limiti
 
 Validare con un datore di lavoro il flusso locale di importazione, la mappatura dei codici paga, la riconciliazione con il totale lordo annuo e la leggibilità del report. È una verifica preliminare di prodotto, non un parere legale né una certificazione di conformità.
@@ -25,7 +27,7 @@ Usare dati sintetici per le prove tecniche. I dati reali restano sul dispositivo
 6. Rimuovere nome, matricola reale, codice fiscale, email, IBAN, data di nascita e colonne non necessarie. Non esportare dati sanitari, note, valutazioni individuali o risultati di survey.
 7. Usare una categoria già approvata da HR; per l’Italia verificare il livello CCNL applicabile. Non usare la griglia esplorativa come classificazione legale.
 
-Modelli: [export paghe sintetico](../web/template_payroll.csv), [mappa codici paga di esempio](../web/template_pay_code_map.csv) e [contratto dati](pilot-data-contract.md). Le classificazioni dei modelli sono illustrative e devono essere sostituite o confermate dall’azienda.
+Modelli: [export paghe sintetico](../web/template_payroll.csv), [mappa codici paga di esempio](../web/template_pay_code_map.csv) e [contratto dati](pilot-data-contract-it.md). Le classificazioni dei modelli sono illustrative e devono essere sostituite o confermate dall’azienda.
 
 ## Sessione guidata
 

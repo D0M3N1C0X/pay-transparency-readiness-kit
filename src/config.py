@@ -32,6 +32,7 @@ REFERENCE_END = date(2026, 6, 30)
 # The annual bonus for 2025 is paid on this date to workers still employed, pro rata to their service in 2025.
 BONUS_PAYDAY = date(2026, 3, 31)
 PAYROLL_PERIOD = DATA / "payroll_reference_year.csv"
+SOURCES_CHECKED = date(2026, 12, 3)   # last recheck of the register in docs/verification.md
 ASSESSMENT_DATE = date(2026, 9, 16)   # date of this dry run and of the legal status notes
 
 # Legal entities, one per Member State. Pay is reported per employer.

@@ -2,7 +2,8 @@
 
 Every legal statement the kit relies on, where it comes from, and how far it has been checked.
 Checked on **16 September 2026**; national transposition rechecked on **9 October** and **23 October 2026**; the
-Italian decree read in the Gazzetta Ufficiale on **24 October 2026**.
+Italian decree read in the Gazzetta Ufficiale on **24 October 2026**; transposition in the four countries last
+rechecked on **3 December 2026**. The kit is not a certification of compliance, and not legal advice.
 
 **Status key**
 
