@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png">
-  <img alt="Ready for the EU Pay Transparency Directive? 12 of 28 categories to justify or remedy, none clear of the 5% line; 8 of 12 still flagged on a full year of pay; Milan's gap 3.4 times Italy's national figure, yet inside its sectors." src="site-assets/cover-light.png">
-</picture>
+<a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><img src="site-assets/cover.svg" alt="Is your pay ready for the EU directive? 12 of 28 pay categories have to be justified or put right." width="100%"></a>
 
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><b>Run it on your own payroll</b></a> ·
