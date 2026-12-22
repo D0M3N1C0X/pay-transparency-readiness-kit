@@ -108,7 +108,7 @@ function crc32(bytes) {
 }
 
 // Stored (uncompressed) zip with a fixed date, so the same content gives the same bytes.
-function zip(entries) {
+export function zip(entries) {
   const parts = [], dir = [];
   let offset = 0;
   const DATE = ((2026 - 1980) << 9) | (1 << 5) | 1, TIME = 0;

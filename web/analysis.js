@@ -149,8 +149,10 @@ export function answer(w, workerId, received, cfg) {
   if (!me) return null;
   const [f, m] = split(w.filter((r) => r.country === me.country && r.category === me.category));
   const shown = Math.min(f.length, m.length) >= cfg.min_cell;
-  const out = { worker_id: workerId, country: me.country, category: me.category, received, answer_by: addDays(received, cfg.answer_days),
-    own_annual: me.total_pay, own_hourly: me.hourly_total, women: f.length, men: m.length, shown };
-  return shown ? { ...out, women_annual: avg(f, "total_pay"), men_annual: avg(m, "total_pay"),
-    women_hourly: avg(f, "hourly_total"), men_hourly: avg(m, "hourly_total") } : out;
+  // Italy's right is to averages of "livello retributivo", fixed and continuing pay
+  const national = Boolean(cfg.national[me.country]), [annual, hourly] = national ? ["fixed_pay", "hourly_fixed"] : ["total_pay", "hourly_total"];
+  const out = { measure: national ? "national" : "directive", worker_id: workerId, country: me.country, category: me.category, received, answer_by: addDays(received, cfg.answer_days),
+    own_annual: me[annual], own_hourly: me[hourly], women: f.length, men: m.length, shown };
+  return shown ? { ...out, women_annual: avg(f, annual), men_annual: avg(m, annual),
+    women_hourly: avg(f, hourly), men_hourly: avg(m, hourly) } : out;
 }
