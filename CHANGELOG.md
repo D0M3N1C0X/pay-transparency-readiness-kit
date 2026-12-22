@@ -28,6 +28,7 @@ in [docs/roadmap.md](docs/roadmap.md).
   the right, not total pay.
 - **Spain's size bands** start at 50 workers in the tool, the pipeline and the workbook.
 - Choosing the same payroll file again after correcting it now reloads it.
+- On a slow connection, a click made before the tool had finished loading was lost: the buttons now wait for it.
 
 ## [1.4.0] - 2026-12-21
 
