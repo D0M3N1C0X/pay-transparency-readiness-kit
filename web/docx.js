@@ -17,15 +17,16 @@ const par = (text, style, extra = "") => `<w:p><w:pPr>${style ? `<w:pStyle w:val
 
 function table(rows) {
   const n = Math.max(...rows.map((r) => r.length)), wide = 9600;
-  const first = n > 2 ? Math.round(wide * Math.max(0.26, 1 / n)) : wide / n;
-  const widths = Array.from({ length: n }, (_, i) => (i ? Math.floor((wide - first) / (n - 1)) : first));
+  // each column's share follows its longest text, within limits, so a sentence gets room and a figure does not
+  const need = Array.from({ length: n }, (_, i) => Math.min(38, Math.max(13, ...rows.map((r) => String(r[i] ?? "").length))));
+  const widths = need.map((x) => Math.floor((wide * x) / need.reduce((s, y) => s + y, 0)));
   const edge = (k, c) => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="${c}"/>`;
   const borders = `<w:tblBorders>${["top", "bottom", "insideH"].map((k) => edge(k, "C9D2CD")).join("")}</w:tblBorders>`;
   return `<w:tbl><w:tblPr><w:tblW w:w="${wide}" w:type="dxa"/>${borders}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map((w) => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${
     rows.map((r, i) => `<w:tr><w:trPr><w:cantSplit/>${i ? "" : "<w:tblHeader/>"}</w:trPr>${widths.map((w, c) => {
       const cell = r[c] ?? "", right = c > 0 && (i ? isNumber(cell) : rows.slice(1).some((x) => isNumber(x[c] ?? "")));
       return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${i ? "" : '<w:shd w:val="clear" w:color="auto" w:fill="E7F1EC"/>'}</w:tcPr>${
-        par(i ? cell : `**${String(cell).replace(/\*\*/g, "")}**`, "Cell", right ? '<w:jc w:val="right"/>' : "")}</w:tc>`;
+        par(i || !cell ? cell : `**${String(cell).replace(/\*\*/g, "")}**`, "Cell", right ? '<w:jc w:val="right"/>' : "")}</w:tc>`;
     }).join("")}</w:tr>`).join("")}</w:tbl>${par("", "Cell")}`;
 }
 

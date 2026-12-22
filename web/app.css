@@ -152,6 +152,12 @@ dialog::backdrop { background: rgba(4,25,19,.55); } dialog h2 { margin: 0 0 8px;
   .bar, .line, .tools, .run, #errore, [data-view="dati"], [data-view="correttivi"], [data-view="decisioni"], [data-view="documenti"], fieldset.criteria { display: none !important; }
   #risultati, .print-only, [data-view="risultati"], [data-view="categorie"], [data-view="cause"] { display: block !important; }
   details.naz p { display: block; }
+  h2, h3, .s-sub { break-after: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .s-table-wrap { overflow: visible; } table.s-table { font-size: 8pt; } .s-table th, .s-table td { padding: 4px 5px; } .s-table th { font-size: 7.5pt; white-space: normal; }
+  .s-table td.read { min-width: 0; } .s-pill { white-space: normal; padding: 1px 6px; font-size: 7.5pt; }
+  .s-card { break-inside: auto; padding: 14px; } .s-table tr, .callout, .chart, .s-kpi { break-inside: avoid; } #sez-prossimo { display: none; }
+  .s-kpis { grid-template-columns: repeat(4, 1fr); } .s-kpi .v { font-size: 18pt; } .s-kpi { padding: 10px; }
 }
 /* the step bar shared by the three pay transparency projects */
 .ptp{margin:0 0 24px;font:400 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
