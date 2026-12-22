@@ -3,7 +3,7 @@
 What changed in each release. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). What comes next is
 in [docs/roadmap.md](docs/roadmap.md).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-22
 
 ### Added
 
@@ -210,6 +210,7 @@ After an independent review of v1.3.0:
 First complete release: Article 9 reporting items, the Article 10 screen, a live Excel model reconciled with
 pandas on 460 checks, a board briefing, a written report and a verification register.
 
+[2.0.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v2.0.0
 [1.4.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.4.0
 [1.2.1]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.2.1
 [1.2.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.2.0
