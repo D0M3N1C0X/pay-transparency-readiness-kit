@@ -41,10 +41,11 @@ jobs:
           cp reports/index.html site/index.html
           cp -r reports/figures site/figures
           cp deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx site/
-          cp deliverables/brief.pdf deliverables/brief.html site/
+          cp deliverables/brief.pdf deliverables/brief.html reports/justification_register.csv site/
           # the browser tool, with the sample employer it offers to try; no visit counter on this page
           mkdir -p site/tool
           cp -R web/* site/tool/
+          rm -r site/tool/path   # published on its own at /path/, below
           cp data/payroll_extract.csv data/job_evaluation.csv site/tool/
           # the four-step path across the three pay transparency projects, with the design files it shares
           mkdir -p site/path
@@ -62,6 +63,9 @@ jobs:
           meta = Path("site-assets/og-meta.html").read_text(encoding="utf-8")
           page.write_text(html.replace("<head>", "<head>\n" + meta, 1), encoding="utf-8")
           PY
+
+      - name: Check every link inside the site
+        run: python3 tools/check_site.py site
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
