@@ -139,10 +139,10 @@ export function applyPlan(w, plan, cfg, target = cfg.target_gap) {
 }
 
 // ---- Article 7 (src/article7.py) ----------------------------------------------------------------------------
-export function addDays(iso, days) {
-  const d = new Date(`${iso}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
+// The same day of a later month, or that month's last day when it is shorter
+export function addMonths(iso, months) {
+  const [y, m, d] = iso.split("-").map(Number), last = new Date(Date.UTC(y, m + months, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + months, Math.min(d, last))).toISOString().slice(0, 10);
 }
 export function answer(w, workerId, received, cfg) {
   const me = w.find((r) => r.worker_id === workerId);
@@ -151,7 +151,7 @@ export function answer(w, workerId, received, cfg) {
   const shown = Math.min(f.length, m.length) >= cfg.min_cell;
   // Italy's right is to averages of "livello retributivo", fixed and continuing pay
   const national = Boolean(cfg.national[me.country]), [annual, hourly] = national ? ["fixed_pay", "hourly_fixed"] : ["total_pay", "hourly_total"];
-  const out = { measure: national ? "national" : "directive", worker_id: workerId, country: me.country, category: me.category, received, answer_by: addDays(received, cfg.answer_days),
+  const out = { measure: national ? "national" : "directive", worker_id: workerId, country: me.country, category: me.category, received, answer_by: addMonths(received, cfg.answer_months),
     own_annual: me[annual], own_hourly: me[hourly], women: f.length, men: m.length, shown };
   return shown ? { ...out, women_annual: avg(f, annual), men_annual: avg(m, annual),
     women_hourly: avg(f, hourly), men_hourly: avg(m, hourly) } : out;

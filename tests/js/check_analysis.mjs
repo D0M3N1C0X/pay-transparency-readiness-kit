@@ -2,7 +2,7 @@
 // exits with 1 at the first difference.
 import { readFileSync } from "node:fs";
 import { evaluate, derive, screen, categoryOrder, indicators } from "../../web/engine.js";
-import { explain, options, applyPlan, answer } from "../../web/analysis.js";
+import { explain, options, applyPlan, answer, addMonths } from "../../web/analysis.js";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../fixtures/${f}`, import.meta.url)));
 const V = read("js_vectors.json"), A = read("js_analysis.json"), cfg = V.cfg;
@@ -42,6 +42,7 @@ A.cases.forEach((c, k) => {
     expect(close(indicators(after.filter((r) => r.country === x)).a_mean_gap_hourly, v), `case ${k} item (a) after the plan, ${x}`);
   for (const e of c.answers) same(answer(w, e.worker_id, e.received, cfg), e, `case ${k} answer ${e.worker_id}`);
 });
+for (const [a, b] of [["2027-07-01", "2027-09-01"], ["2026-12-31", "2027-02-28"], ["2027-12-31", "2028-02-29"]]) expect(addMonths(a, 2) === b, `two months from ${a}`);
 expect(answer([], "nobody", "2027-07-01", cfg) === null, "an unknown worker has no answer");
 console.log(`${checks - failures} of ${checks} values agree with pandas in ${A.cases.length} cases`);
 process.exit(failures ? 1 : 0);

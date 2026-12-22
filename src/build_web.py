@@ -61,7 +61,7 @@ def cfg() -> dict:
         "national_size_bands": {c: [[floor, label, frequency, first.isoformat() if first else None]
                                     for floor, label, frequency, first in bands]
                                 for c, bands in NATIONAL_SIZE_BANDS.items()},
-        "target_gap": remedies.TARGET_GAP, "answer_days": article7.ANSWER_DAYS,
+        "target_gap": remedies.TARGET_GAP, "answer_months": article7.ANSWER_MONTHS,
         "entities": ENTITIES, "components": COMPONENTS, "fixed_components": FIXED_COMPONENTS,
         "national": NATIONAL_MEASURE,
         "transposition": {c: {k: str(r[k]) for k in ("status", "instrument", "reporting", "notes", "checked_on")}

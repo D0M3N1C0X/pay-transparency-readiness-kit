@@ -48,9 +48,16 @@ def test_review_comes_before_the_deadline(reg):
 def test_article7_figures_are_the_category_averages(w):
     a = article7.answer(w, "W00013", date(2027, 7, 1))
     peers = w[(w["country"] == "IT") & (w["category"] == a["category"])]
-    assert a["women_hourly"] == pytest.approx(peers.loc[peers["gender"] == "F", "hourly_total"].mean())
-    assert a["men_annual"] == pytest.approx(peers.loc[peers["gender"] == "M", "total_pay"].mean())
-    assert (a["answer_by"] - a["received"]).days <= 62
+    assert a["women_hourly"] == pytest.approx(peers.loc[peers["gender"] == "F", "hourly_fixed"].mean())
+    assert a["men_annual"] == pytest.approx(peers.loc[peers["gender"] == "M", "fixed_pay"].mean())
+    assert a["measure"] == "national"                    # Italy's Article 7 is about livello retributivo
+
+
+def test_the_answer_is_due_within_two_calendar_months():
+    due = {(2027, 7, 1): (2027, 9, 1), (2026, 12, 31): (2027, 2, 28), (2027, 12, 31): (2028, 2, 29),
+           (2026, 12, 22): (2027, 2, 22)}
+    for received, expected in due.items():
+        assert article7.add_months(date(*received), 2) == date(*expected)
 
 
 def test_article7_holds_back_small_categories(w):

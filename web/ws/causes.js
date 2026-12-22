@@ -60,7 +60,7 @@ export function causes(ctx) {
   function chart(rows) {
     const list = rows.filter(([, e]) => e.status === "ok");
     if (!list.length) return "";
-    const W = 760, rh = 34, lab = ctx.entity === "Group" ? 190 : 140, right = 16;
+    const W = ctx.chartWidth(), rh = 34, lab = W < 500 ? (ctx.entity === "Group" ? 82 : 58) : ctx.entity === "Group" ? 190 : 140, right = 16;
     const side = (e, sign) => ["role", "criteria", "unexplained"].reduce((s, k) => s + Math.max(0, sign * e[k]), 0);
     const pos = Math.max(0.02, ...list.map(([, e]) => side(e, 1))), neg = Math.max(0.005, ...list.map(([, e]) => side(e, -1)));
     const sc = (W - lab - right) / (pos + neg), x0 = lab + neg * sc, H = list.length * rh + 8;

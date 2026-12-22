@@ -43,6 +43,7 @@ from config import (
     JPA_THRESHOLD,
     MIN_CELL,
     NATIONAL_MEASURE,
+    NATIONAL_SIZE_BANDS,
     REMEDY_MONTHS,
     SIZE_BANDS,
     SNAPSHOT,
@@ -254,22 +255,26 @@ class Model:
         self.refs["band_floor"] = f"Settings!$B${first}:$B${r - 1}"
         self.refs["band_name"] = f"Settings!$C${first}:$C${r - 1}"
 
-        r += 1
-        put(ws, f"B{r}", "Reporting duty by size (Article 9(2)-(4)), ascending", bold=True, size=11)
-        r += 1
-        header(ws, r, ["Minimum workers", "Band", "Frequency", "First report"], start_col=2, height=18)
-        r += 1
-        first = r
-        for floor, label, frequency, first_report in sorted(SIZE_BANDS):
-            put(ws, f"B{r}", floor, color=BLUE, fmt="0", align="left")
-            put(ws, f"C{r}", label, color=BLUE)
-            put(ws, f"D{r}", frequency, color=BLUE)
-            put(ws, f"E{r}", first_report if first_report else "n/a", color=BLUE, fmt=DATE)
+        tables = [("", "Reporting duty by size (Article 9(2)-(4)), ascending", SIZE_BANDS),
+                  *((c, f"{c}: its own bands in national law, ascending", b) for c, b in NATIONAL_SIZE_BANDS.items())]
+        for country, heading, bands in tables:
             r += 1
-        for key, letter in (("size_floor", "B"), ("size_label", "C"), ("size_freq", "D"), ("size_first", "E")):
-            self.refs[key] = f"Settings!${letter}${first}:${letter}${r - 1}"
-        put(ws, f"F{first}", "Member States may extend duties to employers under 100 (Article 9(5)).",
-            color=MUTED, italic=True, wrap=True)
+            put(ws, f"B{r}", heading, bold=True, size=11)
+            r += 1
+            header(ws, r, ["Minimum workers", "Band", "Frequency", "First report"], start_col=2, height=18)
+            r += 1
+            first = r
+            for floor, label, frequency, first_report in sorted(bands):
+                put(ws, f"B{r}", floor, color=BLUE, fmt="0", align="left")
+                put(ws, f"C{r}", label, color=BLUE)
+                put(ws, f"D{r}", frequency, color=BLUE)
+                put(ws, f"E{r}", first_report if first_report else "n/a", color=BLUE, fmt=DATE)
+                r += 1
+            for key, letter in (("floor", "B"), ("label", "C"), ("freq", "D"), ("first", "E")):
+                self.refs[f"size_{key}{country}"] = f"Settings!${letter}${first}:${letter}${r - 1}"
+            if not country:
+                put(ws, f"F{first}", "Member States may extend duties to employers under 100 (Article 9(5)).",
+                    color=MUTED, italic=True, wrap=True)
 
         r += 1
         put(ws, f"B{r}", "Employers (one legal entity per Member State)", bold=True, size=11)
@@ -751,10 +756,11 @@ class Model:
             put(ws, f"A{r}", code, color=BLUE)
             put(ws, f"B{r}", ENTITIES[code], color=BLUE)
             put(ws, f"C{r}", f"=COUNTIF({c('country')},A{r})", fmt=COUNT)
-            match = f"MATCH(C{r},{self.refs['size_floor']},1)"
-            put(ws, f"D{r}", f"=INDEX({self.refs['size_label']},{match})")
-            put(ws, f"E{r}", f"=INDEX({self.refs['size_freq']},{match})")
-            put(ws, f"F{r}", f"=INDEX({self.refs['size_first']},{match})", fmt=DATE, bold=True)
+            own = code if code in NATIONAL_SIZE_BANDS else ""
+            match = f"MATCH(C{r},{self.refs[f'size_floor{own}']},1)"
+            put(ws, f"D{r}", f"=INDEX({self.refs[f'size_label{own}']},{match})")
+            put(ws, f"E{r}", f"=INDEX({self.refs[f'size_freq{own}']},{match})")
+            put(ws, f"F{r}", f"=INDEX({self.refs[f'size_first{own}']},{match})", fmt=DATE, bold=True)
             put(ws, f"G{r}", f'=IFERROR(EDATE(F{r},{self.refs["months"]}),"n/a")', fmt=DATE)
             s = status.loc[code]
             put(ws, f"H{r}", s["status"], color=BLUE, bold=True)

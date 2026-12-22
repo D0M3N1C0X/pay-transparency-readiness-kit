@@ -26,8 +26,8 @@ def test_the_date_is_the_registers():
 
 def test_every_public_page_carries_the_date_and_the_notice():
     notice = f"last checked at the source on {EN}. Not a certification, and not legal advice."
-    for page in ("web/app.js", "web/index.html", "reports/index.html"):
+    for page in ("web/text.js", "web/index.html", "reports/index.html"):
         assert notice in read(page), page
-    assert f"ricontrollate alla fonte il {IT}. Non è una certificazione né un parere legale." in read("web/app.js")
+    assert f"ricontrollate alla fonte il {IT}. Non è una certificazione né un parere legale." in read("web/text.js")
     readme = read("README.md")
     assert "Not a certification, and not legal advice." in readme and f"rechecked on {EN}" in readme

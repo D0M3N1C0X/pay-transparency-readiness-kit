@@ -5,14 +5,26 @@ import { evaluate, derive, byEntity, national, screen, obligations, categoryOrde
 import { createI18n } from "./design/i18n.js";
 import { readTable, parseCsv, matchColumns, applyMapping, savedMapping, rememberMapping, clearMappings, download, normalise } from "./design/table.js";
 import { writeXlsx } from "./design/xlsx.js";
-import { UI } from "./text.js";
+import { UI as TOOL } from "./text.js";
+import { WORKSPACE } from "./text-workspace.js";
+import { checkPayroll } from "./checks.js";
+import { lock, unlock, MIN_PASSWORD } from "./workfile.js";
+import { criteriaColumns, causes } from "./ws/causes.js";
+import { remedies } from "./ws/remedies.js";
+import { decisions } from "./ws/decisions.js";
+import { documents } from "./ws/documents.js";
+
+const UI = { en: { ...TOOL.en, ...WORKSPACE.en }, it: { ...TOOL.it, ...WORKSPACE.it } };
+const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 const CFG = await fetch("./inputs.json").then((r) => r.json());
 // Eurostat's figures for every Member State, from where-pay-transparency-bites; the page works without them.
 const BENCH = await fetch("./benchmark.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
-const FASCE = { it: [["250 o più", "Ogni anno"], ["Da 150 a 249", "Ogni tre anni"], ["Da 100 a 149", "Ogni tre anni"],
-  ["Meno di 100", "Volontaria, salvo obblighi nazionali"]] };
+// The size bands and frequencies in Italian, by the English label the engine returns
+const FASCE = { "250 or more": "250 o più", "150 to 249": "Da 150 a 249", "100 to 149": "Da 100 a 149", "Fewer than 100": "Meno di 100",
+  "50 to 149": "Da 50 a 149", "Fewer than 50": "Meno di 50", "Every year": "Ogni anno", "Every three years": "Ogni tre anni",
+  "Voluntary, unless national law requires it": "Volontaria, salvo obblighi nazionali" };
 const VOCI = {
   en: [["a_mean_gap_hourly", "(a) Gender pay gap, mean hourly pay"], ["a_mean_gap_annual", "(a) Gender pay gap, mean annual pay"],
     ["b_mean_gap_components", "(b) Gap in complementary or variable pay, mean, among those who receive it"],
@@ -120,12 +132,6 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const L = () => UI[i18n.lang];
 const pct = (x) => (x == null || Number.isNaN(x) ? "–" : i18n.percent(x, 1).replace(/^-/, "−"));
-const workingData = new Map();
-const store = {
-  get(k, d) { return workingData.has(k) ? workingData.get(k) : d; },
-  set(k, v) { workingData.set(k, v); },
-  clear() { workingData.clear(); },
-};
 function clearLegacyWorkingData() {
   try {
     const prefixes = ["strumenti.pt.griglia.", "strumenti.pt.giustificazioni.", "strumenti.colonne.pt."];
@@ -136,15 +142,15 @@ function clearLegacyWorkingData() {
   } catch { /* storage unavailable */ }
 }
 clearLegacyWorkingData();
-// Scores and justifications stay in page memory and clear when source files change
-const chiaveFile = () => (esempio ? "esempio" : normalise(files.paghe?.name || "").slice(0, 80));
-const K_GRIGLIA = () => `strumenti.pt.griglia.${chiaveFile()}`, K_GIUST = () => `strumenti.pt.giustificazioni.${chiaveFile()}`;
-
 // state: the files the user gave, the column choices, the role scores and the result of the last run
 const files = { paghe: null, griglia: null, codici: null };
 let numeriche = [];      // the file's numeric columns not used by a mapped field: the candidates for components
 let esempio = false, mapping = {}, mappatureAmbigue = {}, componenti = new Set(), fisse = new Set(), punteggi = {}, generi = {}, risultato = null, entita = null;
 let payCodeByHeader = new Map();
+let vista = "dati", modificato = false, nomeLavoro = "", criteriVisti = "";
+// The case: what the person adds to the figures. It outlives a new run and goes into the working file.
+const VUOTO = () => ({ criteri: new Set(), piano: new Map(), obiettivo: CFG.target_gap, oneri: 0, registro: {}, richieste: [], azienda: { nome: "", contatto: "", firma: "" } });
+const caso = VUOTO();
 const soldi = (x, d = 0) => {
   const v = $("valuta").value;
   if (!v) return i18n.number(x, d);
@@ -186,6 +192,7 @@ function messaggio(text, kind = "error") {
 
 // ---- files --------------------------------------------------------------------------------------------------
 async function prendiFile(slot, file) {
+  let tieni = false;
   try {
     const fields = slot === "paghe" ? CAMPI : slot === "codici" ? CODICI : GRIGLIA;
     const table = await readTable(file, { fields });
@@ -203,20 +210,27 @@ async function prendiFile(slot, file) {
       aggiornaStatoPayCode(); pronto();
       return;
     }
+    // a corrected payroll is the usual reason to load one again: the decisions already taken can stay
+    if (slot === "paghe") {
+      tieni = !esempio && lavoro() && confirm(t("wKeep"));
+      if (!tieni) azzeraCaso();
+    }
     files[slot] = { name: file.name, ...table };
-    store.clear();
-    punteggi = {};
+    if (!tieni) punteggi = {};
+    segna();
     if (slot === "paghe") {
       clearMappings();
       files.codici = null; payCodeByHeader = new Map();
       $("file-codici").value = ""; $("nome-codici").textContent = ""; $("codici-sub").textContent = "";
       $("drop-codici").classList.remove("is-done", "is-over");
-      files.griglia = null;
-      $("file-griglia").value = "";
-      $("nome-griglia").textContent = "";
-      $("drop-griglia").classList.remove("is-done", "is-over");
+      if (!tieni) {
+        files.griglia = null;
+        $("file-griglia").value = "";
+        $("nome-griglia").textContent = "";
+        $("drop-griglia").classList.remove("is-done", "is-over");
+        document.querySelector('input[name="fonte"][value="file"]').checked = true;    // a new file: its own categories first
+      }
       esempio = false; generi = {}; entita = null;
-      document.querySelector('input[name="fonte"][value="file"]').checked = true;    // a new file: its own categories first
     }
     if (slot === "griglia") leggiGriglia();
     nascondi();
@@ -231,6 +245,8 @@ async function prendiFile(slot, file) {
 }
 for (const slot of Object.keys(files)) {
   const drop = $(`drop-${slot}`), input = $(`file-${slot}`);
+  // forget the last choice, or picking the same file again after correcting it would do nothing
+  input.addEventListener("click", () => { input.value = ""; });
   input.addEventListener("change", () => input.files[0] && prendiFile(slot, input.files[0]));
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("is-over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("is-over"));
@@ -239,7 +255,7 @@ for (const slot of Object.keys(files)) {
     if (e.dataTransfer.files[0]) prendiFile(slot, e.dataTransfer.files[0]);
   });
 }
-const nascondi = () => { risultato = null; $("risultati").style.display = "none"; };
+const nascondi = () => { risultato = null; segna(); vai("dati"); };
 
 // a grid file: its scores fill the table, and win over the ones remembered
 function leggiGriglia() {
@@ -253,6 +269,7 @@ function leggiGriglia() {
 }
 
 $("esempio").addEventListener("click", async () => {
+  if (!esempio && perderebbe() && !confirm(t("wLose"))) return;
   try {
     const [p, g] = await Promise.all(["payroll_extract.csv", "job_evaluation.csv"].map(async (u) => {
       const r = await fetch(u);
@@ -265,9 +282,10 @@ $("esempio").addEventListener("click", async () => {
     files.griglia = { name: "job_evaluation.csv", ...parseCsv(g) };
     esempio = true;
   } catch (e) { messaggio(t("eFile", { f: "sample", e: e.message })); return; }
-  store.clear();
+  azzeraCaso();
+  modificato = false; nomeLavoro = ""; statoSalvataggio();
   clearMappings();
-  punteggi = {};
+  punteggi = {}; generi = {}; entita = null;
   $("base-dati").value = "annualized";
   $("anno-paghe").value = "2026";
   aggiornaBaseDatiUI();
@@ -315,7 +333,7 @@ function disegnaGeneri() {
     .map(([k, l]) => `<option value="${k}" ${generi[v] === k ? "selected" : ""}>${esc(l)}</option>`).join("");
   $("generi").innerHTML = valori.map((v) => `<div class="s-map-row"><div class="need">«${esc(v || "—")}»</div>
     <select class="s-select" data-g="${esc(v)}" aria-label="${esc(`${t("generi")} · ${v}`)}">${opz(v)}</select></div>`).join("");
-  $("generi").querySelectorAll("select").forEach((s) => s.addEventListener("change", () => { generi[s.dataset.g] = s.value; nascondi(); }));
+  $("generi").querySelectorAll("select").forEach((s) => s.addEventListener("change", () => { generi[s.dataset.g] = s.value; nascondi(); pronto(); }));
 }
 
 const mancanti = () => CAMPI.filter((c) => (c.required || ($("base-dati").value === "actual" && c.key === "annual_hours")) && !mapping[c.key]).map((c) => c.key);
@@ -448,7 +466,6 @@ function disegnaGriglia() {
   $("griglia").querySelectorAll("select").forEach((s) => s.addEventListener("change", () => {
     const { role, f } = s.dataset;
     punteggi[role] = { ...(punteggi[role] || {}), [f]: s.value ? Number(s.value) : undefined };
-    store.set(K_GRIGLIA(), punteggi);
     nascondi();
     disegnaGriglia();
     pronto();
@@ -463,7 +480,38 @@ function pronto() {
   const unresolvedPayrollTotal = $("base-dati").value === "actual" && Boolean(mappatureAmbigue.payroll_total);
   $("esegui").disabled = !(f && yearOk && !mancanti().length && (mapping.role || mapping.category)
     && (fonte() === "file" || ruoli().every(([r]) => valutato(r))) && !payCodeErrors.length && !unresolvedPayrollTotal);
+  $("salva").disabled = !f;
+  controlla();
 }
+
+// ---- the check of the file ----------------------------------------------------------------------------------
+let controlloAtteso = 0, controllo = [];
+function controlla() {
+  clearTimeout(controlloAtteso);
+  controlloAtteso = setTimeout(disegnaControllo, 120);
+}
+function disegnaControllo() {
+  const f = files.paghe, actual = $("base-dati").value === "actual";
+  const pronti = f && !mancanti().length && (mapping.role || mapping.category);
+  $("passo-controllo").style.display = pronti ? "block" : "none";
+  if (!pronti) return;
+  const daFile = fonte() === "file";
+  controllo = checkPayroll(f, { mapping, components: [...componenti], genders: generi, actual,
+    multiplier: actual ? 1 : PERIODI[$("periodo").value], fullTime: Number($("ore").value), weeks: CFG.weeks_per_year, currency: $("valuta").value,
+    categoryOf: (r) => { const k = String(r[daFile ? mapping.category : mapping.role] ?? "").trim(); return daFile ? k : valutato(k) ? bandFor(points(punteggi[k], CFG), CFG) : ""; } });
+  const stop = controllo.filter((x) => x.level === "stop").length, look = controllo.length - stop;
+  $("controllo-esito").textContent = controllo.length ? [stop ? t("kStop", { n: stop }) : "", look ? t("kLook", { n: look }) : ""].filter(Boolean).join(" · ") : t("kClean", { n: i18n.number(f.rows.length) });
+  $("controllo-azioni").hidden = !controllo.length;
+  $("controllo-elenco").innerHTML = controllo.map((x) => {
+    const righe = x.rows.length ? `${t(x.rows.length > 1 ? "kRows" : "kRow", { r: x.rows.slice(0, 8).join(", ") })}${x.rows.length > 8 ? ` ${t("kMore", { n: i18n.number(x.rows.length - 8) })}` : ""}` : "";
+    return `<li><span class="s-pill ${x.level === "stop" ? "is-high" : "is-medium"}">${esc(t(x.level === "stop" ? "kStopWord" : "kLookWord"))}</span>
+      <div><b>${esc(t(`c_${x.code}`, { d: x.detail }))}</b> <small>${esc(righe)}</small></div><p>${esc(t(`f_${x.code}`))}</p></li>`;
+  }).join("");
+}
+$("scarica-controllo").addEventListener("click", () => download(writeXlsx([{ name: t("kSheet"), rows: [
+  [t("kLevel"), t("kProblem"), t("kWhat"), t("kCount"), t("kLines")],
+  ...controllo.map((x) => [t(x.level === "stop" ? "kStopWord" : "kLookWord"), t(`c_${x.code}`, { d: x.detail }), t(`f_${x.code}`), x.count, x.rows.slice(0, 4000).join(", ").slice(0, 32000)])],
+  widths: [14, 44, 70, 12, 60] }]), `${i18n.lang === "it" ? "controllo_file" : "file_check"}.xlsx`, XLSX));
 
 function scaricaGriglia() {
   const rows = [[t("hRuolo"), t("hLavoratori"), ...CFG.factors.map((f) => t(f)), t("hPunti"), t("hCategoria")],
@@ -472,7 +520,7 @@ function scaricaGriglia() {
       return [role, n, ...CFG.factors.map((f) => s[f] ?? ""), p, p === "" ? "" : bandFor(p, CFG)];
     })];
   download(writeXlsx([{ name: t("x_griglia"), rows, widths: [30, 12, 14, 12, 16, 20, 10, 12] }]),
-    `${i18n.lang === "it" ? "griglia_ruoli" : "job_evaluation"}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    `${i18n.lang === "it" ? "griglia_ruoli" : "job_evaluation"}.xlsx`, XLSX);
 }
 $("scarica-griglia").addEventListener("click", scaricaGriglia);
 $("scarica-griglia-2").addEventListener("click", scaricaGriglia);
@@ -681,10 +729,12 @@ function calcola() {
     const mult = basis === "actual" ? 1 : PERIODI[$("periodo").value], ore = Number($("ore").value);
     const roles = fonte() === "griglia" ? evaluate(ruoli().map(([role]) => ({ role, ...punteggi[role] })), CFG) : null;
     const cols = [...componenti];
+    const criteri = criteriaColumns(f, new Set([...Object.values(mapping).filter(Boolean), ...cols]), number, normalise);
+    const conParttime = Boolean(mapping.weekly_hours || mapping.fte);
     let esclusi = 0;
     const altri = {};
     const rows = [];
-    const workerIds = new Set();
+    const workerIds = new Set(), settimana = [];
     f.rows.forEach((raw, i) => {
       const err = (e) => { throw new Error(t("eRiga", { r: i + 2, e })); };
       const workerId = String(raw[mapping.worker_id] ?? "").trim();
@@ -716,9 +766,17 @@ function calcola() {
       rows.push({ worker_id: workerId, country: mapping.country ? paese(raw[mapping.country]) : $("paese").value,
         gender: g, category, role: mapping.role ? String(raw[mapping.role] ?? "").trim() : "",
         base_pay: num(raw[mapping.base_pay]) * mult, components: cols.map((c) => num(raw[c])), fixed: cols.map((c) => fisse.has(c)),
-        weekly_hours: hours });
+        weekly_hours: hours, criteria: Object.fromEntries(criteri.map((c) => [c.name, c.numeric ? number(raw[c.name], dc) : String(raw[c.name] ?? "").trim()])) });
+      if (conParttime) settimana.push(mapping.weekly_hours ? num(raw[mapping.weekly_hours]) : hours);
     });
     if (!rows.length) throw new Error(t("eVuoto"));
+    // part-time: fewer weekly hours than the employer's longest week
+    if (conParttime) {
+      const intero = {};
+      rows.forEach((r, i) => { intero[r.country] = Math.max(intero[r.country] || 0, settimana[i]); });
+      rows.forEach((r, i) => { r.criteria["·part_time"] = settimana[i] < intero[r.country] ? 1 : 0; });
+      if (rows.some((r) => r.criteria["·part_time"])) criteri.push({ name: "·part_time", numeric: true, likely: false });
+    }
     const w = derive(rows, CFG);
     const noti = Object.keys(CFG.entities);
     const countries = [...noti.filter((c) => w.some((r) => r.country === c)), ...[...new Set(w.map((r) => r.country))].filter((c) => !noti.includes(c))];
@@ -729,16 +787,27 @@ function calcola() {
     risultato = { w, countries, esclusi, items: byEntity(w, countries), screen: screenRows,
       national: national(w, countries, CFG), nscreen: screen(w, countries, ordine, CFG, "national"), fisse: cols.filter((c) => fisse.has(c)),
       duties: obligations(w, countries, CFG, altri), reconciliation: calcolaRiconciliazione(f, cols, basis, roles, smallCategoryKeys),
-      roles, basis, year, oggi: new Date().toISOString().slice(0, 10) };
+      roles, basis, year, criteria: criteri, oggi: new Date().toISOString().slice(0, 10) };
+    // the first time a file's columns are seen, the likely criteria start ticked; after that the person decides
+    const nomi = criteri.map((c) => c.name).join("|");
+    if (criteriVisti !== nomi) {
+      if (!criteriVisti) criteri.filter((c) => c.likely).forEach((c) => caso.criteri.add(c.name));
+      criteriVisti = nomi;
+    }
     if (!countries.includes(entita) && !(entita === "Group" && countries.length > 1)) entita = countries[0];
     mostra();
     if (esclusi) messaggio(t("esclusi", { n: esclusi }), "info");
-    $("risultati").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    vai(eventuale(vistaDopo) ? vistaDopo : "risultati");
   } catch (e) {
+    risultato = null;
+    vai("dati");
     messaggio(e.message);
+    $("errore").scrollIntoView({ block: "center" });
   }
 }
-$("esegui").addEventListener("click", calcola);
+let vistaDopo = "";
+const eventuale = (v) => VISTE.includes(v);
+$("esegui").addEventListener("click", () => { vistaDopo = ""; calcola(); });
 ["paese", "periodo", "ore", "anno-paghe"].forEach((id) => $(id).addEventListener("change", () => { aggiornaStatoPayCode(); nascondi(); pronto(); }));
 $("anno-paghe").addEventListener("input", pronto);
 $("base-dati").addEventListener("change", () => {
@@ -749,11 +818,17 @@ $("base-dati").addEventListener("change", () => {
   nascondi();
   pronto();
 });
-$("valuta").addEventListener("change", () => mostra());
-$("settore").addEventListener("change", () => mostra());
+$("valuta").addEventListener("change", () => { segna(); controlla(); mostra(); });
+$("settore").addEventListener("change", () => { segna(); mostra(); });
 
 $("pulisci").addEventListener("click", () => {
-  store.clear();
+  if (!esempio && perderebbe() && !confirm(t("wLose"))) return;
+  svuota();
+  messaggio(t("cleared"), "info");
+});
+function svuota() {
+  caso.azienda.nome = "";
+  azzeraCaso();
   clearMappings();
   clearLegacyWorkingData();
   Object.keys(files).forEach((slot) => {
@@ -766,7 +841,9 @@ $("pulisci").addEventListener("click", () => {
   punteggi = {}; generi = {}; risultato = null; entita = null;
   ["mappa", "componenti", "fisse", "generi", "griglia", "entita", "kpis", "tab-obblighi", "tab-voci",
     "grafico-quartili", "grafico-categorie", "tab-categorie", "tab-italia-voci", "tab-italia-cat",
-    "payroll-reconciliation-categories"]
+    "payroll-reconciliation-categories", "controllo-elenco",
+    "cause-criteri", "cause-datore", "cause-grafico", "cause-tabella", "piano-kpi", "piano-tabella", "decisioni-avanzamento", "decisioni-schede",
+    "doc-elenco", "doc-datore", "doc-anteprima", "rich-lettera", "rich-tabella", "stampa-decisioni"]
     .forEach((id) => { $(id).innerHTML = ""; });
   ["colonne-ok", "colonne-sub", "codici-sub", "cat-sub", "voci-sub", "stampa-meta", "avviso-base", "nota-piccole", "nota-italia", "reconciliation-hint", "payroll-reconciliation-result", "reconciliation-categories-note"]
     .forEach((id) => { $(id).textContent = ""; });
@@ -774,7 +851,7 @@ $("pulisci").addEventListener("click", () => {
   $("pay-code-draft-actions").hidden = true;
   $("passo-colonne").style.display = "none";
   $("passo-categorie").style.display = "none";
-  $("risultati").style.display = "none";
+  controllo = [];
   $("esegui").disabled = true;
   $("paese").value = "IT";
   $("base-dati").value = "actual";
@@ -785,8 +862,10 @@ $("pulisci").addEventListener("click", () => {
   aggiornaBaseDatiUI();
   $("avviso-impostazioni").textContent = "";
   document.querySelector("input[name=\"fonte\"][value=\"file\"]").checked = true;
-  messaggio(t("cleared"), "info");
-});
+  modificato = false; nomeLavoro = "";
+  statoSalvataggio(); pronto();
+  vai("dati");
+}
 
 // ---- results ------------------------------------------------------------------------------------------------
 const nomePaese = (c) => L().paesi[c] || c;
@@ -795,17 +874,15 @@ const nomeEntita = (c) => (c === "Group" ? t("gruppo") : (esempio && CFG.entitie
 const stato = (s) => ({ flag: t("sFlag"), ok: t("sOk"), one_sex: t("sOneSex") })[s];
 const pill = (s) => `<span class="s-pill ${s === "flag" ? "is-high" : s === "ok" ? "is-ok" : "is-medium"}">${esc(stato(s))}</span>`;
 const data = (iso) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString(i18n.lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric" }) : "–");
-const fascia = (o) => (FASCE[i18n.lang] ? FASCE[i18n.lang][o.band] : [o.size_band, o.frequency]);
+const fascia = (o) => [o.size_band, o.frequency].map((x) => (i18n.lang === "it" && FASCE[x]) || x);
 const righeEntita = () => risultato.screen.filter((r) => entita === "Group" || r.country === entita);
-const chiaveGiust = (r) => `${r.country}|${r.category}`;
 
 function mostra() {
   if (!risultato) return;
   const { countries, items, duties, esclusi } = risultato;
-  $("risultati").style.display = "block";
   const scelte = countries.length > 1 ? [...countries, "Group"] : countries;
   $("entita").innerHTML = scelte.map((c) => `<button type="button" data-e="${esc(c)}" aria-pressed="${c === entita}">${esc(c === "Group" ? t("gruppo") : nomeEntita(c))}</button>`).join("");
-  $("entita").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { entita = b.dataset.e; mostra(); }));
+  $("entita").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { entita = b.dataset.e; tieniFuoco($("entita"), mostra); }));
   const it = items[entita], cats = righeEntita();
   const flag = cats.filter((r) => r.status === "flag");
   // small categories stay out of the total: with the other costs on show, it would give theirs away
@@ -840,6 +917,7 @@ function mostra() {
   tabellaCategorie(cats);
   sezioneItalia();
   confronto(it);
+  sezione();
   $("scarica-griglia-2").hidden = fonte() !== "griglia";
   $("vai-fasce").href = `https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/${i18n.lang === "it" ? "?lang=it" : ""}`;
 }
@@ -892,11 +970,15 @@ function sezioneItalia() {
   $("nota-italia").textContent = `${cambiano ? t("italiaCambia", { n: cambiano }) : t("italiaUguale")} ${f.length ? t("italiaFisse", { c: f.join(", ") }) : t("italiaSoloBase")}`;
 }
 
+// Charts are drawn for the space they get, so their text stays readable on a phone
+const telefono = matchMedia("(max-width: 640px)");
+const larghezza = () => (telefono.matches ? 340 : 760);
+telefono.addEventListener("change", () => mostra());
 function graficoQuartili(it) {
-  const W = 720, row = 40, lab = 150, H = row * 4 + 8, bw = W - lab - 10;
+  const W = larghezza(), stretto = W < 500, row = 40, lab = stretto ? 64 : 150, H = row * 4 + 8, bw = W - lab - 10;
   const bars = [1, 2, 3, 4].map((q, i) => {
     const d = it[`f_q${q}_share_women`] || 0, y = i * row + 6, wd = d * bw;
-    const edge = q === 1 ? ` · ${t("qBassa")}` : q === 4 ? ` · ${t("qAlta")}` : "";
+    const edge = stretto ? "" : q === 1 ? ` · ${t("qBassa")}` : q === 4 ? ` · ${t("qAlta")}` : "";
     return `<text x="0" y="${y + 20}" class="lab">${esc(t("quartile", { q }) + edge)}</text>
       <rect x="${lab}" y="${y}" width="${wd}" height="28" rx="6" fill="var(--women)"/>
       <rect x="${lab + wd}" y="${y}" width="${bw - wd}" height="28" rx="6" fill="var(--men)"/>
@@ -909,7 +991,7 @@ function graficoQuartili(it) {
 function graficoCategorie(cats) {
   const rows = cats.filter((r) => r.status !== "one_sex" && !r.small_cell);
   if (!rows.length) return "";
-  const W = 720, row = 30, lab = entita === "Group" ? 170 : 110, H = rows.length * row + 30, right = 64;
+  const W = larghezza(), row = 30, lab = W < 500 ? (entita === "Group" ? 82 : 58) : entita === "Group" ? 170 : 110, H = rows.length * row + 30, right = W < 500 ? 46 : 64;
   const max = Math.max(0.1, ...rows.map((r) => Math.abs(r.gap_hourly))) * 1.05;
   const x0 = lab + (W - lab - right) / 2, sc = (W - lab - right) / 2 / max;
   const th = CFG.threshold * sc;
@@ -930,28 +1012,18 @@ function graficoCategorie(cats) {
 }
 
 function tabellaCategorie(cats) {
-  const giust = store.get(K_GIUST(), {});
   const ora = (x) => soldi(x, 2);
   const lock = `<span class="lock">🔒 ${esc(t("riservato"))}</span>`;
   $("tab-categorie").innerHTML = `<tr>${entita === "Group" ? `<th class="l">${esc(t("hPaese"))}</th>` : ""}<th class="l">${esc(t("hCategoria"))}</th><th>${esc(t("donne"))}</th><th>${esc(t("uomini"))}</th>
     <th>${esc(t("hMediaD"))}</th><th>${esc(t("hMediaU"))}</th><th>${esc(t("hDivBase"))}</th><th>${esc(t("hDivComp"))}</th><th>${esc(t("hDivOrario"))}</th><th>${esc(t("hDivAnnuo"))}</th>
     <th class="l">${esc(t("hEsito"))}</th><th>${esc(t("hCosto"))}</th></tr>` +
     cats.map((r) => {
-      const k = chiaveGiust(r), testo = giust[k] || "";
       return `<tr>${entita === "Group" ? `<td class="l">${esc(r.country)}</td>` : ""}<td class="l"><b>${esc(r.category)}</b></td><td>${r.women}</td><td>${r.men}</td>
       <td>${r.small_cell ? lock : ora(r.hourly_total_women)}</td><td>${r.small_cell ? lock : ora(r.hourly_total_men)}</td>
       ${r.small_cell ? `<td>${lock}</td><td>${lock}</td><td>${lock}</td><td>${lock}</td>`
         : `<td>${pct(r.gap_base)}</td><td>${pct(r.gap_components)}</td><td><b>${pct(r.gap_hourly)}</b></td><td>${pct(r.gap_annual)}</td>`}<td class="l">${pill(r.status)}</td>
-      <td>${r.status !== "flag" ? "–" : r.small_cell ? lock : r.remedy_basis === "annual_only" ? esc(t("annualOnlyReview")) : soldi(r.remedy_cost)}</td></tr>${r.status !== "flag" ? ""
-        : `<tr class="giust-row"><td class="l" colspan="${entita === "Group" ? 12 : 11}"><label class="s-why" for="g-${esc(k)}">${esc(t("hGiust"))} · ${esc(r.category)}</label>
-        <textarea class="giust" id="g-${esc(k)}" data-k="${esc(k)}" placeholder="${esc(t("giustPh"))}">${esc(testo)}</textarea><div class="giust-print">${esc(testo)}</div></td></tr>`}`;
+      <td>${r.status !== "flag" ? "–" : r.small_cell ? lock : r.remedy_basis === "annual_only" ? esc(t("annualOnlyReview")) : soldi(r.remedy_cost)}</td></tr>`;
     }).join("");
-  $("tab-categorie").querySelectorAll("textarea").forEach((a) => a.addEventListener("input", () => {
-    const g = store.get(K_GIUST(), {});
-    g[a.dataset.k] = a.value;
-    store.set(K_GIUST(), g);
-    a.nextElementSibling.textContent = a.value;
-  }));
   const piccole = cats.filter((r) => r.small_cell).length;
   $("nota-piccole").textContent = piccole ? t("notaPiccole", { n: piccole, m: CFG.min_cell }) : "";
 }
@@ -959,7 +1031,7 @@ $("stampa").addEventListener("click", () => print());
 
 $("scarica-xlsx").addEventListener("click", () => {
   const { countries, items, screen: s, duties, roles, w, esclusi } = risultato;
-  const giust = store.get(K_GIUST(), {});
+  const deciso = (r) => decisioni.get(decisioni.key(r));
   const p100 = (x) => (x == null || Number.isNaN(x) ? "" : Math.round(x * 10000) / 100);
   const entities = countries.length > 1 ? [...countries, "Group"] : countries;
   const sintesi = [[`${t("hVoce")} (${t("xPct")})`, ...entities.map(nomeEntita)],
@@ -975,7 +1047,7 @@ $("scarica-xlsx").addEventListener("click", () => {
       r.small_cell ? t("riservato") : Math.round(r.hourly_total_men * 100) / 100,
       ...(r.small_cell ? Array(4).fill(t("riservato")) : [p100(r.gap_base), p100(r.gap_components), p100(r.gap_hourly), p100(r.gap_annual)]),
       stato(r.status), r.status !== "flag" ? "" : r.small_cell ? t("riservato") : r.remedy_basis === "annual_only" ? t("annualOnlyReview") : Math.round(r.remedy_cost),
-      giust[chiaveGiust(r)] || "", "", r.status === "flag" ? remedy[r.country] || "" : ""])];
+      deciso(r).text, deciso(r).owner, r.status === "flag" ? remedy[r.country] || "" : ""])];
   const obblighi = [[t("hPaese"), t("hLavoratori"), t("hFascia"), t("hFrequenza"), t("hPrimo"), t("hRimedio"), t("hStato"), t("xIstituto"), t("xNote"), t("xVerificato")],
     ...duties.map((o) => { const [fa, fr] = fascia(o), n = o.transposition || {};
       return [nomeEntita(o.country), o.workers, fa, fr, o.first_report || "", o.remedy_by || "", n.status ? L().statusT[n.status] || n.status : t("nonSeguito"),
@@ -985,6 +1057,23 @@ $("scarica-xlsx").addEventListener("click", () => {
     { name: t("x_categorie"), rows: categorieX, widths: [18, 12, 9, 9, 16, 16, 14, 16, 14, 14, 20, 14, 50, 18, 14] },
     { name: t("x_obblighi"), rows: obblighi, widths: [18, 12, 16, 22, 14, 18, 20, 50, 60, 14] },
   ];
+  const divisi = cause.splits(), voce = (k) => [...cause.chosen()].map((c) => (c.name === "·part_time" ? t("zPart") : c.name)).join(", ") || k;
+  sheets.push({ name: t("x_causes"), rows: [[t("hPaese"), t("hCategoria"), ...["zGap", "zRole", "zCrit", "zUnexp"].map((k) => `${t(k)} (%)`), `${t("zLow")} ↓`, `${t("zLow")} ↑`, t("zReading")],
+    ...s.map((r) => { const e = divisi.get(decisioni.key(r)), v = (k) => (e.status === "ok" ? p100(e[k]) : "");
+      return [nomeEntita(r.country), r.category, e.gap == null ? "" : p100(e.gap), v("role"), v("criteria"), v("unexplained"), v("low"), v("high"), cause.reading(e)]; }),
+    [], [`${t("zCriteria")}: ${voce("–")}`], [t("zWarn")]], widths: [18, 14, 14, 14, 16, 16, 18, 18, 90] });
+  const aperte = decisioni.flagged("Group");
+  if (aperte.length) sheets.push({ name: t("x_decisions"), rows: [["hPaese", "hCategoria", "dStatus", "dReason", "dText", "dEvidence", "dOwner", "dReview", "xEntro"].map((k) => t(k)),
+    ...aperte.map((x) => { const k = decisioni.key(x.row), d = decisioni.get(k);
+      return [nomeEntita(x.row.country), x.row.category, t(`s_${d.status}`), d.status === "justified" && d.reason ? t(`r_${d.reason}`) : "", d.text, d.evidence, d.owner, d.review, decisioni.due(x.row.country)]; })],
+    widths: [18, 14, 20, 28, 60, 40, 20, 14, 14] });
+  const piano = correttivi.result();
+  if (piano.p.rows.length) sheets.push({ name: t("x_plan"), rows: [["hPaese", "hCategoria", "pChoice", "pCost", "pRaised", "pBefore", "pAfter"].map((k) => t(k)),
+    ...piano.p.rows.map((r) => { const find = (list) => p100(list.find((x) => decisioni.key(x) === decisioni.key(r)).gap_hourly);
+      return [nomeEntita(r.country), r.category, t(correttivi.LABEL[r.choice]), Math.round(r.cost * correttivi.load()), r.raised, find(s), find(piano.after)]; })],
+    widths: [18, 14, 22, 16, 18, 14, 14] });
+  if (caso.richieste.length) sheets.push({ name: t("x_requests"), rows: [["oAsksId", "oAsksGot", "oAsksDue", "oAsksState"].map((k) => t(k)),
+    ...caso.richieste.map((q) => [q.id, q.received, q.answer_by, t(q.done ? "oAsksDone" : "oAsksOpen")])], widths: [22, 16, 18, 18] });
   const reconciliation = risultato.reconciliation;
   const reconciliationStatus = reconciliation.status === "checked" ? t("reconChecked")
     : reconciliation.status === "annualized" ? t("reconAnnualized") : t("reconNotMapped");
@@ -1053,15 +1142,173 @@ $("scarica-xlsx").addEventListener("click", () => {
     [t("xMinimo"), CFG.min_cell], [t("xEsclusi"), esclusi], [t("valuta"), $("valuta").value || "—"], [t("xFonte"), "https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/blob/main/docs/method.md"]],
     widths: [44, 70] });
   download(writeXlsx(sheets), `${i18n.lang === "it" ? "verifica_divario" : "pay_gap_assessment"}_${risultato.oggi}.xlsx`,
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    XLSX);
+});
+
+// ---- the workspace: seven views, the case and the working file -----------------------------------------------
+const VISTE = ["risultati", "categorie", "cause", "correttivi", "decisioni", "documenti"];
+function tieniFuoco(root, fn) {
+  const quali = () => [...root.querySelectorAll("button, input, select, textarea")];
+  const i = quali().indexOf(document.activeElement);
+  fn();
+  if (i >= 0) quali()[i]?.focus({ preventScroll: true });
+}
+const ctx = {
+  t, esc, pct, $, soldi, number: i18n.number, data, nomeEntita, nomePaese, pill, stato, fascia, cfg: CFG, XLSX, download, caso,
+  voci: () => VOCI[i18n.lang], reconciliation: () => testoRiconciliazione(risultato.reconciliation),
+  chartWidth: () => larghezza(), keepFocus: tieniFuoco, changed: () => { segna(); progresso(); }, refresh: () => mostra(), go: (v) => vai(v), rows: () => righeEntita(),
+  get lang() { return i18n.lang; }, get r() { return risultato; }, get entity() { return entita; },
+};
+const cause = causes(ctx), correttivi = remedies(ctx), decisioni = decisions(ctx, cause), documenti = documents(ctx, cause, correttivi, decisioni);
+const DISEGNA = { cause, correttivi, decisioni, documenti };
+function sezione() { if (risultato && DISEGNA[vista]) DISEGNA[vista].render(); }
+// how many of the employer's flagged categories have a complete decision, on the stop itself
+function progresso() {
+  const el = $("nav-decisioni"), tutte = risultato ? decisioni.flagged("Group") : [];
+  el.hidden = !tutte.length;
+  el.textContent = `${tutte.filter((x) => !decisioni.missing(decisioni.key(x.row)).length).length}/${tutte.length}`;
+}
+function vai(v, storia = true) {
+  const prima = vista;
+  vista = v === "dati" || risultato ? v : "dati";
+  document.querySelectorAll("[data-view]").forEach((x) => { x.hidden = x.dataset.view !== vista; });
+  $("risultati").style.display = vista === "dati" ? "none" : "block";
+  document.querySelectorAll("#linea button").forEach((b) => {
+    const qui = b.dataset.v === vista;
+    if (qui) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    b.disabled = b.dataset.v !== "dati" && !risultato;
+    b.title = b.disabled ? t("wLocked") : "";
+  });
+  progresso();
+  sezione();
+  if (prima === vista) return;
+  if (storia) history.pushState({ v: vista }, "", vista === "dati" ? location.pathname + location.search : `#${vista}`);
+  messaggioVista();
+  scrollTo({ top: 0 });
+  // on a phone the line scrolls sideways: keep the current stop in sight
+  const linea = document.querySelector(".line"), b = document.querySelector("#linea [aria-current]");
+  linea.scrollTo({ left: b.offsetLeft - (linea.clientWidth - b.offsetWidth) / 2 });
+}
+// an error belongs to the view where it happened; the note on workers left out stays with the results
+function messaggioVista() { if ($("errore").classList.contains("is-error")) messaggio(""); }
+document.querySelectorAll("#linea button").forEach((b) => b.addEventListener("click", () => vai(b.dataset.v)));
+addEventListener("popstate", (e) => vai(e.state?.v || "dati", false));
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+
+const lavoro = () => Object.keys(caso.registro).length > 0 || caso.richieste.length > 0 || caso.piano.size > 0;
+const perderebbe = () => modificato && lavoro();
+function azzeraCaso() {
+  const nome = caso.azienda.nome && !esempio && !lavoro() ? caso.azienda.nome : "";
+  Object.assign(caso, VUOTO());
+  caso.azienda.nome = nome;
+  $("azienda").value = nome;
+  criteriVisti = "";
+  documenti.reset();
+}
+function segna() { if (files.paghe && !esempio) { modificato = true; statoSalvataggio(); } }
+function statoSalvataggio() {
+  $("stato-salvataggio").textContent = !files.paghe || esempio ? "" : modificato ? t("wNotSaved") : nomeLavoro ? t("wSavedAs", { f: nomeLavoro }) : "";
+}
+$("azienda").addEventListener("input", (e) => { caso.azienda.nome = e.target.value.trim(); segna(); if (vista === "documenti") sezione(); });
+addEventListener("beforeunload", (e) => { if (!esempio && perderebbe()) e.preventDefault(); });
+
+const IMPOSTAZIONI = ["paese", "settore", "base-dati", "anno-paghe", "periodo", "valuta", "ore"];
+const istantanea = () => ({ files, esempio, mapping, ambigue: mappatureAmbigue, numeriche, componenti: [...componenti], fisse: [...fisse], punteggi, generi,
+  fonte: fonte(), impostazioni: Object.fromEntries(IMPOSTAZIONI.map((id) => [id, $(id).value])), entita, vista, criteriVisti,
+  caso: { ...caso, criteri: [...caso.criteri], piano: [...caso.piano] } });
+function riprendi(x) {
+  const testo = (v) => String(v ?? ""), oggetto = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+  if (!Array.isArray(x?.files?.paghe?.rows) || !Array.isArray(x.files.paghe.headers)) throw new Error("format");
+  svuota();
+  for (const slot of Object.keys(files)) {
+    files[slot] = x.files[slot] || null;
+    if (!files[slot]) continue;
+    $(`nome-${slot}`).textContent = `${files[slot].name} · ${(files[slot].items || files[slot].rows).length}`;
+    $(`drop-${slot}`).classList.add("is-done");
+  }
+  esempio = Boolean(x.esempio); mapping = oggetto(x.mapping); mappatureAmbigue = oggetto(x.ambigue); numeriche = x.numeriche || [];
+  componenti = new Set(x.componenti); fisse = new Set(x.fisse); punteggi = oggetto(x.punteggi); generi = oggetto(x.generi); entita = x.entita;
+  for (const id of IMPOSTAZIONI) $(id).value = testo(x.impostazioni?.[id]);
+  const c = oggetto(x.caso);
+  Object.assign(caso, VUOTO(), { criteri: new Set(c.criteri), piano: new Map(c.piano), obiettivo: Number(c.obiettivo) || 0, oneri: Number(c.oneri) || 0,
+    registro: Object.fromEntries(Object.entries(oggetto(c.registro)).map(([k, d]) => [k, Object.fromEntries(["status", "reason", "text", "evidence", "owner", "review"].map((f) => [f, testo(d?.[f])]))])),
+    richieste: (Array.isArray(c.richieste) ? c.richieste : []).map((q) => ({ id: testo(q.id), received: testo(q.received), answer_by: testo(q.answer_by), done: Boolean(q.done) })) });
+  for (const k of ["nome", "contatto", "firma"]) caso.azienda[k] = testo(c.azienda?.[k]);
+  $("azienda").value = caso.azienda.nome;
+  criteriVisti = testo(x.criteriVisti);
+  if (files.codici) applicaMappaCodici();
+  aggiornaBaseDatiUI();
+  $("passo-colonne").style.display = "block";
+  document.querySelector(`input[name="fonte"][value="${x.fonte === "griglia" ? "griglia" : "file"}"]`).checked = true;
+  disegnaMappa(false); disegnaComponenti(numeriche.filter((h) => !Object.values(mapping).includes(h))); disegnaGeneri();
+  aggiornaRiconciliazioneHint(); categorie(); aggiornaStatoPayCode();
+  if (x.vista && x.vista !== "dati" && !$("esegui").disabled) { vistaDopo = x.vista; calcola(); vistaDopo = ""; }
+}
+
+// One dialog for both: a password to save the working file, or to open one
+let aperto = null;
+function finestra(file) {
+  aperto = file;
+  $("finestra-titolo").textContent = t(file ? "lOpenT" : "lSaveT");
+  $("finestra-testo").textContent = file ? `${file.name}. ${files.paghe ? t("lReplace") : ""}` : t("lSaveP");
+  $("finestra-aiuto").textContent = file ? "" : t("lPassHint", { n: MIN_PASSWORD });
+  $("finestra-due").hidden = Boolean(file);
+  $("finestra-ok").textContent = t(file ? "lOpenDo" : "lDo");
+  $("finestra-password").autocomplete = file ? "current-password" : "new-password";
+  erroreFinestra("");
+  $("finestra").showModal();
+}
+function erroreFinestra(testo) { $("finestra-errore").textContent = testo; $("finestra-errore").classList.toggle("is-shown", Boolean(testo)); }
+$("salva").addEventListener("click", () => finestra(null));
+$("apri").addEventListener("click", () => $("file-lavoro").click());
+$("file-lavoro").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) finestra(f); });
+$("finestra-annulla").addEventListener("click", () => $("finestra").close());
+$("finestra").addEventListener("close", () => { $("finestra-password").value = ""; $("finestra-password-2").value = ""; aperto = null; });
+$("finestra-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const password = $("finestra-password").value, ok = $("finestra-ok"), etichetta = ok.textContent;
+  if (!aperto && password.length < MIN_PASSWORD) return erroreFinestra(t("lShort", { n: MIN_PASSWORD }));
+  if (!aperto && password !== $("finestra-password-2").value) return erroreFinestra(t("lDiffer"));
+  erroreFinestra(""); ok.disabled = true; ok.textContent = t("lWorking");
+  try {
+    if (aperto) {
+      const file = aperto, x = await unlock(await file.text(), password);
+      riprendi(x);
+      nomeLavoro = file.name; modificato = false;
+      messaggio(t("lOpened"), "info");
+    } else {
+      const chi = normalise(caso.azienda.nome).slice(0, 40), nome = `${chi || (i18n.lang === "it" ? "verifica" : "assessment")}_${new Date().toISOString().slice(0, 10)}.ptcase`;
+      download(await lock(istantanea(), password), nome, "application/json");
+      nomeLavoro = nome; modificato = false;
+    }
+    statoSalvataggio();
+    $("finestra").close();
+  } catch (e) {
+    erroreFinestra({ password: t("lBadPass"), format: t("lBadFormat"), version: t("lBadVersion") }[e.message] || t("lFail", { e: e.message }));
+  } finally { ok.disabled = false; ok.textContent = etichetta; }
+});
+
+// On paper the register follows the table of categories
+addEventListener("beforeprint", () => {
+  if (!risultato) return;
+  cause.render();
+  const righe = decisioni.flagged().map((x) => [x.row, decisioni.get(decisioni.key(x.row))]).filter(([, d]) => d.status !== "open" || d.text);
+  $("stampa-decisioni").innerHTML = righe.length ? `<h3>${esc(t("vDecisions"))}</h3>${righe.map(([r, d]) =>
+    `<p><b>${esc(`${r.country} · ${r.category}: ${t(`s_${d.status}`)}`)}</b>${d.owner ? ` · ${esc(d.owner)}` : ""}<br>${esc([d.text, d.evidence].filter(Boolean).join(" · "))}</p>`).join("")}` : "";
 });
 
 i18n.apply();
 aggiornaBaseDatiUI();
+vai("dati", false);
+pronto();
 i18n.onChange(() => {
   opzioni();
-  if (files.paghe) { disegnaMappa(false); disegnaFisse(); categorie(); }
+  if (files.paghe) { disegnaMappa(false); disegnaGeneri(); disegnaComponenti(numeriche.filter((h) => !Object.values(mapping).includes(h))); categorie(); }
   aggiornaStatoPayCode();
   aggiornaRiconciliazioneHint();
+  statoSalvataggio();
   mostra();
+  vai(vista, false);
 });
+// Opened once, the page works without a connection: the worker keeps a copy of the page's own files, never of the person's
+if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});

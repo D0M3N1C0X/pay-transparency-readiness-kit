@@ -101,7 +101,7 @@
   ]
  },
  "target_gap": 0.04,
- "answer_days": 61,
+ "answer_months": 2,
  "entities": {
   "IT": "IT · Milan",
   "PL": "PL · Kraków",

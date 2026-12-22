@@ -14,14 +14,21 @@ and the letter says so; elsewhere it is total pay, as in the Directive.
 answer() gives the figures; letter() writes the reply in English or Italian. docs/article7-response.md holds two
 generated examples, one with the figures and one held back.
 """
-from datetime import date, timedelta
+import calendar
+from datetime import date
 
 import pandas as pd
 
 from config import ENTITIES, MIN_CELL, NATIONAL_MEASURE, ROOT
 
 EXAMPLES = ROOT / "docs" / "article7-response.md"
-ANSWER_DAYS = 61        # "no later than two months": the earliest date two months can end, kept safe
+ANSWER_MONTHS = 2       # Article 7(4): "in any event within two months"
+
+
+def add_months(day: date, months: int) -> date:
+    """The same day of a later month, or that month's last day when it is shorter: 31 December gives 28 February."""
+    year, month = divmod(day.year * 12 + day.month - 1 + months, 12)
+    return date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))
 
 
 def answer(w: pd.DataFrame, worker_id: str, received: date) -> dict:
@@ -36,7 +43,7 @@ def answer(w: pd.DataFrame, worker_id: str, received: date) -> dict:
     annual, hourly = ("fixed_pay", "hourly_fixed") if national else ("total_pay", "hourly_total")
     out = {"measure": "national" if national else "directive", "worker_id": worker_id,
            "employer": ENTITIES[me["country"]], "category": me["category"],
-           "received": received, "answer_by": received + timedelta(days=ANSWER_DAYS),
+           "received": received, "answer_by": add_months(received, ANSWER_MONTHS),
            "own_annual": float(me[annual]), "own_hourly": float(me[hourly]),
            "women": len(f), "men": len(m), "shown": shown}
     if shown:

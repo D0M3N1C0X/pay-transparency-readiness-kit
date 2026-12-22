@@ -2,82 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pay gap assessment</title>
-<meta name="description" content="The EU Pay Transparency Directive's pay gap assessment on your client's payroll, in the browser: the file never leaves the computer.">
+<meta name="description" content="The EU Pay Transparency Directive's pay gap assessment on an employer's payroll, in the browser: from the file to the causes, the remedies, the decisions and the documents. The file never leaves the computer.">
+<meta name="theme-color" content="#0B5D4B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="design/strumenti.css">
-<style>
-  :root { --women: #0066cc; --men: #a1a1a6; }
-  @media (prefers-color-scheme: dark) { :root { --women: #4da3ff; --men: #636366; } }
-  .print-only { display: none; }
-  #risultati, #passo-colonne, #passo-categorie, #riepilogo-colonne, #griglia-wrap, #scelta-categorie { display: none; }
-  .s-drop .file { font-weight: 600; color: var(--good); }
-  .comps { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
-  .comps label { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 15px; }
-  .comps input, .scelta input { width: 20px; height: 20px; accent-color: var(--accent); }
-  .scelta { display: grid; gap: 8px; margin: 8px 0 16px; }
-  .scelta label { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 16px; }
-  .grid-table select { min-height: 36px; font: 400 15px var(--font); border: 1px solid var(--line); border-radius: 8px;
-    background: var(--surface); color: var(--ink); padding: 2px 6px; }
-  .grid-table tr.todo td:first-child { color: var(--bad); font-weight: 600; }
-  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--line-soft); border-radius: 14px; padding: 4px; margin-bottom: 18px; }
-  .seg button { font: 600 15px var(--font); border: 0; background: transparent; color: var(--ink-2); min-height: 40px;
-    padding: 0 16px; border-radius: 10px; cursor: pointer; }
-  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .chart { width: 100%; height: auto; display: block; margin: 8px 0 4px; font-family: var(--font); }
-  .chart text { fill: var(--ink-2); font-size: 13px; }
-  .chart .lab { fill: var(--ink); font-weight: 600; }
-  .legend { display: flex; gap: 16px; font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
-  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  tr.giust-row td { padding-top: 0; }
-  tr:has(+ tr.giust-row) td { border-bottom: 0; }
-  textarea.giust { width: 100%; min-width: 200px; min-height: 52px; margin-top: 4px; font: 400 14px var(--font); color: var(--ink);
-    background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; resize: vertical; }
-  .note { color: var(--muted); font-size: 13px; }
-  .lock { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  details.naz summary { cursor: pointer; color: var(--accent); font-size: 14px; }
-  details.naz p { font-size: 14px; color: var(--ink-2); margin: 6px 0 0; max-width: 46em; }
-  @media print { .print-only { display: block; margin-bottom: 16px; } #risultati { display: block !important; }
-    section[aria-labelledby="h-file"], #passo-colonne, #passo-categorie, section[aria-labelledby="h-imp"] { display: none !important; }
-    details.naz p { display: block; }
-    .seg, textarea.giust { display: none; } .giust-print { display: block !important; } }
-  .giust-print { display: none; font-size: 12px; }
-  /* the step bar shared by the three pay transparency projects */
-  .ptp{margin:0 0 24px;font:400 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-  .ptp-h{margin:0 0 8px;color:#6e6e73;font-size:13px}
-  .ptp-h a{color:inherit}
-  .ptp ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .ptp li a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.4);text-decoration:none;color:inherit}
-  .ptp li a:hover{border-color:#0066cc}
-  .ptp li b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font-size:12px}
-  .ptp li a[aria-current]{border-color:#0066cc;background:rgba(0,102,204,.08);font-weight:600}
-  .ptp li a[aria-current] b{background:#0066cc;border-color:#0066cc;color:#fff}
-  @media (max-width:640px){.ptp ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (prefers-color-scheme:dark){.ptp-h{color:#98989d}.ptp li a[aria-current]{border-color:#4da3ff;background:rgba(77,163,255,.14)}.ptp li a[aria-current] b{background:#4da3ff;border-color:#4da3ff;color:#00152b}}
-  @media print{.ptp{display:none}}
-  .bench td.l small { display: block; color: var(--muted); font-size: 13px; }
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="s-page">
-  <div class="s-top">
-    <a class="s-brand" href="../" data-i18n="brand">Pay Transparency Readiness Kit</a>
-    <div class="s-lang" data-lang-switch role="group" aria-label="Language · Lingua">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22h9l6-12h7"/><circle cx="6" cy="22" r="3.4"/><circle cx="26" cy="10" r="3.4"/></svg><span data-i18n="brand">Pay Transparency Readiness Kit</span></a>
+    <input id="azienda" autocomplete="off" maxlength="80" data-i18n-attr="aria-label:wCompany;placeholder:wCompanyPh" aria-label="Company name" placeholder="Company name (optional)">
+    <div class="bar-act">
+      <span class="saved" id="stato-salvataggio" role="status"></span>
+      <button type="button" class="s-btn is-small" id="apri" data-i18n="wOpen">Open</button>
+      <button type="button" class="s-btn is-small" id="salva" disabled data-i18n="wSave">Save</button>
+      <input type="file" id="file-lavoro" accept=".ptcase,application/json" hidden>
+      <button type="button" class="s-btn is-small is-quiet" id="pulisci" data-i18n="pulisci">Clear files and working data</button>
+      <div class="s-lang" data-lang-switch role="group" aria-label="Language · Lingua">
+        <button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button>
+      </div>
     </div>
   </div>
+</header>
+<nav class="line" data-i18n-attr="aria-label:wNav" aria-label="Sections"><ol id="linea">
+    <li><button type="button" data-v="dati" aria-current="page"><i aria-hidden="true"></i><span data-i18n="vData">Data</span></button></li>
+    <li><button type="button" data-v="risultati" disabled><i aria-hidden="true"></i><span data-i18n="vResult">Results</span></button></li>
+    <li><button type="button" data-v="categorie" disabled><i aria-hidden="true"></i><span data-i18n="vCategories">Categories</span></button></li>
+    <li><button type="button" data-v="cause" disabled><i aria-hidden="true"></i><span data-i18n="vCauses">Causes</span></button></li>
+    <li><button type="button" data-v="correttivi" disabled><i aria-hidden="true"></i><span data-i18n="vRemedies">Remedies</span></button></li>
+    <li><button type="button" data-v="decisioni" disabled><i aria-hidden="true"></i><span data-i18n="vDecisions">Decisions</span><b id="nav-decisioni" hidden></b></button></li>
+    <li><button type="button" data-v="documenti" disabled><i aria-hidden="true"></i><span data-i18n="vDocuments">Documents</span></button></li>
+</ol></nav>
 
-  <nav class="ptp" aria-labelledby="ptp-h"><p class="ptp-h" id="ptp-h"><span data-i18n="pathTitle">Pay transparency, step by step</span> · <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/" data-i18n="pathHow">how the steps fit</a></p><ol><li><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/"><b>1</b><span data-i18n="pathStep1">What to expect</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/" aria-current="step"><b>2</b><span data-i18n="pathStep2">Measure your gap</span></a></li><li><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/"><b>3</b><span data-i18n="pathStep3">Set fair ranges</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report"><b>4</b><span data-i18n="pathStep4">Report and explain</span></a></li></ol></nav>
+<main class="s-page">
+  <div class="s-msg is-error" id="errore" role="alert"></div>
 
-  <header class="s-hero">
-    <p class="s-eyebrow" data-i18n="eyebrow">EU Pay Transparency Directive · Articles 9 and 10</p>
-    <h1 data-i18n="title">Run the pay gap assessment on your client's payroll</h1>
-    <p data-i18n="lead">Load a payroll export: the seven reporting items, the categories of workers with a gap of 5% or more, what closing them would cost, and when each employer has to report.</p>
-  </header>
+<div data-view="dati" id="vista-dati">
+  <div class="s-hero">
+    <p class="s-eyebrow" data-i18n="wEyebrow">EU Pay Transparency Directive · Articles 7, 9 and 10</p>
+    <h1 data-i18n="wTitle">From the payroll file to a decision for every gap</h1>
+    <p data-i18n="wLead">Load the payroll once. See the figures the EU Pay Transparency Directive asks for, what each gap is made of, what closing it costs, and leave with the decisions recorded and the documents written.</p>
+  </div>
 
   <div class="s-privacy" role="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-    <span data-i18n="privacy">Remove direct identifiers before import and use pseudonymous worker IDs. Payroll, role and pay-code files are processed in this page and are not uploaded. Working data stay in memory; only language is saved. Downloaded reports remain confidential company data.</span>
+    <div><span data-i18n="wPrivacy">Your payroll never leaves this page. It is read inside your browser, and a browser rule stops the page from sending data to other sites. Use pseudonymous worker IDs and leave names out.</span>
+      <details><summary data-i18n="wPrivacyMore">How it works</summary><p data-i18n="wPrivacyDetail">The page carries a security policy, enforced by your browser, that allows requests only to the site it came from, and it uses those only to read its own files. Nothing is kept when you close it: only the language is remembered. To carry on another day, save the working file: it stays on your computer, encrypted with your password. Everything you download is confidential company data.</p></details></div>
   </div>
 
   <section class="s-card" aria-labelledby="h-file">
@@ -116,7 +91,6 @@
         <a href="template_pay_code_map.csv" download data-i18n="modelloCodici">pay-code map</a> ·
         <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/blob/main/docs/pilot-runbook.md" target="_blank" rel="noreferrer" data-i18n="pilotRunbook" data-i18n-attr="href:pilotHref">Italian pilot runbook</a></span>
     </div>
-    <div class="s-msg is-error" id="errore" role="alert"></div>
   </section>
 
   <section class="s-card" id="passo-colonne" aria-labelledby="h-colonne">
@@ -170,22 +144,30 @@
         <input type="number" id="ore" min="1" max="60" step="0.5"><small data-i18n="oreSubPilot">Use average contractual hours per week across the selected year. For FTE exports, set the full-time weekly hours used to convert FTE.</small></div>
     </div>
     <p class="note" id="avviso-impostazioni" role="status"></p>
-    <div class="s-actions">
-      <button type="button" class="s-btn" id="pulisci" data-i18n="pulisci">Clear files and working data</button>
-      <button type="button" class="s-btn is-primary" id="esegui" disabled data-i18n="esegui">Run the assessment</button>
-    </div>
   </section>
 
-  <section id="risultati" aria-live="polite">
-    <div class="print-only"><h2 data-i18n="stampaTitolo">Pay gap assessment</h2><p id="stampa-meta"></p></div>
-    <p class="note" id="avviso-base" role="note"></p>
-    <p class="note" id="payroll-reconciliation-result" role="status" aria-live="polite"></p>
-    <section class="s-card" id="reconciliation-category-section" hidden aria-labelledby="reconciliation-categories-title">
-      <h2 id="reconciliation-categories-title" data-i18n="reconCategoriesTitle">Payroll reconciliation by worker category</h2>
-      <p class="s-sub" id="reconciliation-categories-note"></p>
-      <div class="s-table-wrap"><table class="s-table" id="payroll-reconciliation-categories"></table></div>
-    </section>
+  <section class="s-card" id="passo-controllo" aria-labelledby="h-controllo">
+    <h2 id="h-controllo"><span class="s-step">5</span><span data-i18n="kTitle">Check of the file</span></h2>
+    <p class="s-sub" id="controllo-esito" role="status"></p>
+    <ul class="checks" id="controllo-elenco"></ul>
+    <div class="s-actions" id="controllo-azioni"><button type="button" class="s-btn is-small" id="scarica-controllo" data-i18n="kDownload">Download the full list</button></div>
+  </section>
+
+  <div class="run"><button type="button" class="s-btn is-primary" id="esegui" disabled data-i18n="esegui">Run the assessment</button></div>
+</div>
+
+<div id="risultati">
+  <div class="print-only"><h2 data-i18n="stampaTitolo">Pay gap assessment</h2><p id="stampa-meta"></p></div>
+  <div class="tools">
     <div class="seg" id="entita" role="group" data-i18n-attr="aria-label:entitaLabel"></div>
+    <div class="tools-act">
+      <button type="button" class="s-btn is-small" id="scarica-xlsx" data-i18n="scaricaXlsx">Download in Excel</button>
+      <button type="button" class="s-btn is-small" id="stampa" data-i18n="stampa">Print for the client</button>
+    </div>
+  </div>
+  <p class="note" id="avviso-base" role="note"></p>
+
+  <div data-view="risultati">
     <div class="s-kpis" id="kpis"></div>
 
     <section class="s-card" aria-labelledby="h-obblighi">
@@ -210,18 +192,12 @@
       <p class="note" id="nota-confronto"></p>
     </section>
 
-    <section class="s-card" aria-labelledby="h-cat-ris">
-      <h2 id="h-cat-ris" data-i18n="categorie">Categories of workers, item (g) and Article 10</h2>
-      <p class="s-sub" data-i18n="categorieSub">Gap in mean hourly pay, by category of equal value. Right of zero, women are paid less; past the dashed lines the gap reaches 5% and needs a justification or a remedy.</p>
-      <div id="grafico-categorie"></div>
-      <div class="s-filters">
-        <button type="button" class="s-btn is-small" id="scarica-xlsx" data-i18n="scaricaXlsx">Download in Excel</button>
-        <button type="button" class="s-btn is-small" id="stampa" data-i18n="stampa">Print for the client</button>
-      </div>
-      <div class="s-table-wrap"><table class="s-table" id="tab-categorie"></table></div>
-      <p class="note" id="nota-piccole"></p>
+    <p class="note" id="payroll-reconciliation-result" role="status" aria-live="polite"></p>
+    <section class="s-card" id="reconciliation-category-section" hidden aria-labelledby="reconciliation-categories-title">
+      <h2 id="reconciliation-categories-title" data-i18n="reconCategoriesTitle">Payroll reconciliation by worker category</h2>
+      <p class="s-sub" id="reconciliation-categories-note"></p>
+      <div class="s-table-wrap"><table class="s-table" id="payroll-reconciliation-categories"></table></div>
     </section>
-
     <section class="s-card" id="sez-italia" aria-labelledby="h-italia">
       <h2 id="h-italia" data-i18n="italia">Italy measures it differently</h2>
       <p class="s-sub" data-i18n="italiaSub">D.lgs. 96/2026 computes items (a), (c) and (f) and the 5% test on livello retributivo, fixed and continuing pay.</p>
@@ -239,12 +215,112 @@
       </div>
       <p class="note" data-i18n="prossimoNota">Using the categories in your file instead of the grid? The range builder reads a category column too.</p>
     </section>
-  </section>
+  </div>
+
+  <div data-view="categorie">
+    <section class="s-card" aria-labelledby="h-cat-ris">
+      <h2 id="h-cat-ris" data-i18n="categorie">Categories of workers, item (g) and Article 10</h2>
+      <p class="s-sub" data-i18n="categorieSub">Gap in mean hourly pay, by category of equal value. Right of zero, women are paid less; past the dashed lines the gap reaches 5% and needs a justification or a remedy.</p>
+      <div id="grafico-categorie"></div>
+      <div class="s-table-wrap"><table class="s-table" id="tab-categorie"></table></div>
+      <p class="note" id="nota-piccole"></p>
+      <div class="print-only" id="stampa-decisioni"></div>
+    </section>
+
+  </div>
+
+  <div data-view="cause">
+    <section class="s-card" aria-labelledby="h-cause">
+      <h2 id="h-cause" data-i18n="zTitle">What each gap is made of</h2>
+      <p class="s-sub" data-i18n="zSub">The 5% test reads the raw gap. Here it is split into three parts that add up to it: women and men hold different roles, they differ on the criteria you tick, and what neither accounts for.</p>
+      <fieldset class="criteria"><legend data-i18n="zCriteria">Criteria that set pay in this company</legend>
+        <p class="s-why" data-i18n="zCriteriaSub">Tick only criteria that are written down and applied to everyone. The role is always included.</p>
+        <div class="comps" id="cause-criteri"></div></fieldset>
+      <div class="callouts" id="cause-datore"></div>
+      <div id="cause-grafico"></div>
+      <div class="s-table-wrap"><table class="s-table" id="cause-tabella"></table></div>
+      <p class="warn" data-i18n="zWarn">Explained does not mean justified. A rating or a role can carry the very bias it seems to explain, and the Directive asks for the criterion itself to be gender-neutral. Use this to decide what evidence to look for.</p>
+    </section>
+  </div>
+
+  <div data-view="correttivi">
+    <div class="s-kpis" id="piano-kpi" aria-live="polite"></div>
+    <section class="s-card" aria-labelledby="h-piano">
+      <h2 id="h-piano" data-i18n="pTitle">What closing the gaps costs</h2>
+      <p class="s-sub" data-i18n="pSub">Choose a remedy for each category with an hourly gap of 5% or more. The whole assessment is run again on the raised pay.</p>
+      <div class="all" id="piano-tutte" role="group" data-i18n-attr="aria-label:pAll"><span data-i18n="pAll">Same choice for all:</span>
+        <button type="button" class="s-btn is-small" data-scelta="none"></button><button type="button" class="s-btn is-small" data-scelta="full"></button>
+        <button type="button" class="s-btn is-small" data-scelta="line"></button><button type="button" class="s-btn is-small" data-scelta="role"></button></div>
+      <div class="s-table-wrap"><table class="s-table" id="piano-tabella"></table></div>
+      <p class="note" id="piano-nota"></p>
+      <div class="s-fields">
+        <div class="s-field"><label for="piano-obiettivo"><span data-i18n="pTarget">Target</span>: <output id="piano-obiettivo-valore"></output></label>
+          <input type="range" id="piano-obiettivo" min="0" max="4.9" step="0.1"></div>
+        <div class="s-field"><label for="piano-oneri" data-i18n="pOnCost">Employer's contributions on top of pay, %</label>
+          <input type="number" id="piano-oneri" min="0" max="100" step="0.5" inputmode="decimal"><small data-i18n="pOnCostSub">Ask payroll. Left at 0, the cost is gross pay only.</small></div>
+      </div>
+      <dl class="choices" id="piano-legenda"></dl>
+      <div class="s-actions"><button type="button" class="s-btn is-small" id="piano-elenco" data-i18n="pList">Download the list of raises</button>
+        <span class="s-why" data-i18n="pListNote">One row per person: handle it as confidential.</span></div>
+    </section>
+  </div>
+
+  <div data-view="decisioni">
+    <section class="s-card" aria-labelledby="h-decisioni">
+      <h2 id="h-decisioni" data-i18n="dTitle">A decision for every category at 5% or more</h2>
+      <p class="s-sub" data-i18n="dSub">Within six months of the report, each gap has to be justified on objective, gender-neutral grounds or put right. Otherwise a joint pay assessment with the workers' representatives follows.</p>
+      <div class="progress" id="decisioni-avanzamento" role="status"></div>
+    </section>
+    <div id="decisioni-schede"></div>
+  </div>
+
+  <div data-view="documenti">
+    <section class="s-card" aria-labelledby="h-documenti">
+      <h2 id="h-documenti" data-i18n="oTitle">Documents</h2>
+      <p class="s-sub" data-i18n="oSub">Written from the figures on this page, in the language you are reading. Read them, adapt them and have them checked before they go out.</p>
+      <div class="s-fields">
+        <div class="s-field" id="doc-datore-campo"><label for="doc-datore" data-i18n="oFor">Employer</label><select id="doc-datore"></select></div>
+        <div class="s-field"><label for="doc-contatto" data-i18n="oContact">Contact for questions</label><input id="doc-contatto" autocomplete="off" data-i18n-attr="placeholder:oContactPh"></div>
+        <div class="s-field"><label for="doc-firma" data-i18n="oSigner">Signed by</label><input id="doc-firma" autocomplete="off" data-i18n-attr="placeholder:oSignerPh"></div>
+      </div>
+      <div class="docs" id="doc-elenco"></div>
+      <div class="sheet" id="doc-anteprima" hidden></div>
+    </section>
+    <section class="s-card" aria-labelledby="h-richieste">
+      <h2 id="h-richieste" data-i18n="oAsk">A worker asks about their pay</h2>
+      <p class="s-sub" data-i18n="oAskD">Every worker can ask in writing for their own pay and the average pay of women and men in their category. The answer is due within two months (Article 7).</p>
+      <form id="rich-form" class="ask" novalidate>
+        <div class="s-field"><label for="rich-id" data-i18n="oAskId">Worker ID</label><input id="rich-id" autocomplete="off"></div>
+        <div class="s-field"><label for="rich-data" data-i18n="oAskDate">Request received on</label><input type="date" id="rich-data"></div>
+        <button type="submit" class="s-btn is-primary" data-i18n="oAskGo">Write the answer</button>
+      </form>
+      <div class="s-msg is-error" id="rich-errore" role="alert"></div>
+      <p class="note" id="rich-nota"></p>
+      <div class="sheet" id="rich-lettera" hidden></div>
+      <div class="s-actions"><button type="button" class="s-btn is-small is-primary" id="rich-word" hidden data-i18n="oWord">Download in Word</button></div>
+      <div id="rich-registro" hidden><h3 data-i18n="oAsks">Requests received</h3>
+        <div class="s-table-wrap"><table class="s-table" id="rich-tabella"></table></div></div>
+    </section>
+  </div>
+</div>
+
+  <nav class="ptp" aria-labelledby="ptp-h"><p class="ptp-h" id="ptp-h"><span data-i18n="pathTitle">Pay transparency, step by step</span> · <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/" data-i18n="pathHow">how the steps fit</a></p><ol><li><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/"><b>1</b><span data-i18n="pathStep1">What to expect</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/" aria-current="step"><b>2</b><span data-i18n="pathStep2">Measure your gap</span></a></li><li><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/"><b>3</b><span data-i18n="pathStep3">Set fair ranges</span></a></li><li><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/path/#report"><b>4</b><span data-i18n="pathStep4">Report and explain</span></a></li></ol></nav>
 
   <footer class="s-foot"><span data-i18n="footer">The same calculations as the kit's Python pipeline and Excel model, checked against each other on every change. National rules last checked at the source on 3 December 2026. Not a certification, and not legal advice.</span>
     <a href="../" data-i18n="rapporto">Report</a> · <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/blob/main/docs/method.md" data-i18n="metodo">Method</a> ·
     <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit" data-i18n="codice">Code</a></footer>
-</div>
+</main>
+
+<dialog id="finestra" aria-labelledby="finestra-titolo">
+  <form id="finestra-form" novalidate>
+    <h2 id="finestra-titolo"></h2>
+    <p id="finestra-testo"></p>
+    <div class="s-field"><label for="finestra-password" data-i18n="lPass">Password</label><input type="password" id="finestra-password"><small id="finestra-aiuto"></small></div>
+    <div class="s-field" id="finestra-due"><label for="finestra-password-2" data-i18n="lPass2">Repeat the password</label><input type="password" id="finestra-password-2" autocomplete="new-password"></div>
+    <div class="s-msg is-error" id="finestra-errore" role="alert"></div>
+    <div class="s-actions"><button type="button" class="s-btn" id="finestra-annulla" data-i18n="lCancel">Cancel</button><button type="submit" class="s-btn is-primary" id="finestra-ok"></button></div>
+  </form>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
