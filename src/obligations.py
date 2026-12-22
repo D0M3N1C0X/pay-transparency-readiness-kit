@@ -6,11 +6,11 @@ from datetime import date
 
 import pandas as pd
 
-from config import DATA, ENTITIES, REMEDY_MONTHS, SIZE_BANDS
+from config import DATA, ENTITIES, NATIONAL_SIZE_BANDS, REMEDY_MONTHS, SIZE_BANDS
 
 
-def size_band(workers: int) -> tuple[str, str, object]:
-    for floor, label, frequency, first in SIZE_BANDS:
+def size_band(workers: int, country: str = "") -> tuple[str, str, object]:
+    for floor, label, frequency, first in NATIONAL_SIZE_BANDS.get(country, SIZE_BANDS):
         if workers >= floor:
             return label, frequency, first
     raise ValueError(workers)
@@ -26,7 +26,7 @@ def by_entity(w: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for c, name in ENTITIES.items():
         n = int((w["country"] == c).sum())
-        band, frequency, first = size_band(n)
+        band, frequency, first = size_band(n, c)
         rows.append({
             "country": c,
             "entity": name,

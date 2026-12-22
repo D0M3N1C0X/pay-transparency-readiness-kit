@@ -109,3 +109,38 @@ def range_summary(r: pd.DataFrame) -> dict:
             "women_share_below": float(r["below_min_women"].sum() / below) if below else float("nan"),
             "cost": float(r["cost_to_min"].sum()),
             "roles_with_below": int((r["below_min"] > 0).sum())}
+
+
+# ---- A plan: one remedy per category, applied to the payroll ----------------------------------------------------
+CHOICES = ["none", "full", "line", "role"]
+
+
+def apply_plan(w: pd.DataFrame, plan: dict[tuple[str, str], str], target: float = TARGET_GAP) -> dict:
+    """
+    The payroll after a plan: every raise added to base pay, then the screen and the seven items read again.
+
+    `plan` maps (country, category) to a remedy: "full" and "line" raise every worker of the lower-paid sex by the
+    same hourly amount, "role" lifts each to the other sex's average in the same role. A category missing from the
+    plan, or with a gap too small or a group too small to price, stays as it is. Returns the raise of each worker a
+    year (in the payroll's order), and per category the cost and how many are raised.
+    """
+    raises = pd.Series(0.0, index=w.index)
+    rows = []
+    for (c, cat), choice in plan.items():
+        g = w[(w["country"] == c) & (w["category"] == cat)]
+        f, m = g[g["gender"] == "F"], g[g["gender"] == "M"]
+        if choice == "none" or min(len(f), len(m)) < MIN_CELL:
+            continue
+        low, high = _lower(g, float(1 - f["hourly_total"].mean() / m["hourly_total"].mean()))
+        if choice == "role":
+            after, _ = _same_role(low, high)
+            uplift = after - low["hourly_total"]
+        else:
+            cost = _to_line(low, high, target) if choice == "line" else \
+                float(high["hourly_total"].mean() - low["hourly_total"].mean()) * float(low["annual_hours"].sum())
+            uplift = pd.Series(cost / float(low["annual_hours"].sum()), index=low.index)
+        annual = uplift * low["annual_hours"]
+        raises.loc[low.index] += annual
+        rows.append({"country": c, "category": cat, "choice": choice, "cost": float(annual.sum()),
+                     "raised": int((uplift > 1e-9).sum())})
+    return {"raises": raises, "rows": rows, "cost": float(raises.sum())}

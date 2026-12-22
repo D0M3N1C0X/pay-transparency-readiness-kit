@@ -27,7 +27,7 @@ def test_cases_cover_the_edges():
     statuses = {r["status"] for c in v["cases"] for r in c["screen"]}
     bands = {o["size_band"] for c in v["cases"] for o in c["obligations"]}
     assert statuses == {"flag", "ok", "one_sex"}
-    assert len(bands) == 4
+    assert len(bands) == 6                               # the Directive's four, and Spain's own from 50 workers
     assert any(r["small_cell"] for c in v["cases"] for r in c["screen"])
 
 
