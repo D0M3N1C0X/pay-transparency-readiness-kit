@@ -27,15 +27,44 @@ def test_cases_cover_the_edges():
     statuses = {r["status"] for c in v["cases"] for r in c["screen"]}
     bands = {o["size_band"] for c in v["cases"] for o in c["obligations"]}
     assert statuses == {"flag", "ok", "one_sex"}
-    assert len(bands) == 4
+    assert len(bands) == 6                               # the Directive's four, and Spain's own from 50 workers
     assert any(r["small_cell"] for c in v["cases"] for r in c["screen"])
 
 
 def test_every_text_in_both_languages():
     page = (WEB / "index.html").read_text(encoding="utf-8")
-    app = (WEB / "app.js").read_text(encoding="utf-8")
+    app = "".join((WEB / f).read_text(encoding="utf-8") for f in ("text.js", "text-workspace.js"))
     keys = set(re.findall(r'data-i18n="(\w+)"', page)) | set(re.findall(r'data-i18n-attr="[\w-]+:(\w+)"', page))
     assert [k for k in sorted(keys) if len(re.findall(rf"\b{k}:", app)) < 2] == []
+
+
+def test_every_text_the_code_asks_for_exists():
+    """The two dictionaries hold the same keys, and every key the code names is there."""
+    both = []
+    for name in ("text.js", "text-workspace.js"):
+        en, it = (WEB / name).read_text(encoding="utf-8").split("\n  it: {", 1)
+        both.append([set(re.findall(r'(?:^|[ {])(\w+): "', part, re.M)) for part in (en, it)])
+        assert both[-1][0] == both[-1][1], name
+    known = both[0][0] | both[1][0]
+    code = "".join(p.read_text(encoding="utf-8") for p in [WEB / "app.js", *(WEB / "ws").glob("*.js")])
+    assert sorted(set(re.findall(r'\bt\("(\w+)"', code)) - known) == []
+
+
+def test_the_browser_is_told_to_send_nothing_out():
+    """The promise on the page is a rule the browser enforces: only this site, no form can post anywhere."""
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    policy = re.search(r'Content-Security-Policy" content="([^"]+)"', page).group(1)
+    rules = dict(r.strip().split(" ", 1) for r in policy.split(";"))
+    assert rules["default-src"] == "'none'" and rules["connect-src"] == "'self'"
+    assert rules["script-src"] == "'self'" and rules["form-action"] == "'none'"
+
+
+def test_the_offline_copy_lists_every_file_of_the_page():
+    listed = set(re.findall(r'"([\w./-]+\.\w+)"', (WEB / "sw.js").read_text(encoding="utf-8")))
+    ours = {str(p.relative_to(WEB)) for p in WEB.rglob("*")
+            if p.is_file() and p.parts[-2] != "path" and p.suffix != ".txt"}
+    assert ours - {"sw.js"} <= listed
+    assert listed - ours == {"payroll_extract.csv", "job_evaluation.csv"}, "the sample files join at deploy"
 
 
 def test_the_page_loads_nothing_from_outside():

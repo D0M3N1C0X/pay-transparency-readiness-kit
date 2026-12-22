@@ -3,6 +3,32 @@
 What changed in each release. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). What comes next is
 in [docs/roadmap.md](docs/roadmap.md).
 
+## [Unreleased]
+
+### Added
+
+- **The browser tool is a workspace**: seven stations from the payroll file to the documents, with its own look, a
+  phone layout, light and dark.
+- **Check of the file**: every problem in a payroll at once, with its rows and the fix, instead of one error at a time.
+- **Causes**: each category's gap split into different roles, the criteria the employer ticks and the part neither
+  explains, with a 95% interval (`src/explain.py`, `web/analysis.js`).
+- **Remedies**: a choice per category, its cost with employer's contributions, the assessment run again on the raised
+  pay, and the list of raises.
+- **Decisions**: a register with reason, evidence, owner and deadline, complete only when it would stand on its own.
+- **Documents in Word**: assessment report, notice to workers, draft joint pay assessment, replies to Article 7
+  requests with their register of deadlines; the reporting data in CSV. English and Italian.
+- **Working file**: the whole case saved on the person's computer, encrypted with a password.
+- **A content security policy** that stops the page from sending data to other sites, and an offline copy of the page.
+
+### Fixed
+
+- **Article 7 deadline**: two calendar months, as the Directive says. The previous 61 days could fall after it: a
+  request of 31 December is due on 28 February, not 2 March.
+- **Article 7 in Italy**: the reply now gives livello retributivo, fixed and continuing pay, as D.lgs. 96/2026 defines
+  the right, not total pay.
+- **Spain's size bands** start at 50 workers in the tool, the pipeline and the workbook.
+- Choosing the same payroll file again after correcting it now reloads it.
+
 ## [1.4.0] - 2026-12-21
 
 ### Added

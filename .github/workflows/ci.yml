@@ -43,7 +43,10 @@ jobs:
       - name: Tests, with coverage
         run: pytest -q --cov --cov-report=term
       - name: The browser tool gives the same results as pandas
-        run: node tests/js/check_engine.mjs
+        run: |
+          node tests/js/check_engine.mjs
+          node tests/js/check_analysis.mjs
+          node tests/js/check_modules.mjs
       - name: Coverage in the run summary
         if: matrix.python-version == '3.12'
         run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"

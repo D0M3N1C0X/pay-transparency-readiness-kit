@@ -23,6 +23,8 @@ python src/run_all.py           # rebuild every output from the source files
 python src/deterministic.py --check deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
 pytest -q                       # the test suite
 node tests/js/check_engine.mjs
+node tests/js/check_analysis.mjs
+node tests/js/check_modules.mjs
 ruff check .                    # style
 ```
 

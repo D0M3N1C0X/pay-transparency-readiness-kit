@@ -1,0 +1,11 @@
+{
+  "name": "Pay Transparency Readiness Kit",
+  "short_name": "Pay gaps",
+  "description": "From the payroll file to a decision for every pay gap, without uploading the payroll.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#0b5d4b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

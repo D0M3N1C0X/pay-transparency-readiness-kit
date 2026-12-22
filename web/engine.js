@@ -172,9 +172,11 @@ export function screen(w, countries, categories, cfg, measure = "directive") {
 }
 
 // ---- Obligations (Article 9(2)-(4), Article 10(1)(c)) ----------------------------------------------------------
-export function sizeBand(workers, cfg) {
-  const i = cfg.size_bands.findIndex(([floor]) => workers >= floor);
-  const [, label, frequency, first] = cfg.size_bands[i];
+// Spain draws its own bands, from 50 workers (cfg.national_size_bands).
+export function sizeBand(workers, cfg, country = "") {
+  const bands = cfg.national_size_bands?.[country] || cfg.size_bands;
+  const i = bands.findIndex(([floor]) => workers >= floor);
+  const [, label, frequency, first] = bands[i];
   return { index: i, label, frequency, first };
 }
 
@@ -188,7 +190,7 @@ export function addMonths(iso, months) {
 export function obligations(w, countries, cfg, others = {}) {
   return countries.map((c) => {
     const n = w.filter((r) => r.country === c).length + (others[c] || 0);
-    const band = sizeBand(n, cfg);
+    const band = sizeBand(n, cfg, c);
     return { country: c, workers: n, size_band: band.label, band: band.index, frequency: band.frequency,
       first_report: band.first, remedy_by: band.first ? addMonths(band.first, cfg.remedy_months) : null,
       transposition: cfg.transposition[c] || null };

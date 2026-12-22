@@ -10,7 +10,7 @@ Before sending: check the worker's figures against payroll, have the categories 
 
 Gentile collega (W00013),
 
-in risposta alla sua richiesta, ai sensi dell'articolo 7 della Direttiva (UE) 2023/970 come recepito nel diritto nazionale, le comunichiamo quanto segue.
+in risposta alla sua richiesta, ai sensi dell'articolo 7 del D.lgs. 7 maggio 2026, n. 96, le comunichiamo quanto segue.
 
 **Il suo livello retributivo.** Retribuzione lorda annua € 29.420,00; retribuzione lorda oraria € 14,14.
 
@@ -21,7 +21,7 @@ in risposta alla sua richiesta, ai sensi dell'articolo 7 della Direttiva (UE) 20
 | Retribuzione lorda annua media | € 28.136,88 | € 30.717,26 |
 | Retribuzione lorda oraria media | € 13,79 | € 14,90 |
 
-La retribuzione comprende la paga base e tutte le componenti complementari e variabili; la retribuzione oraria è calcolata sulle ore contrattuali. Può chiedere chiarimenti o dettagli aggiuntivi, e ha diritto a ricevere questa risposta entro due mesi dalla richiesta (entro il 31 agosto 2027). Nessuna clausola contrattuale le impedisce di rendere nota la propria retribuzione per far valere la parità retributiva.
+Gli importi sono calcolati sul livello retributivo: la paga base e le componenti fisse e continuative, senza premi, provvigioni e altre voci variabili (articolo 3, comma 1, lettera b), del D.lgs. 96/2026); la retribuzione oraria è calcolata sulle ore contrattuali. Può chiedere chiarimenti o dettagli aggiuntivi, e ha diritto a ricevere questa risposta entro due mesi dalla richiesta (entro il 1° settembre 2027). Nessuna clausola contrattuale le impedisce di rendere nota la propria retribuzione per far valere la parità retributiva.
 
 Cordiali saluti,
 
@@ -33,7 +33,7 @@ Ufficio Risorse Umane
 
 Dear colleague (W00013),
 
-In answer to your request under Article 7 of Directive (EU) 2023/970, as transposed into national law, here is the information you asked for.
+In answer to your request under Article 7 of Italian Legislative Decree No. 96 of 7 May 2026, here is the information you asked for.
 
 **Your pay level.** Gross annual pay €29,420.00; gross hourly pay €14.14.
 
@@ -44,7 +44,7 @@ In answer to your request under Article 7 of Directive (EU) 2023/970, as transpo
 | Average gross annual pay | €28,136.88 | €30,717.26 |
 | Average gross hourly pay | €13.79 | €14.90 |
 
-Pay includes base pay and every complementary and variable component; hourly pay is computed on contractual hours. You can ask for clarification or further detail, and you are entitled to this answer within two months of your request (by 31 August 2027). No term of your contract prevents you from disclosing your own pay to enforce equal pay.
+The figures are on livello retributivo: base pay and the fixed and continuing components, without bonuses, commission and other variable items (Article 3(1)(b) of the decree); hourly pay is computed on contractual hours. You can ask for clarification or further detail, and you are entitled to this answer within two months of your request (by 1 September 2027). No term of your contract prevents you from disclosing your own pay to enforce equal pay.
 
 Kind regards,
 
@@ -64,7 +64,7 @@ In answer to your request under Article 7 of Directive (EU) 2023/970, as transpo
 
 In your category one sex has fewer than 5 workers, so an average would reveal individual colleagues' pay, so it is not given here. Where national law provides for it, the averages remain available to workers' representatives, the labour inspectorate or the equality body, who can assess them on your behalf (Article 12(3) of the Directive).
 
-Pay includes base pay and every complementary and variable component; hourly pay is computed on contractual hours. You can ask for clarification or further detail, and you are entitled to this answer within two months of your request (by 31 August 2027). No term of your contract prevents you from disclosing your own pay to enforce equal pay.
+Pay includes base pay and every complementary and variable component; hourly pay is computed on contractual hours. You can ask for clarification or further detail, and you are entitled to this answer within two months of your request (by 1 September 2027). No term of your contract prevents you from disclosing your own pay to enforce equal pay.
 
 Kind regards,
 

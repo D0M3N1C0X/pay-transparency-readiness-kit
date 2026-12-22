@@ -7,17 +7,28 @@ workers doing the same work or work of equal value; the employer answers in writ
 data. Where one sex has fewer than MIN_CELL workers in the category, an average could reveal a colleague's pay:
 the letter says so and names who can still see them where national law uses the option in Article 12(3).
 
+Italy's right is to the average "livelli retributivi" (D.lgs. 96/2026 art. 7(1)), which art. 3(1)(b) defines on fixed
+and continuing pay. For an Italian employer every figure in the reply, the worker's own included, is on that measure
+and the letter says so; elsewhere it is total pay, as in the Directive.
+
 answer() gives the figures; letter() writes the reply in English or Italian. docs/article7-response.md holds two
 generated examples, one with the figures and one held back.
 """
-from datetime import date, timedelta
+import calendar
+from datetime import date
 
 import pandas as pd
 
-from config import ENTITIES, MIN_CELL, ROOT
+from config import ENTITIES, MIN_CELL, NATIONAL_MEASURE, ROOT
 
 EXAMPLES = ROOT / "docs" / "article7-response.md"
-ANSWER_DAYS = 61        # "no later than two months": the earliest date two months can end, kept safe
+ANSWER_MONTHS = 2       # Article 7(4): "in any event within two months"
+
+
+def add_months(day: date, months: int) -> date:
+    """The same day of a later month, or that month's last day when it is shorter: 31 December gives 28 February."""
+    year, month = divmod(day.year * 12 + day.month - 1 + months, 12)
+    return date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))
 
 
 def answer(w: pd.DataFrame, worker_id: str, received: date) -> dict:
@@ -28,13 +39,16 @@ def answer(w: pd.DataFrame, worker_id: str, received: date) -> dict:
     peers = w[(w["country"] == me["country"]) & (w["category"] == me["category"])]
     f, m = peers[peers["gender"] == "F"], peers[peers["gender"] == "M"]
     shown = min(len(f), len(m)) >= MIN_CELL
-    out = {"worker_id": worker_id, "employer": ENTITIES[me["country"]], "category": me["category"],
-           "received": received, "answer_by": received + timedelta(days=ANSWER_DAYS),
-           "own_annual": float(me["total_pay"]), "own_hourly": float(me["hourly_total"]),
+    national = me["country"] in NATIONAL_MEASURE
+    annual, hourly = ("fixed_pay", "hourly_fixed") if national else ("total_pay", "hourly_total")
+    out = {"measure": "national" if national else "directive", "worker_id": worker_id,
+           "employer": ENTITIES[me["country"]], "category": me["category"],
+           "received": received, "answer_by": add_months(received, ANSWER_MONTHS),
+           "own_annual": float(me[annual]), "own_hourly": float(me[hourly]),
            "women": len(f), "men": len(m), "shown": shown}
     if shown:
-        out |= {"women_annual": float(f["total_pay"].mean()), "men_annual": float(m["total_pay"].mean()),
-                "women_hourly": float(f["hourly_total"].mean()), "men_hourly": float(m["hourly_total"].mean())}
+        out |= {"women_annual": float(f[annual].mean()), "men_annual": float(m[annual].mean()),
+                "women_hourly": float(f[hourly].mean()), "men_hourly": float(m[hourly].mean())}
     return out
 
 
@@ -58,8 +72,10 @@ def letter(a: dict, lang: str = "en") -> str:
                  "",
                  f"Gentile collega ({a['worker_id']}),",
                  "",
-                 "in risposta alla sua richiesta, ai sensi dell'articolo 7 della Direttiva (UE) 2023/970 come "
-                 "recepito nel diritto nazionale, le comunichiamo quanto segue.",
+                 "in risposta alla sua richiesta, ai sensi dell'articolo 7 " + (
+                     "del D.lgs. 7 maggio 2026, n. 96," if a["measure"] == "national" else
+                     "della Direttiva (UE) 2023/970 come recepito nel diritto nazionale,")
+                 + " le comunichiamo quanto segue.",
                  "",
                  f"**Il suo livello retributivo.** Retribuzione lorda annua {e(a['own_annual'])}; retribuzione lorda "
                  f"oraria {e(a['own_hourly'])}.",
@@ -78,10 +94,14 @@ def letter(a: dict, lang: str = "en") -> str:
                       "renderebbe riconoscibile la retribuzione di singoli colleghi, e per questo non la indichiamo "
                       "qui. Dove la legge nazionale lo prevede, le medie restano accessibili ai rappresentanti dei "
                       "lavoratori, all'ispettorato del lavoro o all'organismo per la parità, che possono valutarle "
-                      "per suo conto (articolo 12, paragrafo 3, della Direttiva)."]
+                      "per suo conto (" + ("articolo 11, comma 2, del D.lgs. 96/2026" if a["measure"] == "national"
+                                           else "articolo 12, paragrafo 3, della Direttiva") + ")."]
         lines += ["",
-                  "La retribuzione comprende la paga base e tutte le componenti complementari e variabili; la "
-                  "retribuzione oraria è calcolata sulle ore contrattuali. Può chiedere chiarimenti o dettagli "
+                  ("Gli importi sono calcolati sul livello retributivo: la paga base e le componenti fisse e "
+                   "continuative, senza premi, provvigioni e altre voci variabili (articolo 3, comma 1, lettera b), "
+                   "del D.lgs. 96/2026); la " if a["measure"] == "national" else
+                   "La retribuzione comprende la paga base e tutte le componenti complementari e variabili; la ")
+                  + "retribuzione oraria è calcolata sulle ore contrattuali. Può chiedere chiarimenti o dettagli "
                   "aggiuntivi, e ha diritto a ricevere questa risposta entro due mesi dalla richiesta "
                   f"(entro il {d(a['answer_by'])}). Nessuna clausola contrattuale le impedisce di rendere nota la "
                   "propria retribuzione per far valere la parità retributiva.",
@@ -91,8 +111,10 @@ def letter(a: dict, lang: str = "en") -> str:
                  "",
                  f"Dear colleague ({a['worker_id']}),",
                  "",
-                 "In answer to your request under Article 7 of Directive (EU) 2023/970, as transposed into national "
-                 "law, here is the information you asked for.",
+                 "In answer to your request under Article 7 of " + (
+                     "Italian Legislative Decree No. 96 of 7 May 2026," if a["measure"] == "national" else
+                     "Directive (EU) 2023/970, as transposed into national law,")
+                 + " here is the information you asked for.",
                  "",
                  f"**Your pay level.** Gross annual pay {e(a['own_annual'])}; gross hourly pay {e(a['own_hourly'])}.",
                  "",
@@ -108,10 +130,16 @@ def letter(a: dict, lang: str = "en") -> str:
                       f"In your category one sex has fewer than {MIN_CELL} workers, so an average would reveal "
                       "individual colleagues' pay, so it is not given here. Where national law provides for it, the "
                       "averages remain available to workers' representatives, the labour inspectorate or the "
-                      "equality body, who can assess them on your behalf (Article 12(3) of the Directive)."]
+                      "equality body, who can assess them on your behalf (" + (
+                          "Article 11(2) of the decree" if a["measure"] == "national"
+                          else "Article 12(3) of the Directive") + ")."]
         lines += ["",
-                  "Pay includes base pay and every complementary and variable component; hourly pay is computed on "
-                  "contractual hours. You can ask for clarification or further detail, and you are entitled to this "
+                  ("The figures are on livello retributivo: base pay and the fixed and continuing components, without "
+                   "bonuses, commission and other variable items (Article 3(1)(b) of the decree); "
+                   if a["measure"] == "national" else
+                   "Pay includes base pay and every complementary and variable component; ")
+                  + "hourly pay is computed on contractual hours. You can ask for clarification or further "
+                  "detail, and you are entitled to this "
                   f"answer within two months of your request (by {d(a['answer_by'])}). No term of your contract "
                   "prevents you from disclosing your own pay to enforce equal pay.",
                   "", "Kind regards,", "", "Human Resources"]

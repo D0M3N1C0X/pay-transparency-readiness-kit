@@ -61,13 +61,27 @@ people are paid below the minimum their own role would advertise, 56% of them wo
 
 ## Run it on a client's payroll
 
+The [browser tool](https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/) takes the payroll file all the way to a decision for every gap, in seven stations:
+
+| Station | What happens there |
+|---|---|
+| **Data** | The file is read in the page and checked in one pass: every problem at once, with its row and the fix |
+| **Results** | The seven Article 9 items, the deadlines, the comparison with Eurostat, Italy's own measure |
+| **Categories** | The 5% screen, category by category |
+| **Causes** | Each gap split into different roles, the criteria you tick (rating, seniority) and what neither explains |
+| **Remedies** | A remedy per category, its cost, and the whole assessment run again on the raised pay |
+| **Decisions** | The register: justified, put right or joint assessment, with reason, evidence, owner and deadline |
+| **Documents** | Assessment report, notice to workers, draft joint pay assessment and Article 7 replies in Word; reporting data in CSV |
+
+Work that takes weeks can be saved in a **working file**, encrypted with a password, and opened again later. The payroll is never uploaded: a content security policy, enforced by the browser, stops the page from sending data to other sites. Once opened, the tool also works offline.
+
 The browser tool reads Excel or CSV locally. Remove direct identifiers and use unique pseudonymous worker IDs before import; blank or duplicate IDs are rejected. For an actual-pay run, use the total amounts paid from 1 January
 through 31 December in the selected year and include each worker's total contractual hours for that year.
 Those fields are required; the tool does not substitute a default full-time week. The hourly calculation uses the
 worker-specific annual contractual hours mapped from the payroll file; confirm they correspond to the paid period. Average weekly hours are optional context and are not used to replace or validate the annual total.
 Annualized contract amounts are available for simulations only and are labelled as such. The role-scoring grid is exploratory; validate categories
 with HR and worker representatives, and for Italy start from the applicable CCNL classification.
-Payroll, scores and notes stay in page memory until cleared or reloaded; only the language choice is saved. The
+Payroll, scores and decisions stay in page memory until cleared or reloaded, unless you save the working file; only the language choice is remembered. The
 report labels the source generically and does not include the original filename. The downloaded workbook remains confidential company data. For the pilot, include a separate annual gross total per worker when available: the browser checks it against base pay and selected components, including non-comparable gender rows, and reports mismatches without blocking the assessment. Small worker categories stay suppressed in the category breakdown. The result is set against Eurostat's published gap, the gap inside sectors and, if you name the employer's NACE section, the gap in its sector, for any Member State ([figures from where-pay-transparency-bites](data/benchmark/SOURCES.md), pinned by checksum); then the role grid carries on to the [range builder](https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/). See the [pilot data contract](docs/pilot-data-contract.md) and [Italian pilot runbook](docs/pilot-runbook.md).
 
 For an Italian actual-pay run with supplementary pay, also import the pay-code dictionary. Use one row per pay code
@@ -78,14 +92,14 @@ unmatched likely component columns before running. After uploading payroll, the 
 with the exact numeric column headings; HR completes and confirms it locally before upload. Start from
 [the CSV template](web/template_pay_code_map.csv).
 
-<p align="center"><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><img alt="The browser tool on a full year of actual pay: the payroll, role grid and pay-code map loaded, 4,000 rows reconciled to the cent, then the Milan results and the category screen." src="site-assets/tool.webp" width="100%"></a></p>
+<p align="center"><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/"><img alt="The browser tool on the sample employer, at the Causes station: each category's gap split into different roles, criteria and the part neither explains." src="site-assets/tool.webp" width="100%"></a></p>
 
 ## What you get
 
 | Deliverable | For | What is in it |
 |---|---|---|
 | [`pay_transparency_model.xlsx`](deliverables/pay_transparency_model.xlsx) | the client team | Thirteen sheets: summary, the seven Article 9 items per employer, the Article 10 screen with space for justifications, Italy's report on livello retributivo, the justification register, the employer against Eurostat, obligations and deadlines, readiness checklist, job evaluation, payroll, settings, and a reconciliation sheet. **Every figure is a live formula, reconciled on 582 checks**: change a salary, a score or a threshold and the model recalculates. |
-| [Browser tool](https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/) | the consultant, on the client's own file | Locally reads the payroll export and optional pay-code dictionary, requires actual prior-year pay totals and worker-specific annual contractual hours for an actual-pay run, and exports an Excel assessment with the map used. Annualized contract amounts are labelled as simulation only. Data and notes stay in page memory until cleared or reloaded; the downloaded workbook remains confidential. English and Italian. |
+| [Browser tool](https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/) | the consultant, on the client's own file | Locally reads the payroll export and optional pay-code dictionary, requires actual prior-year pay totals and worker-specific annual contractual hours for an actual-pay run, and exports an Excel assessment with the map used. Annualized contract amounts are labelled as simulation only. Takes the result on to causes, remedies, decisions and Word documents, with an encrypted working file to carry on another day; downloads remain confidential. English and Italian. |
 | [`board_briefing.pptx`](deliverables/board_briefing.pptx) | the board | Eleven slides, answer first, native charts, three decisions to take. |
 | [`readiness_report.md`](reports/readiness_report.md) | HR and Legal | The written read-out: obligations, the seven items, where the gap comes from, flagged categories with their main driver and cost, how much they depend on the job evaluation weights, how far each flag can be trusted against a known ground truth, the figures again on a full year of pay with leavers and joiners, the employer against Eurostat's national and sector figures, Italy's narrower measure, a 90-day plan. |
 | [`justification_register.csv`](reports/justification_register.csv) | HR, Reward and Legal | One row per flagged category: what drives the gap, the evidence it needs, who owns it, the review date and the deadline, how solid the flag is. Status and decision left for the employer. |
@@ -137,7 +151,7 @@ The full reasoning is in [docs/method.md](docs/method.md); how an engagement run
 
 | | |
 |---|---|
-| **Three engines, one answer** | pandas, the Excel model's live formulas (reconciled on 582 checks, recalculated by LibreOffice in CI) and the browser tool (checked against pandas on 5,009 values) |
+| **Three engines, one answer** | pandas, the Excel model's live formulas (reconciled on 582 checks, recalculated by LibreOffice in CI) and the browser tool (checked against pandas on 11,213 values) |
 | **Every legal statement sourced** | a [verification register](docs/verification.md) with the source, its status and the date each one was read |
 | **Reproducible** | one command rebuilds every output; CI fails if a rebuilt file differs from the committed one |
 | **Documented like a deliverable** | a [catalogue](docs/catalogue.md) of the reporting items, a [data dictionary](data/README.md) kept complete by a test, an [architecture](docs/architecture.md) note, a [roadmap](docs/roadmap.md) and a [changelog](CHANGELOG.md) |
@@ -167,6 +181,8 @@ pip install -r requirements-dev.txt
 pytest                       # includes a sample workbook recalculated in pure Python
 ruff check .
 node tests/js/check_engine.mjs   # the browser engine against pandas
+node tests/js/check_analysis.mjs
+node tests/js/check_modules.mjs
 ```
 
 The reconciliation check, the LibreOffice recalculation and the byte-stable workbook come from

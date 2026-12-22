@@ -46,7 +46,8 @@ def main() -> None:
     print("catalogue -> docs/catalogue.md")
     build_web.write_inputs()
     build_web.write_benchmark()
-    print(f"tool -> web/inputs.json; {build_web.write_vectors()} cases for the JavaScript check")
+    print(f"tool -> web/inputs.json; {build_web.write_vectors()} + {build_web.write_analysis_vectors()} "
+          "cases for the JavaScript checks")
     print(f"done in {time.perf_counter() - start:.1f}s")
 
 

@@ -71,6 +71,17 @@ SIZE_BANDS = [  # (minimum workers, label, frequency, first deadline)
     (0, "Fewer than 100", "Voluntary, unless national law requires it", None),
 ]
 
+# Where national law draws its own bands. Spain: from 50 workers, not 100 (RD 902/2020 art. 11(3) and transitional
+# provision 2 as amended by Real Decreto-ley 39/2026; docs/verification.md N09).
+NATIONAL_SIZE_BANDS = {
+    "ES": [
+        (250, "250 or more", "Every year", date(2027, 6, 7)),
+        (150, "150 to 249", "Every three years", date(2027, 6, 7)),
+        (50, "50 to 149", "Every three years", date(2031, 6, 7)),
+        (0, "Fewer than 50", "Voluntary, unless national law requires it", None),
+    ],
+}
+
 # Gender-neutral job evaluation (Article 4(4)): the four criteria the Directive names.
 FACTORS = ["skills", "effort", "responsibility", "working_conditions"]
 # Whole-number weights that sum to 100, so points are exact integers in Python and Excel
