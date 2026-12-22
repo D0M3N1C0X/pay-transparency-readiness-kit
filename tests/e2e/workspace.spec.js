@@ -188,3 +188,16 @@ test("nothing overflows sideways on a phone, in both languages", async ({ page }
     }
   }
 });
+
+test("a click made while the page is still loading its settings waits instead of being lost", async ({ page }) => {
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route("**/inputs.json", async (route) => { await held; await route.continue(); });
+  await page.goto("/index.html?lang=en");
+  for (const id of ["esempio", "apri", "file-paghe", "file-griglia", "file-codici"]) await expect(page.locator(`#${id}`)).toBeDisabled();
+  release();
+  await expect(page.locator("#file-paghe")).toBeEnabled();
+  await expect(page.locator("#esempio")).toBeEnabled();
+  await page.locator("#file-paghe").setInputFiles("data/payroll_extract.csv");
+  await expect(page.locator("#nome-paghe")).toContainText("payroll_extract.csv");
+});

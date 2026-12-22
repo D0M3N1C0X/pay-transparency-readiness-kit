@@ -1301,6 +1301,8 @@ i18n.apply();
 aggiornaBaseDatiUI();
 vai("dati", false);
 pronto();
+// Until the settings are loaded nothing here listens, so these start disabled in the page
+document.querySelectorAll("[data-wait]").forEach((x) => { x.disabled = false; });
 i18n.onChange(() => {
   opzioni();
   if (files.paghe) { disegnaMappa(false); disegnaGeneri(); disegnaComponenti(numeriche.filter((h) => !Object.values(mapping).includes(h))); categorie(); }

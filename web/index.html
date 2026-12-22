@@ -19,7 +19,7 @@
     <input id="azienda" autocomplete="off" maxlength="80" data-i18n-attr="aria-label:wCompany;placeholder:wCompanyPh" aria-label="Company name" placeholder="Company name (optional)">
     <div class="bar-act">
       <span class="saved" id="stato-salvataggio" role="status"></span>
-      <button type="button" class="s-btn is-small" id="apri" data-i18n="wOpen">Open</button>
+      <button type="button" class="s-btn is-small" id="apri" disabled data-wait data-i18n="wOpen">Open</button>
       <button type="button" class="s-btn is-small" id="salva" disabled data-i18n="wSave">Save</button>
       <input type="file" id="file-lavoro" accept=".ptcase,application/json" hidden>
       <button type="button" class="s-btn is-small is-quiet" id="pulisci" data-i18n="pulisci">Clear files and working data</button>
@@ -60,19 +60,19 @@
     <p class="s-sub" data-i18n="step1sub">Excel (.xlsx) or CSV, one row per worker, with annual pay.</p>
     <div class="s-drops">
       <label class="s-drop" id="drop-paghe">
-        <input type="file" id="file-paghe" accept=".xlsx,.csv,text/csv">
+        <input type="file" id="file-paghe" disabled data-wait accept=".xlsx,.csv,text/csv">
         <strong data-i18n="dropPaghe">Payroll extract</strong>
         <span data-i18n="dropPagheSub">Required · drag it here or tap to choose it</span>
         <span class="file" id="nome-paghe"></span>
       </label>
       <label class="s-drop" id="drop-griglia">
-        <input type="file" id="file-griglia" accept=".xlsx,.csv,text/csv">
+        <input type="file" id="file-griglia" disabled data-wait accept=".xlsx,.csv,text/csv">
         <strong data-i18n="dropGriglia">Job evaluation grid</strong>
         <span data-i18n="dropGrigliaSub">Optional · roles scored on skills, effort, responsibility and working conditions</span>
         <span class="file" id="nome-griglia"></span>
       </label>
       <label class="s-drop" id="drop-codici">
-        <input type="file" id="file-codici" accept=".xlsx,.csv,text/csv">
+        <input type="file" id="file-codici" disabled data-wait accept=".xlsx,.csv,text/csv">
         <strong data-i18n="dropCodici">Pay-code dictionary</strong>
         <span data-i18n="dropCodiciSub">Optional except for Italian actual-pay runs with pay components.</span>
         <span class="file" id="nome-codici"></span>
@@ -84,7 +84,7 @@
       <span class="s-why" id="pay-code-draft-hint"></span>
     </div>
     <div class="s-actions">
-      <button type="button" class="s-btn" id="esempio" data-i18n="esempio">Try it with the sample employer</button>
+      <button type="button" class="s-btn" id="esempio" disabled data-wait data-i18n="esempio">Try it with the sample employer</button>
       <span class="s-why"><span data-i18n="modelli">Templates:</span>
         <a href="template_payroll.csv" download data-i18n="modelloPaghe">payroll</a> ·
         <a href="template_job_evaluation.csv" download data-i18n="modelloGriglia">job evaluation</a> ·
