@@ -217,14 +217,24 @@ export function sex(v) {
   return WOMEN.has(s) ? "F" : MEN.has(s) ? "M" : null;
 }
 
+// Nothing was paid: an empty cell, or the dash Excel's accounting format shows for zero.
+export const blank = (v) => /^\s*[-–—−]?\s*$/.test(String(v ?? ""));
+
+// A figure from a file that writes 1.234,56. One column can still use the point (37.5 hours, 0.5 FTE): a point is the
+// decimal mark when it follows a comma, or when what comes after it cannot be a group of thousands.
+function fromComma(t) {
+  const point = t.includes(",") ? t.lastIndexOf(".") > t.lastIndexOf(",") : /^-?\d+\.\d+$/.test(t) && !/^-?[1-9]\d{0,2}\.\d{3}$/.test(t);
+  return point ? t.replace(/,/g, "") : t.replace(/\./g, "").replace(",", ".");
+}
+
 export function number(v, decimalComma) {
   if (typeof v === "number") {
     if (!Number.isFinite(v)) throw new Error('not a number: "' + v + '"');
     return v;
   }
   let t = String(v ?? "").replace(/[\s€$£%]|zł|PLN|EUR/gi, "");
-  if (t === "") return 0;
-  if (decimalComma) t = t.replace(/\./g, "").replace(",", ".");
+  if (blank(t)) return 0;
+  if (decimalComma) t = fromComma(t);
   else if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, "");
   const n = Number(t);
   if (!Number.isFinite(n)) throw new Error('not a number: "' + v + '"');

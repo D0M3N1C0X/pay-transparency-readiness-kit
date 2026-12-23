@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import { checkPayroll } from "../../web/checks.js";
 import { lock, unlock, MIN_PASSWORD } from "../../web/workfile.js";
+import { decodeText, parseCsv, readTable } from "../../web/design/table.js";
+import { writeXlsx } from "../../web/design/xlsx.js";
 import { writeDocx, toHtml } from "../../web/docx.js";
 
 // ---- the check of the file
@@ -27,6 +29,27 @@ assert.ok(codes(clean.map((r) => ({ ...r, hours: "40" }))).hoursAreWeekly);
 assert.ok(codes(clean.map((r) => ({ ...r, base: "2300" }))).payLooksMonthly);
 const personal = checkPayroll({ headers, rows: clean.map((r) => ({ ...r, email: "a@b.eu" })), decimalComma: false }, how());
 assert.deepEqual(personal.map((x) => [x.code, x.detail]), [["personal", "email"]]);
+
+assert.equal(codes([...clean, good(10, { base: "-" })]).noPay?.count, 1, "a dash is not a base pay");
+assert.equal(codes([...clean, good(10, { bonus: "-" })]).componentText, undefined, "a dash is no bonus");
+
+// ---- files the way other software writes them
+const fields = [{ key: "id" }, { key: "sex" }, { key: "base", aliases: ["indennità"] }];
+const bytes = (s, enc = "utf8") => new Uint8Array(Buffer.from(s, enc));
+assert.equal(decodeText(bytes("Qualità", "latin1")), "Qualità", "Excel's own encoding");
+assert.equal(decodeText(bytes("Qualità")), "Qualità");
+assert.equal(decodeText(new Uint8Array([0x57, 0x79, 0x70, 0xb3, 0x61, 0x74, 0x61])), "Wypłata", "Polish Excel");
+assert.equal(decodeText(new Uint8Array([0xff, 0xfe, ...Buffer.from("à;b", "utf16le")])).replace("\uFEFF", ""), "à;b");
+for (const sep of [",", ";", "\t"]) {
+  const x = parseCsv(["Paghe 2026, sede di Milano", "", ["id", "sex", "base"].join(sep), "", ["W1", "F", "30000"].join(sep), "", ["W2", "M", "31000"].join(sep)].join("\r\n"), fields);
+  assert.deepEqual([x.headers, x.rows.length, x.lines], [["id", "sex", "base"], 2, [5, 7]], `title, blank lines and separator ${JSON.stringify(sep)}`);
+}
+const decimals = parseCsv("id;a;b;c\nW1;1,5;2,5;3,5\nW2;1,5;2,5;3,5\n", [{ key: "id" }]);
+assert.deepEqual([decimals.headers.length, decimals.decimalComma], [4, true], "decimal commas are not separators");
+const book = writeXlsx([{ name: "P", rows: [["Paghe"], [], ["id", "sex", "base"], ["W1", "F", "30.000,50"], [], ["W2", "M", 31000.5]] }]);
+const sheet = await readTable({ name: "p.xlsx", arrayBuffer: async () => book.buffer.slice(book.byteOffset, book.byteOffset + book.byteLength) }, { fields });
+assert.deepEqual([sheet.decimalComma, sheet.lines, sheet.rows[1].base], [true, [4, 6], 31000.5], "figures typed as text, lines as Excel shows them");
+assert.deepEqual(checkPayroll({ ...sheet, headers, rows: [good(0, { base: "" }), good(1)], decimalComma: false }, how())[0].rows, [4], "the check names the line of the file");
 
 // ---- the working file
 const state = { files: { paghe: { rows: [{ id: "W1", base: "30000" }] } }, note: "è già → deciso" }, password = "correct horse";

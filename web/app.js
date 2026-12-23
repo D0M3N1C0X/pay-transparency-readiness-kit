@@ -1,7 +1,7 @@
 // The browser tool's page: payroll in, columns matched, roles scored, assessment run, results shown and downloaded.
 // The calculations are in engine.js, verified against pandas on every change; this file only moves data between the
 // user and them. Payroll and role files are read in-page; static settings and sample files are same-origin resources.
-import { evaluate, derive, byEntity, national, screen, obligations, categoryOrder, sex, number, points, bandFor } from "./engine.js";
+import { evaluate, derive, byEntity, national, screen, obligations, categoryOrder, sex, number, blank, points, bandFor } from "./engine.js";
 import { createI18n } from "./design/i18n.js";
 import { readTable, parseCsv, matchColumns, applyMapping, savedMapping, rememberMapping, clearMappings, download, normalise } from "./design/table.js";
 import { writeXlsx } from "./design/xlsx.js";
@@ -63,6 +63,9 @@ const GRIGLIA = [["role", true, ["ruolo", "mansione", "job title", "position"]],
   ["effort", true, ["impegno", "sforzo"]], ["responsibility", true, ["responsabilita", "responsibilities"]],
   ["working_conditions", true, ["condizioni di lavoro", "conditions", "condizioni"]]].map(([key, required, aliases]) => ({ key, required, aliases }));
 const COMPONENTE = /bonus|commission|allowance|premi|provvigion|indennit|incentiv|variab|zulage|pramie|prowizj|dodat|comision|complement|overtime|straordinar|benefit/;
+// Overtime hours and bonus rates are figures, not money
+const NON_PAGA = /(^|_)(ore|hours?|hrs|stunden|horas|godziny|percent\w*|pct|perc|rate|aliquota|giorni|days|date|data)(_|$)/;
+const paga = (h) => COMPONENTE.test(normalise(h)) && !NON_PAGA.test(normalise(h)) && !String(h).includes("%");
 // A first guess at the components paid by a general rule (Italy's livello retributivo); the user corrects it.
 const FISSA = /allowance|indennit|zulage|dodat|superminim|maggioraz|plus/;
 const VARIABILE = /bonus|premi|commission|provvigion|incentiv|variab|pramie|prowizj|comision|overtime|straordinar|una.?tantum|one.?off/;
@@ -109,7 +112,7 @@ function parsePayCodeMap(table, payroll) {
   if (missing.length) throw new Error(t("payCodeSchema"));
   const items = [];
   for (let i = 0; i < table.rows.length; i++) {
-    const row = table.rows[i], line = i + 2;
+    const row = table.rows[i], line = table.lines?.[i] ?? i + 2;
     const pay_code = String(row[fields.pay_code] ?? "").trim();
     const column_header = String(row[fields.column_header] ?? "").trim();
     const description = String(row[fields.description] ?? "").trim();
@@ -308,10 +311,12 @@ function colonne() {
   mapping = m.mapping;
   mappatureAmbigue = m.ambiguous;
   const usate = new Set(Object.values(mapping));
-  numeriche = f.headers.filter((h) => !usate.has(h) && f.rows.slice(0, 50).every((r) => {
-    try { number(r[h], f.decimalComma); return true; } catch { return false; }
-  }));
-  componenti = new Set(numeriche.filter((h) => COMPONENTE.test(normalise(h))));
+  const cifra = (v) => { try { number(v, f.decimalComma); return true; } catch { return false; } };
+  // a column named like pay stays in the list with a note among its figures ("n/a"): the check of the file then names
+  // the rows, instead of the column being left out in silence
+  numeriche = f.headers.filter((h) => !usate.has(h) && (f.rows.slice(0, 50).every((r) => cifra(r[h]))
+    || (paga(h) && f.rows.some((r) => !blank(r[h]) && cifra(r[h])))));
+  componenti = new Set(numeriche.filter(paga));
   fisse = new Set([...componenti].filter((h) => FISSA.test(normalise(h)) && !VARIABILE.test(normalise(h))));
   if (files.codici) applicaMappaCodici();
   $("passo-colonne").style.display = "block";
@@ -533,7 +538,7 @@ const PAESI = { it: "IT", ita: "IT", italy: "IT", italia: "IT", pl: "PL", pol: "
 function paese(v) {
   const s = String(v ?? "").trim();
   const n = normalise(s);
-  return PAESI[n] || PAESI[n.split("_")[0]] || s || $("paese").value;
+  return PAESI[n] || PAESI[n.split("_")[0]] || (/^[a-z]{2}$/i.test(s) ? s.toUpperCase() : s) || $("paese").value;
 }
 function italiaPresente() {
   const f = files.paghe;
@@ -575,7 +580,7 @@ function aggiornaStatoPayCode() {
   const errors = erroriPayCode();
   if (files.codici) {
     const mapped = new Set(files.codici.items.map((x) => x.column_header));
-    const candidates = numeriche.filter((h) => COMPONENTE.test(normalise(h)) && !mapped.has(h)).length;
+    const candidates = numeriche.filter((h) => paga(h) && !mapped.has(h)).length;
     el.textContent = errors[0] || [t("payCodeLoaded", { n: files.codici.items.length }),
       candidates ? t("payCodeCandidates", { n: candidates }) : ""].filter(Boolean).join(" ");
   } else el.textContent = errors[0] || t("payCodeOptional");
@@ -644,8 +649,7 @@ function calcolaRiconciliazione(f, cols, basis, roles, smallCategoryKeys = new S
       continue;
     }
     try {
-      const baseText = String(raw[mapping.base_pay] ?? "").trim();
-      if (!baseText) throw new Error("base pay missing");
+      if (blank(raw[mapping.base_pay])) throw new Error("base pay missing");
       const total = number(raw[mapping.payroll_total], f.decimalComma);
       const base = number(raw[mapping.base_pay], f.decimalComma);
       const expected = base + cols.reduce((sum, column) => sum + number(raw[column], f.decimalComma), 0);
@@ -736,7 +740,7 @@ function calcola() {
     const rows = [];
     const workerIds = new Set(), settimana = [];
     f.rows.forEach((raw, i) => {
-      const err = (e) => { throw new Error(t("eRiga", { r: i + 2, e })); };
+      const err = (e) => { throw new Error(t("eRiga", { r: f.lines?.[i] ?? i + 2, e })); };
       const workerId = String(raw[mapping.worker_id] ?? "").trim();
       if (!workerId) err(t("eWorkerId"));
       if (workerIds.has(workerId)) err(t("eWorkerIdDuplicate"));
@@ -751,7 +755,7 @@ function calcola() {
         altri[c] = (altri[c] || 0) + 1;
         return;
       }
-      if (String(raw[mapping.base_pay] ?? "").trim() === "") err(t("ePaga"));
+      if (blank(raw[mapping.base_pay])) err(t("ePaga"));
       let hours = ore;
       if (mapping.annual_hours) {
         // derive() accepts weekly hours and multiplies by weeks_per_year; convert annual hours back to its input convention.

@@ -1,9 +1,9 @@
-// strumenti-design 1.1.1 · table.js
+// strumenti-design 1.1.1 · table.js, extended here: text encodings, a title above the columns, the lines of the file
 // Turns a file the user picked (CSV or Excel) into rows of objects, and matches its columns to the ones a tool
 // needs. Everything runs in the page: the file is read with the browser's own File API and never uploaded.
 //
-//   readTable(file)                       -> { headers, rows, decimalComma, sheet }
-//   parseCsv(text)                        -> { headers, rows, decimalComma }
+//   readTable(file, { fields })           -> { headers, rows, lines, decimalComma, sheet }
+//   parseCsv(text, fields)                -> { headers, rows, lines, decimalComma }   lines: each row's line in the file
 //   matchColumns(headers, fields, saved)  -> { mapping, missing }
 //   rememberMapping(key, headers, mapping) / savedMapping(key, headers); choices stay in memory only
 
@@ -56,11 +56,43 @@ function candidateForSheet(sheet, fields) {
   return best;
 }
 
-export function parseCsv(text) {
+// The bytes of a text file as text. Excel saves "CSV" in the computer's own encoding, not in UTF-8: read as UTF-8 the
+// accents are lost, and with them the headers and roles that carry one.
+export function decodeText(buffer) {
+  const b = new Uint8Array(buffer);
+  if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder("utf-16le").decode(b);
+  if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder("utf-16be").decode(b);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch { /* not UTF-8 */ }
+  const western = new TextDecoder("windows-1252").decode(b);
+  // in Polish text read as Western, ą ł ż turn into ¹ ³ ¿ inside words
+  return /\p{L}[¹³¿]\p{L}/u.test(western) ? new TextDecoder("windows-1250").decode(b) : western;
+}
+
+// The separator that finds the most known columns in the first lines; when none is known, the first line decides.
+function separator(text, fields) {
+  const first = text.split(/\r?\n/, 1)[0], count = (c) => first.split(c).length - 1;
+  const guess = [",", ";", "\t"].reduce((a, c) => (count(c) > count(a) ? c : a));
+  if (!fields?.length) return guess;
+  const head = text.split(/\r?\n/, 30).join("\n");
+  const found = (c) => Math.max(0, ...records(head, c).map((r) => recognizedFields(r, fields)));
+  return [",", ";", "\t"].reduce((a, c) => (found(c) > found(a) ? c : a), guess);
+}
+
+export function parseCsv(text, fields) {
   text = text.replace(/^﻿/, "");
-  const first = text.split(/\r?\n/, 1)[0];
-  const sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ";" : ",";
-  const records = [];
+  const sep = separator(text, fields), all = records(text, sep);
+  const filled = all.map((r, i) => [r, i + 1]).filter(([r]) => r.some((v) => v !== ""));
+  // a title can stand above the columns: the header is the line that names the most of them
+  const best = fields?.length ? candidateForSheet({ rows: filled.map(([r]) => r) }, fields) : null;
+  const [head, ...body] = filled.slice(best?.recognized ? best.headerIndex : 0);
+  const headers = (head?.[0] || []).map((h) => h.trim());
+  assertHeaders(headers, body.map(([r]) => r));
+  const rows = body.map(([r]) => Object.fromEntries(headers.map((h, i) => [h, (r[i] ?? "").trim()])));
+  return { headers, rows, lines: body.map(([, line]) => line), decimalComma: decimalMark(rows, sep === ";") };
+}
+
+function records(text, sep) {
+  const out = [];
   let row = [], field = "", quoted = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
@@ -73,16 +105,13 @@ export function parseCsv(text) {
     else if (ch === "\n" || ch === "\r") {
       if (ch === "\r" && text[i + 1] === "\n") i++;
       row.push(field); field = "";
-      if (row.some((v) => v !== "")) records.push(row);
+      out.push(row);
       row = [];
     } else field += ch;
   }
   row.push(field);
-  if (row.some((v) => v !== "")) records.push(row);
-  const headers = (records.shift() || []).map((h) => h.trim());
-  assertHeaders(headers, records);
-  const rows = records.map((r) => Object.fromEntries(headers.map((h, i) => [h, (r[i] ?? "").trim()])));
-  return { headers, rows, decimalComma: decimalMark(rows, sep === ";") };
+  out.push(row);
+  return out;
 }
 
 // Is the decimal mark a comma? Read it from the numbers themselves: a semicolon file can still write 1539.70,
@@ -148,14 +177,17 @@ export async function readTable(file, { sheet, fields } = {}) {
       }
     }
 
-    const body = chosen.sheet.rows.slice(chosen.headerIndex + 1)
-      .filter((row) => row.some((value) => value !== "" && value !== null && value !== undefined));
+    const numbered = chosen.sheet.rows.map((row, index) => [row, index + 1]).slice(chosen.headerIndex + 1)
+      .filter(([row]) => row.some((value) => value !== "" && value !== null && value !== undefined));
+    const body = numbered.map(([row]) => row);
     assertHeaders(chosen.headers, body);
     const rows = body.map((row) => Object.fromEntries(chosen.headers.map((header, index) => [header, row[index] ?? ""])));
-    return { headers: chosen.headers, rows, decimalComma: false, sheet: chosen.sheet.name, sheets: sheets.map((item) => item.name) };
+    // figures stored as text keep the mark they were typed with; real numbers need no reading
+    const typed = rows.map((row) => Object.fromEntries(Object.entries(row).filter(([, value]) => typeof value === "string")));
+    return { headers: chosen.headers, rows, lines: numbered.map(([, line]) => line), decimalComma: decimalMark(typed, false), sheet: chosen.sheet.name, sheets: sheets.map((item) => item.name) };
   }
   if (name.endsWith(".xls")) throw new Error("old .xls format: save the file as .xlsx or CSV");
-  return { ...parseCsv(await file.text()), sheet: null, sheets: [] };
+  return { ...parseCsv(decodeText(await file.arrayBuffer()), fields), sheet: null, sheets: [] };
 }
 
 // fields: [{ key, required, aliases: [...] }]. A header matches a field when its normalised form equals the key or

@@ -3,7 +3,7 @@
 // a time. Pure functions: no page, no network, no text (the page translates each code).
 //
 //   checkPayroll(file, how) -> [{ code, level: "stop" | "look", count, rows: [line numbers], detail }]
-import { number } from "./engine.js";
+import { number, blank } from "./engine.js";
 
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b), k = s.length >> 1; return s.length ? (s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2) : NaN; };
 const plain = (h) => String(h).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -32,7 +32,7 @@ export function checkPayroll(file, how) {
 
   const ids = new Map(), good = [], weekly = [], annual = [];
   file.rows.forEach((row, i) => {
-    const line = i + 2;
+    const line = file.lines?.[i] ?? i + 2;
     const id = String(row[mapping.worker_id] ?? "").trim();
     if (!id) add("noId", "stop", line);
     else if (ids.has(id)) add("doubleId", "stop", line);
@@ -57,8 +57,8 @@ export function checkPayroll(file, how) {
     if (hours > 0) weekly.push(hours);
     if (!compared) return;
 
-    const text = String(row[mapping.base_pay] ?? "").trim(), base = read(row, mapping.base_pay);
-    if (text === "") add("noPay", "stop", line);
+    const base = read(row, mapping.base_pay);
+    if (blank(row[mapping.base_pay])) add("noPay", "stop", line);
     else if (Number.isNaN(base)) add("payText", "stop", line);
     else if (base === 0) add("zeroPay", "look", line);
     else if (base < 0) add("negative", "look", line, mapping.base_pay);
