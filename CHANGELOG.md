@@ -3,6 +3,23 @@
 What changed in each release. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). What comes next is
 in [docs/roadmap.md](docs/roadmap.md).
 
+## [2.0.1] - 2026-12-23
+
+### Fixed
+
+Payroll files written the way other software writes them. The sample's 3,443 workers, rewritten in eleven other formats, now
+give the same figures in the browser tool. Before:
+
+- **A bonus column with a dash for "nothing"** was left out without a word: the sample's Italian gap read 17.9% instead of 19.7%.
+  A dash now counts as an empty cell, and a pay column with a note in it stays in the list, so the check names the rows.
+- **Hours written 37.5 in a file with decimal commas** were read as 375, and an FTE of 0.5 as 5%.
+- **Overtime hours and bonus percentages** started ticked as pay.
+- **"fr" and "FR"** were two employers.
+- **CSV saved by Excel in the computer's own encoding** lost its accents, and with them the roles that carry one.
+- **A title above the columns** of a CSV and tab-separated files were not read; figures stored as text in an
+  Excel file, such as "30.000,50", were refused.
+- **Row numbers** in the check of the file were wrong under a title or after an empty row.
+
 ## [2.0.0] - 2026-12-22
 
 ### Added
@@ -211,6 +228,7 @@ After an independent review of v1.3.0:
 First complete release: Article 9 reporting items, the Article 10 screen, a live Excel model reconciled with
 pandas on 460 checks, a board briefing, a written report and a verification register.
 
+[2.0.1]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v2.0.1
 [2.0.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v2.0.0
 [1.4.0]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.4.0
 [1.2.1]: https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/releases/tag/v1.2.1

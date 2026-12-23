@@ -74,7 +74,9 @@ expect(hourlyGap.remedy_basis === "hourly" && hourlyGap.remedy_cost > 0,
 for (const [v, s] of [["F", "F"], ["donna", "F"], ["Kobieta", "F"], ["M", "M"], ["Uomo", "M"], ["Mężczyzna", "M"], ["X", null], ["", null],
   ["d", null], ["h", null], ["Mujeres", "F"], ["Hombres", "M"], ["Frauen", "F"]])
   expect(sex(v) === s, `sex(${v}) = ${sex(v)}`);
-for (const [v, comma, n] of [["1.234,50", true, 1234.5], ["1,234.50", false, 1234.5], ["€ 32 000", false, 32000], ["", false, 0], [41000, false, 41000]])
+for (const [v, comma, n] of [["1.234,50", true, 1234.5], ["1,234.50", false, 1234.5], ["€ 32 000", false, 32000], ["", false, 0], [41000, false, 41000],
+  ["37.5", true, 37.5], ["0.5", true, 0.5], ["30000.50", true, 30000.5], ["1,234.50", true, 1234.5], ["30.000", true, 30000], ["1.234.567", true, 1234567], ["0,125", true, 0.125],
+  ["-", false, 0], [" – ", true, 0], ["-1.234,5", true, -1234.5]])
   expect(number(v, comma) === n, `number(${v}) = ${number(v, comma)}`);
 expect(obligations([{ country: "IT" }], ["IT"], V.cfg, { IT: 150 })[0].band === 1, "size band counts everyone");
 expect(number("80%", false) === 80, "number strips the percent sign");
