@@ -73,7 +73,7 @@ The [browser tool](https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/to
 | **Decisions** | The register: justified, put right or joint assessment, with reason, evidence, owner and deadline |
 | **Documents** | Assessment report, notice to workers, draft joint pay assessment and Article 7 replies in Word; reporting data in CSV |
 
-Work that takes weeks can be saved in a **working file**, encrypted with a password, and opened again later. The payroll is never uploaded: a content security policy, enforced by the browser, stops the page from sending data to other sites. Once opened, the tool also works offline.
+Work that takes weeks can be saved in a **working file**, encrypted with a password, and opened again later. The payroll is never uploaded: a content security policy, enforced by the browser, stops the page from sending data to other sites. Once opened, the tool also works offline. The staff list can be [loaded once](https://d0m3n1c0x.github.io/staff/) for every HR tool: it waits on the device, locked with a password.
 
 The browser tool reads Excel or CSV locally. Remove direct identifiers and use unique pseudonymous worker IDs before import; blank or duplicate IDs are rejected. For an actual-pay run, use the total amounts paid from 1 January
 through 31 December in the selected year and include each worker's total contractual hours for that year.

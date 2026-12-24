@@ -10,6 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="design/strumenti.css">
+<link rel="stylesheet" href="shelf/shelf.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -52,7 +53,7 @@
   <div class="s-privacy" role="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
     <div><span data-i18n="wPrivacy">Your payroll never leaves this page. It is read inside your browser, and a browser rule stops the page from sending data to other sites. Use pseudonymous worker IDs and leave names out.</span>
-      <details><summary data-i18n="wPrivacyMore">How it works</summary><p data-i18n="wPrivacyDetail">The page carries a security policy, enforced by your browser, that allows requests only to the site it came from, and it uses those only to read its own files. Nothing is kept when you close it: only the language is remembered. To carry on another day, save the working file: it stays on your computer, encrypted with your password. Everything you download is confidential company data.</p></details></div>
+      <details><summary data-i18n="wPrivacyMore">How it works</summary><p data-i18n="wPrivacyDetail">The page carries a security policy, enforced by your browser, that allows requests only to the site it came from, and it uses those only to read its own files. When you close it, the browser remembers only the language and a copy of the page itself, so that it also works without internet, unless you choose to keep the staff list for the other HR tools: then it stays in this browser, encrypted with your password, until you delete it or 90 days pass. To carry on another day, save the working file: it stays on your computer, encrypted with your password. Everything you download is confidential company data.</p></details></div>
   </div>
 
   <section class="s-card" aria-labelledby="h-file">
@@ -91,6 +92,7 @@
         <a href="template_pay_code_map.csv" download data-i18n="modelloCodici">pay-code map</a> ·
         <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit/blob/main/docs/pilot-runbook.md" target="_blank" rel="noreferrer" data-i18n="pilotRunbook" data-i18n-attr="href:pilotHref">Italian pilot runbook</a></span>
     </div>
+    <div id="shelf"></div>
   </section>
 
   <section class="s-card" id="passo-colonne" aria-labelledby="h-colonne">

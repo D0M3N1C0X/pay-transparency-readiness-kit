@@ -3,6 +3,13 @@
 What changed in each release. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). What comes next is
 in [docs/roadmap.md](docs/roadmap.md).
 
+## [Unreleased]
+
+### Added
+
+- **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
+  with a password, and the budget, workforce plan and pay gap tools find it. It is deleted after 90 days.
+
 ## [2.0.1] - 2026-12-23
 
 ### Fixed
