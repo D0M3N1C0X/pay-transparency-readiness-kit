@@ -13,6 +13,8 @@ import { criteriaColumns, causes } from "./ws/causes.js";
 import { remedies } from "./ws/remedies.js";
 import { decisions } from "./ws/decisions.js";
 import { documents } from "./ws/documents.js";
+import { FIELDS as COMUNI, columns, isPolish, view } from "./shelf/shelf.js";
+import { shelfStrip } from "./shelf/strip.js";
 
 const UI = { en: { ...TOOL.en, ...WORKSPACE.en }, it: { ...TOOL.it, ...WORKSPACE.it } };
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -303,6 +305,46 @@ $("esempio").addEventListener("click", async () => {
   calcola();
 });
 
+// ---- the staff list kept on this device for all the HR tools ------------------------------------------------
+// Other names for the same columns: here pay is what is paid, and a level stands in for the category when there is none.
+const NOMI = { worker_id: "employee_id", gender: "gender", base_pay: "base_salary", role: "role", country: "country", weekly_hours: "weekly_hours", fte: "fte" };
+const scaffale = shelfStrip({ at: $("shelf"), i18n,
+  // amounts paid in a past year are not the contract pay the other tools need, so that file is not offered
+  current: () => {
+    const f = files.paghe;
+    if (!f || (!esempio && $("base-dati").value === "actual")) return null;
+    const m = Object.fromEntries(Object.entries(NOMI).map(([k, c]) => [c, mapping[k] || ""]).filter(([c, h]) => h || !["role", "country"].includes(c)));
+    if (mapping.category && !columns(f, m).find((c) => c.header === mapping.category)?.key) m.category = mapping.category;
+    return { table: f, name: f.name, company: caso.azienda.nome, sample: esempio, mapping: m, extra: [...componenti],
+      answers: { multiplier: PERIODI[$("periodo").value], paid: true, country: $("paese").value, pln: $("valuta").value === "PLN" } };
+  },
+  use: (list) => {
+    if (perderebbe() && !esempio && !confirm(t("wLose"))) return false;
+    const m = list.mapping, a = list.answers, solo = a.pln && (m.country ? list.table.rows.every((r) => isPolish(r[m.country])) : a.country === "PL");
+    const v = view(list, { keys: COMUNI.map((f) => f.key).filter((k) => !["birth_date", "age", "exit_date", "contract_end"].includes(k)), paid: true, euro: !solo });
+    svuota();
+    files.paghe = { name: v.name, ...v.table };
+    const scelte = Object.fromEntries(CAMPI.map(({ key }) => [key, v.mapping[NOMI[key]] || ""]));
+    scelte.category = v.mapping.category || v.mapping.level || "";
+    rememberMapping("pt", files.paghe.headers, scelte);
+    $("azienda").value = caso.azienda.nome = v.company || "";
+    $("base-dati").value = "annualized";
+    $("anno-paghe").value = Math.min(new Date().getFullYear(), Number(v.answers.snapshot.slice(0, 4)));
+    $("periodo").value = Object.keys(PERIODI).find((k) => PERIODI[k] === v.answers.multiplier) || "pAnnuale";
+    $("paese").value = v.answers.country;
+    $("valuta").value = solo ? "PLN" : "EUR";
+    aggiornaBaseDatiUI();
+    document.querySelector('input[name="fonte"][value="file"]').checked = true;
+    $("nome-paghe").textContent = `${v.name} · ${v.table.rows.length}`;
+    $("drop-paghe").classList.add("is-done");
+    colonne();
+    if (v.mapping.bonus && numeriche.includes(v.mapping.bonus)) { componenti.add(v.mapping.bonus); disegnaComponenti(numeriche); }
+    segna();
+    messaggio("");
+    pronto();
+    $("passo-colonne").scrollIntoView({ block: "start", behavior: "smooth" });
+  } });
+
 // ---- columns ------------------------------------------------------------------------------------------------
 function colonne() {
   const f = files.paghe;
@@ -486,6 +528,7 @@ function pronto() {
   $("esegui").disabled = !(f && yearOk && !mancanti().length && (mapping.role || mapping.category)
     && (fonte() === "file" || ruoli().every(([r]) => valutato(r))) && !payCodeErrors.length && !unresolvedPayrollTotal);
   $("salva").disabled = !f;
+  scaffale.refresh();
   controlla();
 }
 
