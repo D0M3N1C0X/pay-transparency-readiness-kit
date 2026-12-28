@@ -6,6 +6,7 @@ import { createI18n } from "./design/i18n.js";
 import { readTable, parseCsv, matchColumns, applyMapping, savedMapping, rememberMapping, clearMappings, download, normalise } from "./design/table.js";
 import { country, genders } from "./design/values.js";
 import { writeXlsx } from "./design/xlsx.js";
+import { KEYS, isPay, numeric } from "./summary.js";
 import { UI as TOOL } from "./text.js";
 import { WORKSPACE } from "./text-workspace.js";
 import { checkPayroll } from "./checks.js";
@@ -14,7 +15,7 @@ import { criteriaColumns, causes } from "./ws/causes.js";
 import { remedies } from "./ws/remedies.js";
 import { decisions } from "./ws/decisions.js";
 import { documents } from "./ws/documents.js";
-import { FIELDS as COMUNI, columns, isPolish, view } from "./shelf/shelf.js";
+import { columns, isPolish, view } from "./shelf/shelf.js";
 import { shelfStrip } from "./shelf/strip.js";
 
 const UI = { en: { ...TOOL.en, ...WORKSPACE.en }, it: { ...TOOL.it, ...WORKSPACE.it } };
@@ -65,10 +66,6 @@ const CODICI = [
 const GRIGLIA = [["role", true, ["ruolo", "mansione", "job title", "position"]], ["skills", true, ["competenze", "skill"]],
   ["effort", true, ["impegno", "sforzo"]], ["responsibility", true, ["responsabilita", "responsibilities"]],
   ["working_conditions", true, ["condizioni di lavoro", "conditions", "condizioni"]]].map(([key, required, aliases]) => ({ key, required, aliases }));
-const COMPONENTE = /bonus|commission|allowance|premi|provvigion|indennit|incentiv|variab|zulage|pramie|prowizj|dodat|comision|complement|overtime|straordinar|benefit/;
-// Overtime hours and bonus rates are figures, not money
-const NON_PAGA = /(^|_)(ore|hours?|hrs|stunden|horas|godziny|percent\w*|pct|perc|rate|aliquota|giorni|days|date|data)(_|$)/;
-const paga = (h) => COMPONENTE.test(normalise(h)) && !NON_PAGA.test(normalise(h)) && !String(h).includes("%");
 // A first guess at the components paid by a general rule (Italy's livello retributivo); the user corrects it.
 const FISSA = /allowance|indennit|zulage|dodat|superminim|maggioraz|plus/;
 const VARIABILE = /bonus|premi|commission|provvigion|incentiv|variab|pramie|prowizj|comision|overtime|straordinar|una.?tantum|one.?off/;
@@ -317,7 +314,7 @@ const scaffale = shelfStrip({ at: $("shelf"), i18n,
   use: (list) => {
     if (perderebbe() && !esempio && !confirm(t("wLose"))) return false;
     const m = list.mapping, a = list.answers, solo = a.pln && (m.country ? list.table.rows.every((r) => isPolish(r[m.country])) : a.country === "PL");
-    const v = view(list, { keys: COMUNI.map((f) => f.key).filter((k) => !["birth_date", "age", "exit_date", "contract_end"].includes(k)), paid: true, euro: !solo });
+    const v = view(list, { keys: KEYS, paid: true, euro: !solo });
     svuota();
     files.paghe = { name: v.name, ...v.table };
     const scelte = Object.fromEntries(CAMPI.map(({ key }) => [key, v.mapping[NOMI[key]] || ""]));
@@ -349,12 +346,8 @@ function colonne() {
   mapping = m.mapping;
   mappatureAmbigue = m.ambiguous;
   const usate = new Set(Object.values(mapping));
-  const figure = figures(f), cifra = (r, h) => { try { figure(r, h); return true; } catch { return false; } };
-  // a column named like pay stays in the list with a note among its figures ("n/a"): the check of the file then names
-  // the rows, instead of the column being left out in silence
-  numeriche = f.headers.filter((h) => !usate.has(h) && (f.rows.slice(0, 50).every((r) => cifra(r, h))
-    || (paga(h) && f.rows.some((r) => !blank(r[h]) && cifra(r, h)))));
-  componenti = new Set(numeriche.filter(paga));
+  numeriche = numeric(f, usate);
+  componenti = new Set(numeriche.filter(isPay));
   fisse = new Set([...componenti].filter((h) => FISSA.test(normalise(h)) && !VARIABILE.test(normalise(h))));
   if (files.codici) applicaMappaCodici();
   $("passo-colonne").style.display = "block";
@@ -612,7 +605,7 @@ function aggiornaStatoPayCode() {
   const errors = erroriPayCode();
   if (files.codici) {
     const mapped = new Set(files.codici.items.map((x) => x.column_header));
-    const candidates = numeriche.filter((h) => paga(h) && !mapped.has(h)).length;
+    const candidates = numeriche.filter((h) => isPay(h) && !mapped.has(h)).length;
     el.textContent = errors[0] || [t("payCodeLoaded", { n: files.codici.items.length }),
       candidates ? t("payCodeCandidates", { n: candidates }) : ""].filter(Boolean).join(" ");
   } else el.textContent = errors[0] || t("payCodeOptional");
