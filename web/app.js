@@ -1,9 +1,10 @@
 // The browser tool's page: payroll in, columns matched, roles scored, assessment run, results shown and downloaded.
 // The calculations are in engine.js, verified against pandas on every change; this file only moves data between the
 // user and them. Payroll and role files are read in-page; static settings and sample files are same-origin resources.
-import { evaluate, derive, byEntity, national, screen, obligations, categoryOrder, sex, number, blank, points, bandFor } from "./engine.js";
+import { evaluate, derive, byEntity, national, screen, obligations, categoryOrder, figures, blank, points, bandFor } from "./engine.js";
 import { createI18n } from "./design/i18n.js";
 import { readTable, parseCsv, matchColumns, applyMapping, savedMapping, rememberMapping, clearMappings, download, normalise } from "./design/table.js";
+import { country, genders } from "./design/values.js";
 import { writeXlsx } from "./design/xlsx.js";
 import { UI as TOOL } from "./text.js";
 import { WORKSPACE } from "./text-workspace.js";
@@ -87,7 +88,7 @@ function payClassLabel(value) {
 function validatePayCodeItems(items, payroll, checkAmounts = true) {
   const issues = [];
   if (!payroll) return [t("payCodeNeedsPayroll")];
-  const seenCodes = new Set(), seenHeaders = new Set();
+  const figure = figures(payroll), seenCodes = new Set(), seenHeaders = new Set();
   for (const item of items) {
     const codeKey = item.pay_code, headerKey = item.column_header;
     if (!payroll.headers.includes(item.column_header)) issues.push(t("payCodeHeaderMissing", { h: item.column_header }));
@@ -97,12 +98,7 @@ function validatePayCodeItems(items, payroll, checkAmounts = true) {
     seenCodes.add(codeKey); seenHeaders.add(headerKey);
     if (!canonicalPayClass(item.classification)) issues.push(t("payCodeUnknownClass", { r: item.row, c: item.classification }));
     if (checkAmounts && payroll.headers.includes(item.column_header)) {
-      try {
-        for (const row of payroll.rows) {
-          const value = String(row[item.column_header] ?? "").trim();
-          if (value !== "") number(value, payroll.decimalComma);
-        }
-      } catch { issues.push(t("payCodeNotNumeric", { h: item.column_header })); }
+      try { for (const row of payroll.rows) figure(row, item.column_header); } catch { issues.push(t("payCodeNotNumeric", { h: item.column_header })); }
     }
   }
   return [...new Set(issues)];
@@ -353,11 +349,11 @@ function colonne() {
   mapping = m.mapping;
   mappatureAmbigue = m.ambiguous;
   const usate = new Set(Object.values(mapping));
-  const cifra = (v) => { try { number(v, f.decimalComma); return true; } catch { return false; } };
+  const figure = figures(f), cifra = (r, h) => { try { figure(r, h); return true; } catch { return false; } };
   // a column named like pay stays in the list with a note among its figures ("n/a"): the check of the file then names
   // the rows, instead of the column being left out in silence
-  numeriche = f.headers.filter((h) => !usate.has(h) && (f.rows.slice(0, 50).every((r) => cifra(r[h]))
-    || (paga(h) && f.rows.some((r) => !blank(r[h]) && cifra(r[h])))));
+  numeriche = f.headers.filter((h) => !usate.has(h) && (f.rows.slice(0, 50).every((r) => cifra(r, h))
+    || (paga(h) && f.rows.some((r) => !blank(r[h]) && cifra(r, h)))));
   componenti = new Set(numeriche.filter(paga));
   fisse = new Set([...componenti].filter((h) => FISSA.test(normalise(h)) && !VARIABILE.test(normalise(h))));
   if (files.codici) applicaMappaCodici();
@@ -375,7 +371,8 @@ function disegnaGeneri() {
   const f = files.paghe;
   if (!mapping.gender) { $("generi").innerHTML = ""; return; }
   const valori = [...new Set(f.rows.map((r) => String(r[mapping.gender] ?? "").trim()))].slice(0, 30);
-  generi = Object.fromEntries(valori.map((v) => [v, generi[v] ?? sex(v) ?? ""]));
+  const legge = genders(f.rows.map((r) => r[mapping.gender]));
+  generi = Object.fromEntries(valori.map((v) => [v, generi[v] ?? legge(v) ?? ""]));
   const opz = (v) => [["F", t("gDonna")], ["M", t("gUomo")], ["", t("gNo")]]
     .map(([k, l]) => `<option value="${k}" ${generi[v] === k ? "selected" : ""}>${esc(l)}</option>`).join("");
   $("generi").innerHTML = valori.map((v) => `<div class="s-map-row"><div class="need">«${esc(v || "—")}»</div>
@@ -574,15 +571,7 @@ $("scarica-griglia").addEventListener("click", scaricaGriglia);
 $("scarica-griglia-2").addEventListener("click", scaricaGriglia);
 
 // ---- the assessment -----------------------------------------------------------------------------------------
-const PAESI = { it: "IT", ita: "IT", italy: "IT", italia: "IT", pl: "PL", pol: "PL", poland: "PL", polska: "PL", polonia: "PL",
-  de: "DE", deu: "DE", germany: "DE", deutschland: "DE", germania: "DE", es: "ES", esp: "ES", spain: "ES", espana: "ES", spagna: "ES",
-  wlochy: "IT", italien: "IT", niemcy: "DE", alemania: "DE", allemagne: "DE", hiszpania: "ES", spanien: "ES", espagne: "ES",
-  polen: "PL", pologne: "PL", italie: "IT" };
-function paese(v) {
-  const s = String(v ?? "").trim();
-  const n = normalise(s);
-  return PAESI[n] || PAESI[n.split("_")[0]] || (/^[a-z]{2}$/i.test(s) ? s.toUpperCase() : s) || $("paese").value;
-}
+const paese = (v) => country(v) || $("paese").value;
 function italiaPresente() {
   const f = files.paghe;
   return mapping.country && f ? f.rows.some((r) => paese(r[mapping.country]) === "IT") : $("paese").value === "IT";
@@ -665,6 +654,7 @@ function calcolaRiconciliazione(f, cols, basis, roles, smallCategoryKeys = new S
   };
   if (basis !== "actual" || !mapping.payroll_total) return result;
 
+  const figure = figures(f);
   result.status = "checked";
   result.matched = 0;
   result.mismatched = 0;
@@ -693,9 +683,9 @@ function calcolaRiconciliazione(f, cols, basis, roles, smallCategoryKeys = new S
     }
     try {
       if (blank(raw[mapping.base_pay])) throw new Error("base pay missing");
-      const total = number(raw[mapping.payroll_total], f.decimalComma);
-      const base = number(raw[mapping.base_pay], f.decimalComma);
-      const expected = base + cols.reduce((sum, column) => sum + number(raw[column], f.decimalComma), 0);
+      const total = figure(raw, mapping.payroll_total);
+      const base = figure(raw, mapping.base_pay);
+      const expected = base + cols.reduce((sum, column) => sum + figure(raw, column), 0);
       const difference = Math.abs(total - expected);
       if (!Number.isFinite(difference)) throw new Error("invalid amount");
       compared += 1;
@@ -768,7 +758,7 @@ function aggiornaRiconciliazioneHint() {
 function calcola() {
   try {
     messaggio("");
-    const f = files.paghe, dc = f.decimalComma, basis = $("base-dati").value, year = Number($("anno-paghe").value);
+    const f = files.paghe, figure = figures(f), basis = $("base-dati").value, year = Number($("anno-paghe").value);
     if (!annoValido()) throw new Error(t("eAnno"));
     if (basis === "actual" && !mapping.annual_hours) throw new Error(t("eOreColonna"));
     const payCodeErrors = erroriPayCode();
@@ -776,7 +766,7 @@ function calcola() {
     const mult = basis === "actual" ? 1 : PERIODI[$("periodo").value], ore = Number($("ore").value);
     const roles = fonte() === "griglia" ? evaluate(ruoli().map(([role]) => ({ role, ...punteggi[role] })), CFG) : null;
     const cols = [...componenti];
-    const criteri = criteriaColumns(f, new Set([...Object.values(mapping).filter(Boolean), ...cols]), number, normalise);
+    const criteri = criteriaColumns(f, new Set([...Object.values(mapping).filter(Boolean), ...cols]), figure, normalise);
     const conParttime = Boolean(mapping.weekly_hours || mapping.fte);
     let esclusi = 0;
     const altri = {};
@@ -788,8 +778,8 @@ function calcola() {
       if (!workerId) err(t("eWorkerId"));
       if (workerIds.has(workerId)) err(t("eWorkerIdDuplicate"));
       workerIds.add(workerId);
-      const num = (v) => { try { return number(v, dc); } catch { return err(t("eNumero", { e: v })); } };
-      const annualHours = mapping.annual_hours ? num(raw[mapping.annual_hours]) : null;
+      const num = (h) => { try { return figure(raw, h); } catch { return err(t("eNumero", { e: raw[h] })); } };
+      const annualHours = mapping.annual_hours ? num(mapping.annual_hours) : null;
       if (mapping.annual_hours && !(annualHours > 0)) err(t("eOre"));
       const g = generi[String(raw[mapping.gender] ?? "").trim()] || null;
       if (!g) {
@@ -804,17 +794,17 @@ function calcola() {
         // derive() accepts weekly hours and multiplies by weeks_per_year; convert annual hours back to its input convention.
         hours = annualHours / CFG.weeks_per_year;
       } else if (basis === "actual") err(t("eOreColonna"));
-      else if (mapping.weekly_hours) hours = num(raw[mapping.weekly_hours]);
-      else if (mapping.fte) { const x = num(raw[mapping.fte]); hours = (x > 1.5 ? x / 100 : x) * ore; }
+      else if (mapping.weekly_hours) hours = num(mapping.weekly_hours);
+      else if (mapping.fte) { const x = num(mapping.fte); hours = (x > 1.5 ? x / 100 : x) * ore; }
       if (!(hours > 0)) err(t("eOre"));
       let category;
       if (roles) category = roles.get(String(raw[mapping.role] ?? "").trim())?.category ?? err(t("eRuolo", { r: raw[mapping.role] }));
       else category = String(raw[mapping.category] ?? "").trim() || err(t("eCategoria"));
       rows.push({ worker_id: workerId, country: mapping.country ? paese(raw[mapping.country]) : $("paese").value,
         gender: g, category, role: mapping.role ? String(raw[mapping.role] ?? "").trim() : "",
-        base_pay: num(raw[mapping.base_pay]) * mult, components: cols.map((c) => num(raw[c])), fixed: cols.map((c) => fisse.has(c)),
-        weekly_hours: hours, criteria: Object.fromEntries(criteri.map((c) => [c.name, c.numeric ? number(raw[c.name], dc) : String(raw[c.name] ?? "").trim()])) });
-      if (conParttime) settimana.push(mapping.weekly_hours ? num(raw[mapping.weekly_hours]) : hours);
+        base_pay: num(mapping.base_pay) * mult, components: cols.map((c) => num(c)), fixed: cols.map((c) => fisse.has(c)),
+        weekly_hours: hours, criteria: Object.fromEntries(criteri.map((c) => [c.name, c.numeric ? figure(raw, c.name) : String(raw[c.name] ?? "").trim()])) });
+      if (conParttime) settimana.push(mapping.weekly_hours ? num(mapping.weekly_hours) : hours);
     });
     if (!rows.length) throw new Error(t("eVuoto"));
     // part-time: fewer weekly hours than the employer's longest week

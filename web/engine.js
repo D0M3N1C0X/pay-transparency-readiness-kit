@@ -2,6 +2,8 @@
 // src/obligations.py. tests/js/check_engine.mjs runs it on the cases pandas computed (tests/fixtures/js_vectors.json)
 // and CI fails at the first difference. Nothing here touches the page or the network.
 
+import { numbers } from "./design/values.js";
+
 // ---- Job evaluation (Article 4(4)) -----------------------------------------------------------------
 export const points = (scores, cfg) => cfg.factors.reduce((s, f) => s + Number(scores[f]) * cfg.weights[f], 0);
 
@@ -206,37 +208,16 @@ export function categoryOrder(w, cfg) {
 }
 
 // ---- Reading values from a user's file ------------------------------------------------------------------------
-// A first guess only: the page shows every code found and lets the user correct it. Single letters that mean
-// different things in different exports are left out ("d" is donna in Italy and divers in Germany; "h" is hombre).
-const WOMEN = new Set(["f", "female", "woman", "women", "w", "donna", "donne", "femmina", "k", "kobieta", "kobiety",
-  "frau", "frauen", "weiblich", "mujer", "mujeres", "femenino"]);
-const MEN = new Set(["m", "male", "man", "men", "uomo", "uomini", "maschio", "mezczyzna", "mezczyzni", "mann", "manner",
-  "mannlich", "hombre", "hombres", "masculino"]);
-export function sex(v) {
-  const s = String(v ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ł/g, "l").trim();
-  return WOMEN.has(s) ? "F" : MEN.has(s) ? "M" : null;
-}
-
 // Nothing was paid: an empty cell, or the dash Excel's accounting format shows for zero.
 export const blank = (v) => /^\s*[-–—−]?\s*$/.test(String(v ?? ""));
 
-// A figure from a file that writes 1.234,56. One column can still use the point (37.5 hours, 0.5 FTE): a point is the
-// decimal mark when it follows a comma, or when what comes after it cannot be a group of thousands.
-function fromComma(t) {
-  const point = t.includes(",") ? t.lastIndexOf(".") > t.lastIndexOf(",") : /^-?\d+\.\d+$/.test(t) && !/^-?[1-9]\d{0,2}\.\d{3}$/.test(t);
-  return point ? t.replace(/,/g, "") : t.replace(/\./g, "").replace(",", ".");
-}
-
-export function number(v, decimalComma) {
-  if (typeof v === "number") {
-    if (!Number.isFinite(v)) throw new Error('not a number: "' + v + '"');
-    return v;
-  }
-  let t = String(v ?? "").replace(/[\s€$£%]|zł|PLN|EUR/gi, "");
-  if (blank(t)) return 0;
-  if (decimalComma) t = fromComma(t);
-  else if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, "");
-  const n = Number(t);
-  if (!Number.isFinite(n)) throw new Error('not a number: "' + v + '"');
-  return n;
+// The figures of one file: (row, column) -> number, zero for an empty cell. Each column is read on its own, because hours
+// written 37.5 can stand beside pay written 1.234,56 (design/values.js). Text that is not a figure stops the reading.
+export function figures(file) {
+  const readers = {};
+  return (row, column) => {
+    const read = readers[column] ??= numbers(file.rows.map((r) => r[column]), file.decimalComma), n = read(row[column]);
+    if (n === undefined) throw new Error('not a number: "' + row[column] + '"');
+    return n ?? 0;
+  };
 }
