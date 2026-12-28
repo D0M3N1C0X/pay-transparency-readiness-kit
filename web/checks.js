@@ -3,10 +3,9 @@
 // a time. Pure functions: no page, no network, no text (the page translates each code).
 //
 //   checkPayroll(file, how) -> [{ code, level: "stop" | "look", count, rows: [line numbers], detail }]
-import { number, blank } from "./engine.js";
+import { median, plain } from "./design/values.js";
+import { blank, figures } from "./engine.js";
 
-const median = (xs) => { const s = [...xs].sort((a, b) => a - b), k = s.length >> 1; return s.length ? (s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2) : NaN; };
-const plain = (h) => String(h).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 // Columns that name a person. A pseudonymous ID is expected; these should not be in the file at all.
 const PERSONAL = /^(first |last |full |employee |worker )?name$|^(nome|cognome|nominativo|nome cognome|cognome nome|dipendente|surname|family name|nachname|vorname|apellidos?|nombre|imie|nazwisko)$|codice fiscale|^cf$|tax (code|id)|social security|\bssn\b|\bpesel\b|\bnif\b|\bdni\b|steuer id|e ?mail|\biban\b|phone|telefono|cellulare|date of birth|birth ?date|data di nascita|indirizzo|home address/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i, TAX_CODE = /^[A-Z]{6}\d{2}[A-EHLMPRST]\d{2}[A-Z]\d{3}[A-Z]$/i;
@@ -19,7 +18,7 @@ export function personalColumns(headers, rows) {
 
 // how: { mapping, components, genders: { code: "F" | "M" | "" }, actual, multiplier, fullTime, weeks, categoryOf(row) }
 export function checkPayroll(file, how) {
-  const { mapping, components, genders } = how, dc = file.decimalComma, found = new Map();
+  const { mapping, components, genders } = how, figure = figures(file), found = new Map();
   const add = (code, level, line, detail) => {
     const k = `${code}|${detail ?? ""}`;
     if (!found.has(k)) found.set(k, { code, level, count: 0, rows: [], detail });
@@ -27,7 +26,7 @@ export function checkPayroll(file, how) {
     x.count++;
     if (line) x.rows.push(line);
   };
-  const read = (row, column) => { try { return number(row[column], dc); } catch { return NaN; } };
+  const read = (row, column) => { try { return figure(row, column); } catch { return NaN; } };
   for (const h of personalColumns(file.headers, file.rows)) add("personal", "look", null, h);
 
   const ids = new Map(), good = [], weekly = [], annual = [];

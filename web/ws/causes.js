@@ -4,13 +4,13 @@ import { explain } from "../analysis.js";
 // Columns of the payroll file that can serve as pay-setting criteria: few distinct values (a rating, a contract type)
 // or numbers (years of service). Identifiers, free text and columns already read as something else stay out.
 const LIKELY = /rating|performance|valutazion|prestazion|seniority|anzianit|tenure|experience|esperienza|service years|oceni|staz|leistung|betriebszugeh|antiguedad/;
-export function criteriaColumns(file, taken, number, normalise) {
+export function criteriaColumns(file, taken, figure, normalise) {
   const n = file.rows.length;
   return file.headers.filter((h) => !taken.has(h)).map((h) => {
     const values = file.rows.map((r) => String(r[h] ?? "").trim()), distinct = new Set(values).size;
     if (distinct < 2) return null;
     let numeric = distinct > 6 && !values.includes("");
-    if (numeric) try { file.rows.forEach((r) => number(r[h], file.decimalComma)); } catch { numeric = false; }
+    if (numeric) try { file.rows.forEach((r) => figure(r, h)); } catch { numeric = false; }
     if (!numeric && distinct > Math.min(12, n / 3)) return null;
     return { name: h, numeric, likely: LIKELY.test(normalise(h).replace(/_/g, " ")) };
   }).filter(Boolean);

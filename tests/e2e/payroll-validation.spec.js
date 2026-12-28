@@ -370,7 +370,7 @@ test("ignores hidden archive worksheets when a visible payroll sheet is availabl
 test("asks the user to unhide a payroll worksheet instead of silently importing a visible cover", async ({ page }) => {
   const observed = await openApp(page);
   await uploadXlsxPayroll(page, "synthetic-payroll-hidden-only.xlsx");
-  await expect(page.locator("#errore")).toContainText("matching payroll data is in a hidden worksheet");
+  await expect(page.locator("#errore")).toContainText("the columns this page needs are in a hidden worksheet");
   await expect(page.locator("#errore")).toContainText("unhide it and retry");
   await expect(page.locator("#esegui")).toBeDisabled();
   await expectLocalRequests(observed);

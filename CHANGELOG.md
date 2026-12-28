@@ -10,6 +10,16 @@ in [docs/roadmap.md](docs/roadmap.md).
 - **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
   with a password, and the budget, workforce plan and pay gap tools find it. It is deleted after 90 days.
 
+### Changed
+
+- **Files are read by the same code in every HR tool** ([design/](https://github.com/D0M3N1C0X/d0m3n1c0x.github.io/tree/main/design)): figures, dates, women and men, countries. CI
+  checks that the copy here is the original.
+
+### Fixed
+
+- In Spanish files `M` was proposed as man beside `H`. The first guess now looks at all the codes of the column.
+- A part of a figure that can be read two ways (`1.250`) follows the rest of its column.
+
 ## [2.0.1] - 2026-12-23
 
 ### Fixed

@@ -1,6 +1,6 @@
 // Recomputes with web/engine.js every case that pandas computed, and exits with 1 at the first difference.
 import { readFileSync } from "node:fs";
-import { evaluate, derive, byEntity, national, screen, obligations, categoryOrder, sex, number, addMonths } from "../../web/engine.js";
+import { evaluate, derive, byEntity, national, screen, obligations, categoryOrder, figures, addMonths } from "../../web/engine.js";
 
 const V = JSON.parse(readFileSync(new URL("../fixtures/js_vectors.json", import.meta.url)));
 const close = (a, b) => (b === null ? a === null || Number.isNaN(a)
@@ -71,15 +71,14 @@ expect(hourlyGap.remedy_basis === "hourly" && hourlyGap.remedy_cost > 0,
   "hourly remediation is priced when the hourly threshold is met");
 
 // Reading values the way payroll exports write them
-for (const [v, s] of [["F", "F"], ["donna", "F"], ["Kobieta", "F"], ["M", "M"], ["Uomo", "M"], ["Mężczyzna", "M"], ["X", null], ["", null],
-  ["d", null], ["h", null], ["Mujeres", "F"], ["Hombres", "M"], ["Frauen", "F"]])
-  expect(sex(v) === s, `sex(${v}) = ${sex(v)}`);
+const number = (v, decimalComma, others = []) => figures({ rows: [{ v }, ...others.map((x) => ({ v: x }))], decimalComma })({ v }, "v");
 for (const [v, comma, n] of [["1.234,50", true, 1234.5], ["1,234.50", false, 1234.5], ["€ 32 000", false, 32000], ["", false, 0], [41000, false, 41000],
   ["37.5", true, 37.5], ["0.5", true, 0.5], ["30000.50", true, 30000.5], ["1,234.50", true, 1234.5], ["30.000", true, 30000], ["1.234.567", true, 1234567], ["0,125", true, 0.125],
   ["-", false, 0], [" – ", true, 0], ["-1.234,5", true, -1234.5]])
   expect(number(v, comma) === n, `number(${v}) = ${number(v, comma)}`);
 expect(obligations([{ country: "IT" }], ["IT"], V.cfg, { IT: 150 })[0].band === 1, "size band counts everyone");
 expect(number("80%", false) === 80, "number strips the percent sign");
+expect(number("1.250", true, ["37.5"]) === 1.25 && number("1.250", true, ["37,5"]) === 1250, "the rest of the column tells what a mark means");
 
 for (const value of ["Infinity", "-Infinity", Infinity, -Infinity, "1e309"]) {
   let rejected = false;

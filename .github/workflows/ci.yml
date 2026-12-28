@@ -42,6 +42,8 @@ jobs:
         run: python src/deterministic.py --check deliverables/pay_transparency_model.xlsx deliverables/board_briefing.pptx
       - name: Tests, with coverage
         run: pytest -q --cov --cov-report=term
+      - name: The shared modules are the originals
+        run: cd web && sha256sum --check --quiet ../tests/shared.sha256
       - name: The browser tool gives the same results as pandas
         run: |
           node tests/js/check_engine.mjs
