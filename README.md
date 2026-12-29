@@ -36,7 +36,7 @@ gaps and why, and what would closing them cost.
 > **Synthetic data. Not a certification, and not legal advice.** The organisation is the one analysed in
 > [hr-people-analytics](https://github.com/D0M3N1C0X/hr-people-analytics); pay components and one discriminatory
 > mechanism were added here and are [declared openly](data/README.md#what-is-planted-stated-openly). Transposition
-> rechecked on 3 December 2026: Italy and Spain have transposed, Poland in part, Germany not yet. The Italian decree was
+> rechecked on 29 December 2026: Italy and Spain have transposed, Poland in part, Germany not yet. The Italian decree was
 > read in the Gazzetta Ufficiale, the Spanish one in the BOE; every source in the [verification register](docs/verification.md).
 
 ## The answer, for the board

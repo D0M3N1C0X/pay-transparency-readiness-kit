@@ -1,7 +1,7 @@
 // Keeps a copy of the page's own files so the tool opens without a connection. The network always comes first, so a new
 // version is never hidden by an old copy. It only sees this folder's files: what the person loads never passes here.
 const CACHE = "pay-transparency-tool", SCOPE = new URL(self.registration.scope);
-const FILES = ["./", "index.html", "app.css", "app.js", "analysis.js", "engine.js", "checks.js", "docx.js", "workfile.js", "summary.js", "text.js", "text-workspace.js",
+const FILES = ["./", "index.html", "app.css", "app.js", "analysis.js", "calendar.js", "engine.js", "checks.js", "docx.js", "workfile.js", "summary.js", "text.js", "text-workspace.js",
   "ws/causes.js", "ws/remedies.js", "ws/decisions.js", "ws/documents.js", "shelf/peek.js", "shelf/shelf.js", "shelf/strip.js", "shelf/shelf.css", "design/strumenti.css", "design/i18n.js", "design/table.js", "design/values.js", "design/docx.js", "design/workfile.js", "design/xlsx.js",
   "inputs.json", "benchmark.json", "fonts/cabin-latin-wght-normal.woff2", "fonts/cabin-latin-ext-wght-normal.woff2", "icon.svg", "manifest.webmanifest",
   "template_payroll.csv", "template_job_evaluation.csv", "template_pay_code_map.csv", "payroll_extract.csv", "job_evaluation.csv"];

@@ -49,6 +49,7 @@ jobs:
           node tests/js/check_engine.mjs
           node tests/js/check_analysis.mjs
           node tests/js/check_modules.mjs
+          node tests/js/check_calendar.mjs
       - name: Coverage in the run summary
         if: matrix.python-version == '3.12'
         run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
