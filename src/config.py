@@ -32,7 +32,7 @@ REFERENCE_END = date(2026, 6, 30)
 # The annual bonus for 2025 is paid on this date to workers still employed, pro rata to their service in 2025.
 BONUS_PAYDAY = date(2026, 3, 31)
 PAYROLL_PERIOD = DATA / "payroll_reference_year.csv"
-SOURCES_CHECKED = date(2026, 12, 3)   # last recheck of the register in docs/verification.md
+SOURCES_CHECKED = date(2026, 12, 29)   # last recheck of the register in docs/verification.md
 ASSESSMENT_DATE = date(2026, 9, 16)   # date of this dry run and of the legal status notes
 
 # Legal entities, one per Member State. Pay is reported per employer.
@@ -80,6 +80,13 @@ NATIONAL_SIZE_BANDS = {
         (50, "50 to 149", "Every three years", date(2031, 6, 7)),
         (0, "Fewer than 50", "Voluntary, unless national law requires it", None),
     ],
+}
+
+# What a bill not yet passed would change, shown beside the Directive's dates and never instead of them. Poland, draft
+# of 4 December 2026 (docs/verification.md N06): the first report of employers of 150 or more moves to the 31 March
+# after the year in which the act takes effect, 2028 if that is 2027.
+DRAFTS = {
+    "PL": {"dated": date(2026, 12, 4), "first": [(150, date(2028, 3, 31))]},
 }
 
 # Gender-neutral job evaluation (Article 4(4)): the four criteria the Directive names.

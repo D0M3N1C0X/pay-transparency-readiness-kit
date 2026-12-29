@@ -7,6 +7,8 @@ in [docs/roadmap.md](docs/roadmap.md).
 
 ### Added
 
+- **The deadlines of each employer** for [the shared staff list's page](https://d0m3n1c0x.github.io/staff/): `web/calendar.js` gives the
+  reports owed by country and headcount, the day to close a gap by, and what a bill not yet passed would change.
 - **The company at a glance** on [the shared staff list's page](https://d0m3n1c0x.github.io/staff/) takes its pay gap from this tool:
   `web/summary.js` reads the list and sets the defaults for both, and a browser test checks that the two say the same.
 - **One staff list for every HR tool**: load it here or on [its own page](https://d0m3n1c0x.github.io/staff/), keep it on the device locked
@@ -14,6 +16,9 @@ in [docs/roadmap.md](docs/roadmap.md).
 
 ### Changed
 
+- **National law rechecked on 29 December 2026**, from secondary sources. Poland's third draft, of 4 December, would move
+  the first report of employers of 150 or more to 31 March 2028; until it is passed the kit keeps 7 June 2027. Italy
+  asks every employer to tell all workers of their right to information once a year (N18).
 - **Files are read by the same code in every HR tool** ([design/](https://github.com/D0M3N1C0X/d0m3n1c0x.github.io/tree/main/design)): figures, dates, women and men, countries. CI
   checks that the copy here is the original.
 

@@ -3,7 +3,7 @@
 Every legal statement the kit relies on, where it comes from, and how far it has been checked.
 Checked on **16 September 2026**; national transposition rechecked on **9 October** and **23 October 2026**; the
 Italian decree read in the Gazzetta Ufficiale on **24 October 2026**; transposition in the four countries last
-rechecked on **3 December 2026**. The kit is not a certification of compliance, and not legal advice.
+rechecked on **29 December 2026**. The kit is not a certification of compliance, and not legal advice.
 
 **Status key**
 
@@ -51,12 +51,14 @@ Office ([CELEX 32023L0970](https://eur-lex.europa.eu/eli/dir/2023/970/oj)).
 | N13 | Italy: an employer with a group-wide pay policy may report data aggregated at national level | D.lgs. 96/2026, art. 9(3) | Verified · not modelled: the kit has one employer per country |
 | N14 | Italy: ministerial decrees on data collection were due within 90 days of 7 June 2026; ministry guidance on equal value may be adopted by 31 December 2026 | D.lgs. 96/2026, art. 9(4), art. 4(6) | Verified on the decree · whether the decrees have been adopted is **to verify** |
 | N05 | **Poland**: recruitment transparency rules in the Labour Code in force since December 2025 | [Garrigues](https://www.garrigues.com/en_GB/new/poland-takes-another-step-toward-pay-transparency-partial-implementation-pay-transparency) and [IBA](https://www.ibanet.org/pay-transparency-in-Polish-recruitment) (search results); [paygap.com](https://www.paygap.com/articles/polands-first-step-toward-pay-transparency) (search summary) | Sources diverge on the day: 23 or 24 December 2025. The kit says "December 2025" |
-| N06 | Poland: draft act on reporting and information rights published 29 April 2026; in force six months after publication; 250+ yearly, 100-249 every three years; later reports by 31 March | [DLA Piper, 18 May 2026](https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/Poland-publishes-new-draft-legislation-implementing-the-Gender-Pay-Transparency-Directive) | Single source · adoption after May 2026 **to verify** |
+| N06 | Poland: draft act on reporting and information rights, first published 29 April 2026, third version of 4 December 2026, not yet before the Sejm; in force six months after publication; 250+ yearly, 100-249 every three years; first report of employers of 150 or more by 31 March of the year after it takes effect, of 100-149 by 7 June 2031; later reports by 31 March | [Wolf Theiss, 17 December 2026](https://ceelegalmatters.com/countries/poland/pay-transparency-third-draft-of-the-polish-implementing-act-published/), [Alto Advisory](https://altoadvisory.pl/baza-wiedzy/jawnosc-wynagrodzen/); on the April version [DLA Piper, 18 May 2026](https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/Poland-publishes-new-draft-legislation-implementing-the-Gender-Pay-Transparency-Directive) | Sources agree on the December version · the draft itself not read · adoption **to verify** |
 | N07 | **Germany**: no transposing act adopted; Bundestag press notice of 16 July 2026 | [Ius Laboris tracker, updated 26 August 2026](https://iuslaboris.com/insights/eu-pay-transparency-directive-which-countries-have-transposed/) | Single source · **to verify** |
 | N08 | Germany: the Entgelttransparenzgesetz (2017) remains in force until replaced | - | Background |
 | N09 | **Spain** transposed with Real Decreto-ley 39/2026 of 17 November 2026, published in BOE No. 287 of 18 November 2026, in force 19 November 2026. Employers with 50 or more workers report to the Comisión para el seguimiento de la transparencia retributiva, yearly from 250, every three years from 50 to 249; first reports before 8 June 2027 (150 or more) and before 8 June 2031 (50-149) | [BOE-A-2026-24121](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121): preamble; RD 902/2020 art. 11(1), (3) and transitional provision 2 as amended; final provision 7 | Verified on the BOE text, 2 December 2026. Replaces the August draft. Convalidated by the Congress's Diputación Permanente on 26 November 2026: [BOE-A-2026-25022](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25022), BOE No. 296 of 28 November 2026, read 3 December 2026 · Verified |
 | N15 | Spain: the pay register must justify an average gap of 25% or more from 50 workers and of 5% or more from 100; job offers state the starting pay and may not ask pay history; information requests answered within two months | BOE-A-2026-24121: ET art. 28(3); Ley 3/2023 art. 5(g); RD 902/2020 art. 10(4) | Verified |
 | N16 | Spain: employers of 50 or more give the reporting items to the Comisión after consulting the workers' legal representatives; the gap by category (item g) goes to all workers and their representatives | [BOE-A-2026-24121](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121): RD 902/2020 art. 11(1), (4) as amended | Verified on the BOE text, 2 December 2026 |
+| N18 | Italy: the employer tells all workers every year of their right to information and how to use it, whatever its size; the Directive asks the same (V06) | D.lgs. 96/2026, art. 7(4), read on [pay-transparency.it](https://pay-transparency.it/decreto-legislativo-96-2026/) on 29 December 2026 | Single source on the decree |
+| N19 | Spain: the employer reminds the workforce of the right to information at least once a year | [Cuatrecasas on RDL 39/2026](https://cuatrecasas.com/resources/rdl-39-2026-texto-6afeb0846fde3195408547.pdf), section 5.2 | Single source; the article in the BOE not reread |
 | N10 | Spain: existing pay-register and pay-audit duties (Royal Decree 902/2020) | - | Background |
 
 ### Rechecked on 9 October 2026
@@ -89,6 +91,15 @@ lists the bill as announced, with a cabinet decision planned for December 2026 (
 **Poland**: no adoption found; practitioners still describe the reporting act as a draft. **Italy**: no ministerial
 decree on data collection found (N14 stays **to verify**). `checked_on` carries this date for all four rows.
 Article 5(1)-(2) and Article 10(2)-(3) of the Directive reread in EUR-Lex for the new templates (V04, V12).
+
+### Rechecked on 29 December 2026
+
+From secondary sources only: the official gazettes could not be opened that day. **Poland**: a third version of the
+reporting act, dated 4 December 2026, moves the first report of employers of 150 or more from 7 June 2027 to 31 March of
+the year after the act takes effect (N06). It is still a draft, so the kit keeps the Directive's date and shows the
+draft's beside it (`DRAFTS` in `src/config.py`). **Germany**: no bill published; a cabinet decision is reported for
+January 2027, no longer December ([bundestagszusammenfasser.de](https://bundestagszusammenfasser.de/details?docid=1240),
+single source, **to verify**). **Italy**: no ministerial decree on data collection found (N14). **Spain**: no change.
 
 ## Job evaluation guidance
 

@@ -24,6 +24,7 @@ from config import (
     BENCHMARK_COMMIT,
     BENCHMARK_REPO,
     BENCHMARK_SHA256,
+    DRAFTS,
     ENTITIES,
     FACTOR_WEIGHTS,
     FACTORS,
@@ -61,6 +62,8 @@ def cfg() -> dict:
         "national_size_bands": {c: [[floor, label, frequency, first.isoformat() if first else None]
                                     for floor, label, frequency, first in bands]
                                 for c, bands in NATIONAL_SIZE_BANDS.items()},
+        "drafts": {c: {"dated": d["dated"].isoformat(), "first": [[floor, first.isoformat()] for floor, first in d["first"]]}
+                   for c, d in DRAFTS.items()},
         "target_gap": remedies.TARGET_GAP, "answer_months": article7.ANSWER_MONTHS,
         "entities": ENTITIES, "components": COMPONENTS, "fixed_components": FIXED_COMPONENTS,
         "national": NATIONAL_MEASURE,
