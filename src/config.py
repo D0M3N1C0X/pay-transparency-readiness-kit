@@ -82,9 +82,9 @@ NATIONAL_SIZE_BANDS = {
     ],
 }
 
-# What a bill not yet passed would change, shown beside the Directive's dates and never instead of them. Poland, draft of
-# 4 December 2026 (docs/verification.md N06): the first report of employers of 150 or more moves to the 31 March after
-# the year in which the act takes effect, 2028 if that is 2027.
+# What a bill not yet passed would change, shown beside the Directive's dates and never instead of them. Poland, draft
+# of 4 December 2026 (docs/verification.md N06): the first report of employers of 150 or more moves to the 31 March
+# after the year in which the act takes effect, 2028 if that is 2027.
 DRAFTS = {
     "PL": {"dated": date(2026, 12, 4), "first": [(150, date(2028, 3, 31))]},
 }
